@@ -1,0 +1,26 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_ingredient": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "furry_dimension:uwu_cobblestone"
+          }
+        ]
+      }
+    }
+  },
+  "rewards": {
+    "recipes": [
+      "furry_dimension:uwu_cobblestone_stairs",
+      "furry_dimension:uwu_cobblestone_stairs_from_uwu_cobblestone_stonecutting",
+      "furry_dimension:uwu_cobblestone_slab",
+      "furry_dimension:uwu_cobblestone_slab_from_uwu_cobblestone_stonecutting",
+      "furry_dimension:uwu_cobblestone_wall",
+      "furry_dimension:uwu_cobblestone_wall_from_uwu_cobblestone_stonecutting",
+      "furry_dimension:uwu_stone_from_smelting"
+    ]
+  }
+}

@@ -1,0 +1,23 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_ingredient": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "#furry_dimension:stones"
+          }
+        ]
+      }
+    }
+  },
+  "rewards": {
+    "recipes": [
+      "furry_dimension:comparator",
+      "furry_dimension:repeater",
+      "furry_dimension:stonecutter",
+      "furry_dimension:smooth_stone_from_smelting"
+    ]
+  }
+}

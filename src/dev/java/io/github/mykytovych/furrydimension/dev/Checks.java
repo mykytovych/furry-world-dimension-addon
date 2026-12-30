@@ -4,6 +4,8 @@ import io.github.mykytovych.furrydimension.FurryDimension;
 import io.github.mykytovych.furrydimension.block.MoodStatueBlock;
 import io.github.mykytovych.furrydimension.entity.ChieftainEntity;
 import io.github.mykytovych.furrydimension.registry.ModBlocks;
+import io.github.mykytovych.furrydimension.registry.WoodBlocks;
+import io.github.mykytovych.furrydimension.world.BiomeKind;
 import io.github.mykytovych.furrydimension.world.Captives;
 import io.github.mykytovych.furrydimension.world.ModDimensions;
 import com.mojang.datafixers.util.Pair;
@@ -13,6 +15,7 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
 import java.util.TreeMap;
+import net.minecraft.advancements.AdvancementHolder;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.Holder;
@@ -20,18 +23,26 @@ import net.minecraft.core.HolderSet;
 import net.minecraft.core.SectionPos;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
+import net.minecraft.locale.Language;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.resources.ResourceLocation;
+import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.Mob;
+import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
+import net.minecraft.world.item.crafting.CraftingInput;
+import net.minecraft.world.item.crafting.RecipeType;
+import net.minecraft.world.item.crafting.SingleRecipeInput;
 import net.minecraft.world.level.ChunkPos;
 import net.minecraft.world.level.GameType;
+import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.LeavesBlock;
 import net.minecraft.world.level.block.LiquidBlock;
 import net.minecraft.world.level.block.Mirror;
@@ -78,6 +89,12 @@ final class Checks {
             case "layouts" -> listLayouts(player.server.getLevel(ModDimensions.FURRY_DIMENSION), words[1], Integer.parseInt(words[2]));
             case "statues" -> solveStatues(player);
             case "captives" -> talkToCaptives(player, words[1].equals("free"));
+            case "recipes" -> checkRecipes(player.serverLevel());
+            case "saplings" -> growSaplings(player);
+            case "advancements" -> listAdvancements(player);
+            case "translations" -> checkTranslations();
+            case "boss_pose" -> poseChieftain(player);
+            case "speed" -> measureGeneration(player.server, words[1]);
             case "ores" -> countOres(player);
             case "surface" -> toSurface(player, Integer.parseInt(words[1]));
             case "wall_of_blocks" -> placeAllBlocks(player);
@@ -421,5 +438,162 @@ final class Checks {
             throw new AssertionError("captives " + captives.size() + ", left " + left + ", stand closed " + standClosed);
         }
         return captives.size() + " captives, left " + left + ", reputation " + Settlements.getReputation(level, stand, player.getUUID());
+    }
+
+    private static final String[][] CRAFTS = {
+            // The grid row by row, then the result. Items without a namespace are ours, and # stands for one of the three kinds.
+            {"#_cobblestone #_cobblestone #_cobblestone/#_cobblestone - #_cobblestone/#_cobblestone #_cobblestone #_cobblestone", "minecraft:furnace"},
+            {"#_cobblestone #_cobblestone #_cobblestone/- minecraft:stick -/- minecraft:stick -", "minecraft:stone_pickaxe"},
+            {"#_cobblestone/minecraft:stick/-", null},
+            {"minecraft:stick/#_cobblestone", "minecraft:lever"},
+            {"#_cobblestone #_cobblestone #_cobblestone/#_cobblestone minecraft:bow #_cobblestone/#_cobblestone minecraft:redstone #_cobblestone", "minecraft:dispenser"},
+            {"#_planks #_planks #_planks/#_cobblestone minecraft:iron_ingot #_cobblestone/#_cobblestone minecraft:redstone #_cobblestone", "minecraft:piston"},
+            {"- minecraft:blaze_rod -/#_cobblestone #_cobblestone #_cobblestone", "minecraft:brewing_stand"},
+            {"minecraft:redstone_torch minecraft:redstone minecraft:redstone_torch/#_stone #_stone #_stone", "minecraft:repeater"},
+            {"- minecraft:iron_ingot -/#_stone #_stone #_stone", "minecraft:stonecutter"},
+            {"#_stone #_stone/#_stone #_stone", "#_stone_bricks"},
+            {"#_cobblestone -  -/#_cobblestone #_cobblestone -/#_cobblestone #_cobblestone #_cobblestone", "#_cobblestone_stairs"},
+            {"#_log", "#_planks"},
+            {"stripped_#_wood", "#_planks"},
+            {"#_planks/#_planks", "minecraft:stick"},
+            {"#_planks #_planks/#_planks #_planks", "minecraft:crafting_table"},
+            {"#_planks #_planks #_planks/#_planks - #_planks/#_planks #_planks #_planks", "minecraft:chest"},
+            {"#_planks #_planks/#_planks #_planks/#_planks #_planks", "#_door"},
+            {"#_planks #_planks #_planks/#_planks #_planks #_planks", "#_trapdoor"},
+            {"#_planks - #_planks/#_planks #_planks #_planks", "#_boat"},
+            {"minecraft:chest #_boat", "#_chest_boat"},
+            {"#_planks #_planks #_planks/#_planks #_planks #_planks/- minecraft:stick -", "#_sign"},
+            {"minecraft:chain - minecraft:chain/stripped_#_log stripped_#_log stripped_#_log/stripped_#_log stripped_#_log stripped_#_log", "#_hanging_sign"},
+            {"fiery_marshmallow/minecraft:stick", "marshmallow_torch"},
+            {"- minecraft:stick -/minecraft:stick fiery_marshmallow minecraft:stick/#_log #_log #_log", "minecraft:campfire"},
+            {"minecraft:gunpowder minecraft:blaze_powder fiery_marshmallow", "minecraft:fire_charge"},
+            {"fiery_marshmallow_block", "fiery_marshmallow"},
+    };
+
+    private static ItemStack stack(String name) {
+        ResourceLocation id = name.contains(":") ? ResourceLocation.parse(name) : FurryDimension.id(name);
+        return name.equals("-") ? ItemStack.EMPTY : new ItemStack(BuiltInRegistries.ITEM.getOptional(id).orElseThrow(() -> new AssertionError("no " + id)));
+    }
+
+    /** Crafts and smelts typical things from the blocks of every kind. */
+    private static String checkRecipes(ServerLevel level) {
+        int count = 0;
+        for (BiomeKind kind : BiomeKind.values()) {
+            for (String[] craft : CRAFTS) {
+                String[] rows = craft[0].replace("#", kind.getSerializedName()).split("/");
+                List<ItemStack> grid = new ArrayList<>();
+                int width = rows[0].trim().split(" +").length;
+                for (String row : rows) {
+                    for (String cell : row.trim().split(" +")) {
+                        grid.add(stack(cell));
+                    }
+                }
+                CraftingInput input = CraftingInput.of(width, rows.length, grid);
+                ItemStack result = level.getRecipeManager().getRecipeFor(RecipeType.CRAFTING, input, level)
+                        .map(recipe -> recipe.value().assemble(input, level.registryAccess())).orElse(ItemStack.EMPTY);
+                ItemStack expected = craft[1] == null ? ItemStack.EMPTY : stack(craft[1].replace("#", kind.getSerializedName()));
+                if (!result.is(expected.getItem())) {
+                    throw new AssertionError(craft[0] + " gives " + result + " instead of " + expected);
+                }
+                count++;
+            }
+            String name = kind.getSerializedName();
+            String mineral = ModBlocks.STONES.get(kind).mineralOre.getId().getPath().split("_")[1];
+            for (String[] smelt : new String[][] {{name + "_cobblestone", name + "_stone"}, {name + "_stone", "minecraft:smooth_stone"},
+                    {name + "_iron_ore", "minecraft:iron_ingot"}, {name + "_marshmallow_ore", "fiery_marshmallow"}, {name + "_log", "minecraft:charcoal"},
+                    {name + "_" + mineral + "_ore", "furry_world:" + mineral}}) {
+                SingleRecipeInput input = new SingleRecipeInput(stack(smelt[0]));
+                ItemStack result = level.getRecipeManager().getRecipeFor(RecipeType.SMELTING, input, level)
+                        .map(recipe -> recipe.value().assemble(input, level.registryAccess())).orElse(ItemStack.EMPTY);
+                if (!result.is(stack(smelt[1]).getItem())) {
+                    throw new AssertionError(smelt[0] + " smelts into " + result);
+                }
+                count++;
+            }
+        }
+        int marshmallow = stack("fiery_marshmallow").getBurnTime(RecipeType.SMELTING);
+        int coal = new ItemStack(Items.COAL).getBurnTime(RecipeType.SMELTING);
+        int block = stack("fiery_marshmallow_block").getBurnTime(RecipeType.SMELTING);
+        int coalBlock = new ItemStack(Items.COAL_BLOCK).getBurnTime(RecipeType.SMELTING);
+        if (marshmallow != coal || block != coalBlock) {
+            throw new AssertionError("burn time " + marshmallow + " and " + block + " instead of " + coal + " and " + coalBlock);
+        }
+        return count + " recipes, burn time " + marshmallow + " and " + block;
+    }
+
+    /** Grows a tree of each kind with the growth code of the game. */
+    private static String growSaplings(ServerPlayer player) {
+        ServerLevel level = player.serverLevel();
+        StringBuilder result = new StringBuilder();
+        int index = 0;
+        for (BiomeKind kind : BiomeKind.values()) {
+            WoodBlocks wood = ModBlocks.WOODS.get(kind);
+            BlockPos pos = player.blockPosition().offset(-14 + 14 * index++, 0, 14);
+            level.setBlockAndUpdate(pos.below(), Blocks.GRASS_BLOCK.defaultBlockState());
+            for (int attempt = 0; attempt < 20 && !level.getBlockState(pos).is(wood.log.get()); attempt++) {
+                level.setBlockAndUpdate(pos, wood.sapling.get().defaultBlockState());
+                wood.sapling.get().advanceTree(level, pos, level.getBlockState(pos), level.random);
+                wood.sapling.get().advanceTree(level, pos, level.getBlockState(pos), level.random);
+            }
+            if (!level.getBlockState(pos).is(wood.log.get())) {
+                throw new AssertionError(kind + " does not grow");
+            }
+            result.append(kind).append(" grew, ");
+        }
+        return result.toString();
+    }
+
+    private static String listAdvancements(ServerPlayer player) {
+        List<String> done = new ArrayList<>();
+        int all = 0;
+        for (AdvancementHolder advancement : player.server.getAdvancements().getAllAdvancements()) {
+            if (advancement.id().getNamespace().equals(FurryDimension.MOD_ID) && advancement.value().display().isPresent()) {
+                all++;
+                if (player.getAdvancements().getOrStartProgress(advancement).isDone()) {
+                    done.add(advancement.id().getPath());
+                }
+            }
+        }
+        return done.size() + " of " + all + ": " + done;
+    }
+
+    /** Every block, item and entity needs a name. */
+    private static String checkTranslations() {
+        List<String> missing = new ArrayList<>();
+        BuiltInRegistries.ITEM.stream().filter(item -> BuiltInRegistries.ITEM.getKey(item).getNamespace().equals(FurryDimension.MOD_ID))
+                .map(Item::getDescriptionId).filter(key -> !Language.getInstance().has(key)).forEach(missing::add);
+        ourBlocks().stream().map(Block::getDescriptionId).filter(key -> !Language.getInstance().has(key)).forEach(missing::add);
+        if (!missing.isEmpty()) {
+            throw new AssertionError("no names for " + missing);
+        }
+        return "ok";
+    }
+
+    /** Puts the chieftain in front of the player and turns him to the camera. */
+    private static String poseChieftain(ServerPlayer player) {
+        ChieftainEntity chieftain = player.serverLevel().getEntitiesOfClass(ChieftainEntity.class, player.getBoundingBox().inflate(30), ChieftainEntity::isAlive)
+                .getFirst();
+        Vec3 ahead = player.position().add(Vec3.directionFromRotation(0.0F, player.getYRot()).scale(5.5));
+        float turn = player.getYRot() + 160.0F;
+        chieftain.moveTo(ahead.x, player.getY() - 3.0, ahead.z, turn, 0.0F);
+        chieftain.setYBodyRot(turn);
+        chieftain.setYHeadRot(turn);
+        return "ok";
+    }
+
+    /** How long the game needs for new chunks. The place is far away from everything that exists already. */
+    private static String measureGeneration(MinecraftServer server, String dimension) {
+        ServerLevel level = dimension.equals("furry") ? server.getLevel(ModDimensions.FURRY_DIMENSION) : server.getLevel(Level.NETHER);
+        StringBuilder result = new StringBuilder(dimension);
+        for (int area = 0; area < 3; area++) {
+            long start = System.nanoTime();
+            for (int x = 0; x < 12; x++) {
+                for (int z = 0; z < 12; z++) {
+                    level.getChunk(2000 + area * 300 + x, -1500 + z);
+                }
+            }
+            result.append(String.format(", %.1f ms per chunk", (System.nanoTime() - start) / 144e6));
+        }
+        return result.toString();
     }
 }

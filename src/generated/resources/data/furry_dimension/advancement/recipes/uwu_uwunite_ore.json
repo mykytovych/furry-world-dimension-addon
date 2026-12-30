@@ -1,0 +1,21 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_ingredient": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "furry_dimension:uwu_uwunite_ore"
+          }
+        ]
+      }
+    }
+  },
+  "rewards": {
+    "recipes": [
+      "furry_dimension:uwunite_from_uwu_uwunite_ore_from_smelting",
+      "furry_dimension:uwunite_from_uwu_uwunite_ore_from_blasting"
+    ]
+  }
+}

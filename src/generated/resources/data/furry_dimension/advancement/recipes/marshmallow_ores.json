@@ -1,0 +1,21 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_ingredient": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "#furry_dimension:marshmallow_ores"
+          }
+        ]
+      }
+    }
+  },
+  "rewards": {
+    "recipes": [
+      "furry_dimension:fiery_marshmallow_from_smelting",
+      "furry_dimension:fiery_marshmallow_from_blasting"
+    ]
+  }
+}

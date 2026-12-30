@@ -35,9 +35,9 @@ public final class ServerConfig {
         BUILDER.comment("Dungeons. Changes of the distances only affect newly generated chunks.").push("dungeons");
     }
 
-    public static final Spread WOLF_DENS = new Spread("wolf_dens", "Dens of barbarian wolves.", 18, 7);
+    public static final Spread WOLF_DENS = new Spread("wolf_dens", "Dens of barbarian wolves.", 24, 8);
     public static final Spread TEMPLES_OF_TEARS = new Spread("temples_of_tears", "Flooded temples in the ToT biome.", 14, 5);
-    public static final Spread CAPTURED_SETTLEMENTS = new Spread("captured_settlements", "Settlements that barbarian wolves have taken.", 30, 10);
+    public static final Spread CAPTURED_SETTLEMENTS = new Spread("captured_settlements", "Settlements that barbarian wolves have taken.", 24, 8);
 
     static {
         BUILDER.pop();

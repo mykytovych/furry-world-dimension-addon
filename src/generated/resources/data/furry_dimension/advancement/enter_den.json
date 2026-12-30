@@ -1,0 +1,33 @@
+{
+  "display": {
+    "icon": {
+      "id": "minecraft:bone"
+    },
+    "title": {
+      "translate": "advancements.furry_dimension.enter_den.title"
+    },
+    "description": {
+      "translate": "advancements.furry_dimension.enter_den.description"
+    },
+    "frame": "task"
+  },
+  "criteria": {
+    "visited": {
+      "trigger": "minecraft:location",
+      "conditions": {
+        "player": [
+          {
+            "condition": "minecraft:entity_properties",
+            "entity": "this",
+            "predicate": {
+              "location": {
+                "structures": "#furry_dimension:wolf_dens"
+              }
+            }
+          }
+        ]
+      }
+    }
+  },
+  "parent": "furry_dimension:enter"
+}

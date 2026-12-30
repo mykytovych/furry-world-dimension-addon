@@ -1,0 +1,29 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_ingredient": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "furry_dimension:uwu_planks"
+          }
+        ]
+      }
+    }
+  },
+  "rewards": {
+    "recipes": [
+      "furry_dimension:uwu_stairs",
+      "furry_dimension:uwu_slab",
+      "furry_dimension:uwu_fence",
+      "furry_dimension:uwu_fence_gate",
+      "furry_dimension:uwu_door",
+      "furry_dimension:uwu_trapdoor",
+      "furry_dimension:uwu_button",
+      "furry_dimension:uwu_pressure_plate",
+      "furry_dimension:uwu_sign",
+      "furry_dimension:uwu_boat"
+    ]
+  }
+}

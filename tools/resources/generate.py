@@ -2,12 +2,14 @@
 
 Usage: python tools/resources/generate.py
 """
+import advancements
 import dungeons
 import families
 import marshmallow
 import portal
 import settlements
 import worldgen
+from blocks import recipe_advancements
 from common import *
 
 
@@ -33,6 +35,8 @@ def main():
     worldgen.generate()
     settlements.generate()
     dungeons.generate()
+    advancements.generate()
+    recipe_advancements()
     data_maps()
     flush()
 

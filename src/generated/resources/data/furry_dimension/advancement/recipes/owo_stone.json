@@ -1,0 +1,30 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_ingredient": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "furry_dimension:owo_stone"
+          }
+        ]
+      }
+    }
+  },
+  "rewards": {
+    "recipes": [
+      "furry_dimension:owo_stone_stairs",
+      "furry_dimension:owo_stone_stairs_from_owo_stone_stonecutting",
+      "furry_dimension:owo_stone_slab",
+      "furry_dimension:owo_stone_slab_from_owo_stone_stonecutting",
+      "furry_dimension:owo_stone_brick_stairs_from_owo_stone_stonecutting",
+      "furry_dimension:owo_stone_brick_slab_from_owo_stone_stonecutting",
+      "furry_dimension:owo_stone_brick_wall_from_owo_stone_stonecutting",
+      "furry_dimension:owo_stone_bricks_from_owo_stone_stonecutting",
+      "furry_dimension:owo_stone_bricks",
+      "furry_dimension:owo_stone_button",
+      "furry_dimension:owo_stone_pressure_plate"
+    ]
+  }
+}

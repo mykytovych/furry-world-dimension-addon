@@ -1,0 +1,23 @@
+{
+  "display": {
+    "icon": {
+      "id": "furry_dimension:mood_statue"
+    },
+    "title": {
+      "translate": "advancements.furry_dimension.open_temple.title"
+    },
+    "description": {
+      "translate": "advancements.furry_dimension.open_temple.description"
+    },
+    "frame": "goal"
+  },
+  "criteria": {
+    "opened": {
+      "trigger": "furry_dimension:open_temple"
+    }
+  },
+  "parent": "furry_dimension:enter",
+  "rewards": {
+    "experience": 50
+  }
+}

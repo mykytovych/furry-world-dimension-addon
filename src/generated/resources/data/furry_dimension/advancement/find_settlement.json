@@ -1,0 +1,33 @@
+{
+  "display": {
+    "icon": {
+      "id": "furry_dimension:owo_door"
+    },
+    "title": {
+      "translate": "advancements.furry_dimension.find_settlement.title"
+    },
+    "description": {
+      "translate": "advancements.furry_dimension.find_settlement.description"
+    },
+    "frame": "task"
+  },
+  "criteria": {
+    "visited": {
+      "trigger": "minecraft:location",
+      "conditions": {
+        "player": [
+          {
+            "condition": "minecraft:entity_properties",
+            "entity": "this",
+            "predicate": {
+              "location": {
+                "structures": "#furry_dimension:settlements"
+              }
+            }
+          }
+        ]
+      }
+    }
+  },
+  "parent": "furry_dimension:enter"
+}

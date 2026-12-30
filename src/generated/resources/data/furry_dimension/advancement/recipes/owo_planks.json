@@ -1,0 +1,29 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_ingredient": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "furry_dimension:owo_planks"
+          }
+        ]
+      }
+    }
+  },
+  "rewards": {
+    "recipes": [
+      "furry_dimension:owo_stairs",
+      "furry_dimension:owo_slab",
+      "furry_dimension:owo_fence",
+      "furry_dimension:owo_fence_gate",
+      "furry_dimension:owo_door",
+      "furry_dimension:owo_trapdoor",
+      "furry_dimension:owo_button",
+      "furry_dimension:owo_pressure_plate",
+      "furry_dimension:owo_sign",
+      "furry_dimension:owo_boat"
+    ]
+  }
+}

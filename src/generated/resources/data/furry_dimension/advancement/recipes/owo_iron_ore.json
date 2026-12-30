@@ -1,0 +1,21 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_ingredient": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "furry_dimension:owo_iron_ore"
+          }
+        ]
+      }
+    }
+  },
+  "rewards": {
+    "recipes": [
+      "furry_dimension:iron_ingot_from_owo_iron_ore_from_smelting",
+      "furry_dimension:iron_ingot_from_owo_iron_ore_from_blasting"
+    ]
+  }
+}

@@ -1,0 +1,34 @@
+{
+  "display": {
+    "icon": {
+      "id": "furry_world:owonite_block"
+    },
+    "title": {
+      "translate": "advancements.furry_dimension.root.title"
+    },
+    "description": {
+      "translate": "advancements.furry_dimension.root.description"
+    },
+    "frame": "task",
+    "background": "furry_dimension:textures/block/owo_planks.png",
+    "show_toast": false,
+    "announce_to_chat": false
+  },
+  "criteria": {
+    "portal": {
+      "trigger": "furry_dimension:open_portal"
+    },
+    "arrived": {
+      "trigger": "minecraft:changed_dimension",
+      "conditions": {
+        "to": "furry_dimension:furry_dimension"
+      }
+    }
+  },
+  "requirements": [
+    [
+      "portal",
+      "arrived"
+    ]
+  ]
+}

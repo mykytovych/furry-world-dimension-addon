@@ -1,0 +1,28 @@
+# Pictures for the README.
+/gamemode spectator
+/time set 4000
+/effect give @s minecraft:night_vision 600 0 true
+/execute in furry_dimension:furry_dimension run tp @s 0 200 0
+wait 5
+check structure tot_settlement 20
+/tp @s ~26 ~ ~-26 45 28
+wait 10
+chunks
+shot settlement
+check structure owo_wolf_den 6
+wait 5
+check inside throne 12 4 10 0 6
+wait 10
+chunks
+/kill @e[type=furry_world:wolf]
+/kill @e[type=furry_dimension:barbarian_chieftain]
+/summon furry_dimension:barbarian_chieftain ~ ~-2 ~ {NoAI:1b}
+check boss_pose
+wait 30
+shot den
+check structure temple_of_tears 6
+wait 5
+check inside temple_ 12 13 27 0 18
+wait 10
+chunks
+shot temple

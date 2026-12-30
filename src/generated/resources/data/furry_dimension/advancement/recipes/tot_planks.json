@@ -1,0 +1,29 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_ingredient": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "furry_dimension:tot_planks"
+          }
+        ]
+      }
+    }
+  },
+  "rewards": {
+    "recipes": [
+      "furry_dimension:tot_stairs",
+      "furry_dimension:tot_slab",
+      "furry_dimension:tot_fence",
+      "furry_dimension:tot_fence_gate",
+      "furry_dimension:tot_door",
+      "furry_dimension:tot_trapdoor",
+      "furry_dimension:tot_button",
+      "furry_dimension:tot_pressure_plate",
+      "furry_dimension:tot_sign",
+      "furry_dimension:tot_boat"
+    ]
+  }
+}

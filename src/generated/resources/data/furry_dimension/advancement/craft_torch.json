@@ -1,0 +1,27 @@
+{
+  "display": {
+    "icon": {
+      "id": "furry_dimension:marshmallow_torch"
+    },
+    "title": {
+      "translate": "advancements.furry_dimension.craft_torch.title"
+    },
+    "description": {
+      "translate": "advancements.furry_dimension.craft_torch.description"
+    },
+    "frame": "task"
+  },
+  "criteria": {
+    "has": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "furry_dimension:marshmallow_torch"
+          }
+        ]
+      }
+    }
+  },
+  "parent": "furry_dimension:get_marshmallow"
+}

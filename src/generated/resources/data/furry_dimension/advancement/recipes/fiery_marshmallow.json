@@ -1,0 +1,23 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_ingredient": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "furry_dimension:fiery_marshmallow"
+          }
+        ]
+      }
+    }
+  },
+  "rewards": {
+    "recipes": [
+      "furry_dimension:marshmallow_torch",
+      "furry_dimension:soul_torch",
+      "furry_dimension:fire_charge",
+      "furry_dimension:fiery_marshmallow_block"
+    ]
+  }
+}

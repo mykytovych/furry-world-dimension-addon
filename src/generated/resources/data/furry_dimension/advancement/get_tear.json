@@ -1,0 +1,30 @@
+{
+  "display": {
+    "icon": {
+      "id": "furry_dimension:comforting_tear"
+    },
+    "title": {
+      "translate": "advancements.furry_dimension.get_tear.title"
+    },
+    "description": {
+      "translate": "advancements.furry_dimension.get_tear.description"
+    },
+    "frame": "goal"
+  },
+  "criteria": {
+    "has": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "furry_dimension:comforting_tear"
+          }
+        ]
+      }
+    }
+  },
+  "parent": "furry_dimension:open_temple",
+  "rewards": {
+    "experience": 50
+  }
+}

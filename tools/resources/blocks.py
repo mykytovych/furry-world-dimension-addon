@@ -76,11 +76,34 @@ def ingredient(value):
     return {'tag': rl(value[1:])} if value.startswith('#') else {'item': rl(value)}
 
 
+recipes_by_ingredient = {}
+
+
+def remember(recipe, ingredients):
+    """The recipe book shows a recipe as soon as the player has its first ingredient that belongs to this mod."""
+    for value in ingredients:
+        path = value[1:] if value.startswith('#') else value
+        if ':' not in path:
+            recipes_by_ingredient.setdefault(value, []).append(rl(recipe))
+            return
+    raise ValueError(f'{recipe} has no ingredient of this mod')
+
+
+def recipe_advancements():
+    for value, recipes in recipes_by_ingredient.items():
+        items = '#' + rl(value[1:]) if value.startswith('#') else rl(value)
+        data(f'advancement/recipes/{value.strip("#")}', {
+            'parent': 'minecraft:recipes/root',
+            'criteria': {'has_ingredient': {'trigger': 'minecraft:inventory_changed', 'conditions': {'items': [{'items': items}]}}},
+            'rewards': {'recipes': recipes}})
+
+
 def shaped(recipe, pattern, result, count=1, category='building', group=None, **key):
     content = {'type': 'minecraft:crafting_shaped', 'category': category, 'pattern': pattern,
                'key': {letter: ingredient(value) for letter, value in key.items()}, 'result': {'id': rl(result), 'count': count}}
     if group:
         content['group'] = group
+    remember(recipe, key.values())
     data(f'recipe/{recipe}', content)
 
 
@@ -89,10 +112,12 @@ def shapeless(recipe, ingredients, result, count=1, category='building', group=N
                'ingredients': [ingredient(value) for value in ingredients], 'result': {'id': rl(result), 'count': count}}
     if group:
         content['group'] = group
+    remember(recipe, ingredients)
     data(f'recipe/{recipe}', content)
 
 
 def stonecutting(source, result, count=1):
+    remember(f'{result}_from_{source}_stonecutting', [source])
     data(f'recipe/{result}_from_{source}_stonecutting', {
         'type': 'minecraft:stonecutting', 'ingredient': ingredient(source), 'result': {'id': rl(result), 'count': count}})
 
@@ -103,6 +128,7 @@ def smelting(recipe, source, result, experience, category='misc', blasting=False
                    'ingredient': ingredient(source), 'result': {'id': rl(result)}}
         if group:
             content['group'] = group
+        remember(f'{recipe}_from_{kind}', [source])
         data(f'recipe/{recipe}_from_{kind}', content)
 
 

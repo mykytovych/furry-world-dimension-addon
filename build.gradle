@@ -95,12 +95,20 @@ neoForge {
                     '--existing', file('src/main/resources/').absolutePath
         }
 
+        // Loads everything the way a dedicated server does, but does not need its license.
+        gameTestServer {
+            type = 'gameTestServer'
+            gameDirectory = file('run/gametest')
+            loadedMods = [mods."${mod_id}"]
+        }
+
         // ./gradlew runScenario -Pscenario=blocks
         scenario {
             client()
             sourceSet = sourceSets.dev
             gameDirectory = file('run/scenario')
             programArguments.addAll '--width', '1280', '--height', '720'
+            systemProperty 'furry_dimension.scenario.seconds', '240'
             systemProperty 'furry_dimension.scenario', file("src/dev/scenarios/${findProperty('scenario') ?: 'blocks'}.txt").absolutePath
             loadedMods = [mods."${mod_id}", mods."${mod_id}_dev"]
         }

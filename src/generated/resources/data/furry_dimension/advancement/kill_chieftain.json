@@ -1,0 +1,34 @@
+{
+  "display": {
+    "icon": {
+      "id": "furry_dimension:chieftain_horn"
+    },
+    "title": {
+      "translate": "advancements.furry_dimension.kill_chieftain.title"
+    },
+    "description": {
+      "translate": "advancements.furry_dimension.kill_chieftain.description"
+    },
+    "frame": "challenge"
+  },
+  "criteria": {
+    "killed": {
+      "trigger": "minecraft:player_killed_entity",
+      "conditions": {
+        "entity": [
+          {
+            "condition": "minecraft:entity_properties",
+            "entity": "this",
+            "predicate": {
+              "type": "furry_dimension:barbarian_chieftain"
+            }
+          }
+        ]
+      }
+    }
+  },
+  "parent": "furry_dimension:enter_den",
+  "rewards": {
+    "experience": 100
+  }
+}

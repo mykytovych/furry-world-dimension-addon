@@ -1,0 +1,4 @@
+# How fast the world generates.
+check speed furry
+check speed nether
+check speed furry

@@ -1,0 +1,68 @@
+{
+  "display": {
+    "icon": {
+      "id": "furry_dimension:uwu_sapling"
+    },
+    "title": {
+      "translate": "advancements.furry_dimension.visit_biomes.title"
+    },
+    "description": {
+      "translate": "advancements.furry_dimension.visit_biomes.description"
+    },
+    "frame": "goal"
+  },
+  "criteria": {
+    "owo": {
+      "trigger": "minecraft:location",
+      "conditions": {
+        "player": [
+          {
+            "condition": "minecraft:entity_properties",
+            "entity": "this",
+            "predicate": {
+              "location": {
+                "biomes": "furry_dimension:owo_hills"
+              }
+            }
+          }
+        ]
+      }
+    },
+    "uwu": {
+      "trigger": "minecraft:location",
+      "conditions": {
+        "player": [
+          {
+            "condition": "minecraft:entity_properties",
+            "entity": "this",
+            "predicate": {
+              "location": {
+                "biomes": "furry_dimension:uwu_terraces"
+              }
+            }
+          }
+        ]
+      }
+    },
+    "tot": {
+      "trigger": "minecraft:location",
+      "conditions": {
+        "player": [
+          {
+            "condition": "minecraft:entity_properties",
+            "entity": "this",
+            "predicate": {
+              "location": {
+                "biomes": "furry_dimension:tot_lowlands"
+              }
+            }
+          }
+        ]
+      }
+    }
+  },
+  "parent": "furry_dimension:enter",
+  "rewards": {
+    "experience": 50
+  }
+}

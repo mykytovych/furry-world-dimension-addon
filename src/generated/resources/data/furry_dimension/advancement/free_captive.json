@@ -1,0 +1,23 @@
+{
+  "display": {
+    "icon": {
+      "id": "minecraft:lead"
+    },
+    "title": {
+      "translate": "advancements.furry_dimension.free_captive.title"
+    },
+    "description": {
+      "translate": "advancements.furry_dimension.free_captive.description"
+    },
+    "frame": "goal"
+  },
+  "criteria": {
+    "freed": {
+      "trigger": "furry_dimension:free_captive"
+    }
+  },
+  "parent": "furry_dimension:find_settlement",
+  "rewards": {
+    "experience": 50
+  }
+}

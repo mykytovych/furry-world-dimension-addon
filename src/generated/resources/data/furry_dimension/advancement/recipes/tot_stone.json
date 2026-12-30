@@ -1,0 +1,31 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_ingredient": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "furry_dimension:tot_stone"
+          }
+        ]
+      }
+    }
+  },
+  "rewards": {
+    "recipes": [
+      "furry_dimension:tot_stone_stairs",
+      "furry_dimension:tot_stone_stairs_from_tot_stone_stonecutting",
+      "furry_dimension:tot_stone_slab",
+      "furry_dimension:tot_stone_slab_from_tot_stone_stonecutting",
+      "furry_dimension:tot_stone_brick_stairs_from_tot_stone_stonecutting",
+      "furry_dimension:tot_stone_brick_slab_from_tot_stone_stonecutting",
+      "furry_dimension:tot_stone_brick_wall_from_tot_stone_stonecutting",
+      "furry_dimension:tot_stone_bricks_from_tot_stone_stonecutting",
+      "furry_dimension:tot_stone_bricks",
+      "furry_dimension:tot_stone_button",
+      "furry_dimension:tot_stone_pressure_plate",
+      "furry_dimension:tear_tiles_from_tot_stone_stonecutting"
+    ]
+  }
+}

@@ -1,0 +1,26 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_ingredient": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "furry_dimension:tot_cobblestone"
+          }
+        ]
+      }
+    }
+  },
+  "rewards": {
+    "recipes": [
+      "furry_dimension:tot_cobblestone_stairs",
+      "furry_dimension:tot_cobblestone_stairs_from_tot_cobblestone_stonecutting",
+      "furry_dimension:tot_cobblestone_slab",
+      "furry_dimension:tot_cobblestone_slab_from_tot_cobblestone_stonecutting",
+      "furry_dimension:tot_cobblestone_wall",
+      "furry_dimension:tot_cobblestone_wall_from_tot_cobblestone_stonecutting",
+      "furry_dimension:tot_stone_from_smelting"
+    ]
+  }
+}

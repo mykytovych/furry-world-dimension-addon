@@ -1,0 +1,23 @@
+{
+  "display": {
+    "icon": {
+      "id": "furry_dimension:owo_leaves"
+    },
+    "title": {
+      "translate": "advancements.furry_dimension.enter.title"
+    },
+    "description": {
+      "translate": "advancements.furry_dimension.enter.description"
+    },
+    "frame": "task"
+  },
+  "criteria": {
+    "arrived": {
+      "trigger": "minecraft:changed_dimension",
+      "conditions": {
+        "to": "furry_dimension:furry_dimension"
+      }
+    }
+  },
+  "parent": "furry_dimension:root"
+}
