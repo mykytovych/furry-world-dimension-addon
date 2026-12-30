@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "axis=x": {
+      "model": "furry_dimension:block/furry_portal_ns"
+    },
+    "axis=z": {
+      "model": "furry_dimension:block/furry_portal_ew"
+    }
+  }
+}

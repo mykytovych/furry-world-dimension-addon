@@ -7,9 +7,13 @@ import java.util.List;
 import java.util.Map;
 import java.util.TreeMap;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
 import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.world.InteractionHand;
+import net.minecraft.world.InteractionResult;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.level.block.Block;
@@ -17,6 +21,8 @@ import net.minecraft.world.level.block.LeavesBlock;
 import net.minecraft.world.level.block.LiquidBlock;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.levelgen.Heightmap;
+import net.minecraft.world.phys.BlockHitResult;
+import net.minecraft.world.phys.Vec3;
 
 /** Checks that look at the running game. They throw an error when something is wrong. */
 final class Checks {
@@ -30,6 +36,11 @@ final class Checks {
             case "goto" -> goTo(player, words[1], Integer.parseInt(words[2]));
             case "leaves" -> checkLeaves(player);
             case "pond" -> goToPond(player);
+            case "use" -> useItem(player, words[1], new BlockPos(Integer.parseInt(words[2]), Integer.parseInt(words[3]), Integer.parseInt(words[4])));
+            case "where" -> (player.isSleeping() ? "asleep " + player.getSleepTimer() + ", " : "") + "health " + player.getHealth() + ", " + player.level().dimension().location().getPath() + " " + player.blockPosition().toShortString() + ", time "
+                    + player.level().getDayTime() + ", in portal block " + player.level().getBlockState(player.blockPosition());
+            case "expect" -> expect(player, words[1], words[2]);
+            case "sleep" -> String.valueOf(player.startSleepInBed(player.blockPosition()));
             case "ores" -> countOres(player);
             case "surface" -> toSurface(player, Integer.parseInt(words[1]));
             case "wall_of_blocks" -> placeAllBlocks(player);
@@ -188,5 +199,27 @@ final class Checks {
         }
         player.teleportTo(level, best.getX(), best.getY() + 28, best.getZ(), 0.0F, 90.0F);
         return best.toShortString() + ", samples " + found;
+    }
+
+    /** Clicks with an item on top of a block, like a player would. */
+    private static String useItem(ServerPlayer player, String item, BlockPos pos) {
+        ItemStack stack = new ItemStack(BuiltInRegistries.ITEM.get(ResourceLocation.parse(item)), 2);
+        player.setItemInHand(InteractionHand.MAIN_HAND, stack);
+        InteractionResult result = player.gameMode.useItemOn(player, player.level(), stack, InteractionHand.MAIN_HAND,
+                new BlockHitResult(Vec3.atCenterOf(pos).add(0.0, 0.5, 0.0), Direction.UP, pos, false));
+        return result + ", left " + player.getMainHandItem().getCount();
+    }
+
+    private static String expect(ServerPlayer player, String what, String value) {
+        String found = switch (what) {
+            case "dimension" -> player.level().dimension().location().getPath();
+            case "day" -> String.valueOf(player.level().isDay());
+            case "block" -> BuiltInRegistries.BLOCK.getKey(player.level().getBlockState(player.blockPosition()).getBlock()).getPath();
+            default -> throw new IllegalArgumentException(what);
+        };
+        if (!found.equals(value)) {
+            throw new AssertionError(what + " is " + found + " instead of " + value);
+        }
+        return "ok";
     }
 }

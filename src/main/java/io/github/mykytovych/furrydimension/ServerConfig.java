@@ -19,6 +19,19 @@ public final class ServerConfig {
 
     static {
         BUILDER.pop();
+        BUILDER.comment("The portal to the furry dimension.").push("portal");
+    }
+
+    public static final ModConfigSpec.IntValue PORTAL_DELAY = BUILDER
+            .comment("How many ticks a player has to stand in the portal. 20 ticks are a second. In creative mode it is always 1.")
+            .defineInRange("delay", 60, 1, 1200);
+
+    public static final ModConfigSpec.IntValue PORTAL_SEARCH_RADIUS = BUILDER
+            .comment("A portal leads to an existing one on the other side if it is not farther away than this many blocks. Otherwise a new one appears.")
+            .defineInRange("search_radius", 64, 8, 128);
+
+    static {
+        BUILDER.pop();
     }
 
     static final ModConfigSpec SPEC = BUILDER.build();

@@ -3,6 +3,7 @@ package io.github.mykytovych.furrydimension.registry;
 import io.github.mykytovych.furrydimension.FurryDimension;
 import io.github.mykytovych.furrydimension.block.MarshmallowTorchBlock;
 import io.github.mykytovych.furrydimension.block.MarshmallowWallTorchBlock;
+import io.github.mykytovych.furrydimension.portal.FurryPortalBlock;
 import io.github.mykytovych.furrydimension.world.BiomeKind;
 import java.util.EnumMap;
 import java.util.Map;
@@ -46,6 +47,12 @@ public final class ModBlocks {
             registerWithoutItem("marshmallow_torch", MarshmallowTorchBlock::new, TORCH_PROPERTIES);
     public static final DeferredBlock<MarshmallowWallTorchBlock> MARSHMALLOW_WALL_TORCH = registerWithoutItem("marshmallow_wall_torch",
             properties -> new MarshmallowWallTorchBlock(properties.lootFrom(MARSHMALLOW_TORCH)), TORCH_PROPERTIES);
+
+    /** The frame of the portals that the game builds itself. It drops nothing, or everybody could farm Owonite with portals. */
+    public static final DeferredBlock<Block> DORMANT_OWONITE_BLOCK = register("dormant_owonite_block", Block::new, properties -> properties
+            .mapColor(MapColor.TERRACOTTA_PINK).requiresCorrectToolForDrops().strength(5.0F, 6.0F).sound(SoundType.METAL).noLootTable());
+    public static final DeferredBlock<FurryPortalBlock> FURRY_PORTAL = registerWithoutItem("furry_portal", FurryPortalBlock::new, properties -> properties
+            .noCollission().strength(-1.0F).sound(SoundType.GLASS).lightLevel(state -> 11).pushReaction(PushReaction.BLOCK).noLootTable());
 
     private ModBlocks() {
     }

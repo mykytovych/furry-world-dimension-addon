@@ -1,0 +1,40 @@
+# Lights a portal, travels there and back and sleeps on the other side.
+/gamemode survival
+/time set 6000
+/fill -6 99 -6 12 99 12 minecraft:grass_block
+/fill 0 100 0 3 104 0 furry_world:owonite_block
+/fill 1 101 0 2 103 0 minecraft:air
+# The corners do not matter.
+/setblock 0 104 0 minecraft:air
+/setblock 3 100 0 minecraft:stone
+/tp @s 1.5 100 5 180 0
+wait 10
+check use furry_world:uwunite 1 100 0
+wait 5
+shot portal_overworld
+/tp @s 2.0 101 0.5 180 0
+check expect block furry_portal
+wait 30
+check expect dimension overworld
+wait 60
+check expect dimension furry_dimension
+check where
+wait 20
+chunks
+/summon minecraft:marker
+/tp @s ~ ~1 ~7 180 5
+shot portal_there
+# Back again.
+/tp @s @e[type=minecraft:marker,limit=1]
+wait 5
+check where
+check expect block furry_portal
+wait 70
+check expect dimension overworld
+check where
+# Without its frame the portal closes.
+/setblock 0 102 0 minecraft:air
+wait 3
+/tp @s 1.5 101 0.5
+check expect block air
+shot portal_closed

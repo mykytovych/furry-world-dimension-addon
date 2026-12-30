@@ -4,6 +4,7 @@ import com.mojang.logging.LogUtils;
 import io.github.mykytovych.furrydimension.registry.ModBlocks;
 import io.github.mykytovych.furrydimension.registry.ModCreativeTabs;
 import io.github.mykytovych.furrydimension.registry.ModItems;
+import io.github.mykytovych.furrydimension.registry.ModPoiTypes;
 import io.github.mykytovych.furrydimension.registry.ModWorldgen;
 import net.minecraft.resources.ResourceLocation;
 import net.neoforged.bus.api.IEventBus;
@@ -21,6 +22,7 @@ public final class FurryDimension {
         ModBlocks.BLOCKS.register(modEventBus);
         ModItems.ITEMS.register(modEventBus);
         ModCreativeTabs.TABS.register(modEventBus);
+        ModPoiTypes.TYPES.register(modEventBus);
         ModWorldgen.register(modEventBus);
         modEventBus.addListener(ModBlocks::addSignsToBlockEntities);
         modEventBus.addListener(ModBlocks::setUpBlocks);

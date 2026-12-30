@@ -1,0 +1,24 @@
+# A bed works in the furry dimension and the night passes.
+/gamemode creative
+/execute in furry_dimension:furry_dimension run tp @s 0 200 0
+wait 20
+/fill -3 199 -3 3 199 3 minecraft:stone
+/tp @s 0 200 0
+/setblock 0 200 1 minecraft:pink_bed[part=foot,facing=south]
+/setblock 0 200 2 minecraft:pink_bed[part=head,facing=south]
+/gamerule doDaylightCycle true
+/gamerule doWeatherCycle true
+/weather rain
+/time set 14000
+wait 60
+/gamemode survival
+/tp @s 0 200 2
+check where
+check sleep
+wait 50
+check where
+wait 30
+check where
+wait 80
+check where
+check expect day true

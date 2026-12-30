@@ -48,6 +48,7 @@
     "furry_dimension:tot_stone_pressure_plate",
     "furry_dimension:tot_marshmallow_ore",
     "furry_dimension:tot_iron_ore",
-    "furry_dimension:tot_totonite_ore"
+    "furry_dimension:tot_totonite_ore",
+    "furry_dimension:dormant_owonite_block"
   ]
 }
