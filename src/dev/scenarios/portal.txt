@@ -19,9 +19,12 @@ check expect dimension overworld
 wait 60
 check expect dimension furry_dimension
 check where
+# Animals may push the player out of the portal while the land loads, so the place is remembered first.
+/summon minecraft:marker
 wait 20
 chunks
-/summon minecraft:marker
+check where
+check mobs 6
 /tp @s ~ ~1 ~7 180 5
 shot portal_there
 # Back again. Like with Nether portals, one has to stay outside for half a second first.
