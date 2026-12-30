@@ -2,6 +2,7 @@
 
 Usage: python tools/resources/generate.py
 """
+import dungeons
 import families
 import marshmallow
 import portal
@@ -31,6 +32,7 @@ def main():
     portal.generate()
     worldgen.generate()
     settlements.generate()
+    dungeons.generate()
     data_maps()
     flush()
 

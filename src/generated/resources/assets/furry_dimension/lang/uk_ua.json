@@ -123,5 +123,9 @@
   "biome.furry_dimension.owo_hills": "OwO-пагорби",
   "biome.furry_dimension.uwu_terraces": "UwU-тераси",
   "biome.furry_dimension.tot_lowlands": "ToT-низини",
-  "dimension.furry_dimension.furry_dimension": "Вимір фурі"
+  "dimension.furry_dimension.furry_dimension": "Вимір фурі",
+  "entity.furry_dimension.barbarian_chieftain": "Ватажок варварів",
+  "item.furry_dimension.barbarian_chieftain_spawn_egg": "Яйце виклику ватажка варварів",
+  "item.furry_dimension.chieftain_horn": "Ріг ватажка",
+  "item.furry_dimension.chieftain_horn.description": "Почувши його, вовки-варвари занепадають духом"
 }

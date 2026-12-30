@@ -114,7 +114,6 @@ neoForge {
 
 dependencies {
     implementation "io.github.mykytovych.furryworld:furry_world:${furry_world_version}"
-    // Furry World needs it to run.
     implementation "software.bernie.geckolib:geckolib-neoforge-${minecraft_version}:${geckolib_version}"
 }
 
@@ -125,6 +124,7 @@ var generateModMetadata = tasks.register('generateModMetadata', ProcessResources
             neo_version            : neo_version,
             loader_version_range   : loader_version_range,
             furry_world_version    : furry_world_version,
+            geckolib_version       : geckolib_version,
             mod_id                 : mod_id,
             mod_name               : mod_name,
             mod_license            : mod_license,

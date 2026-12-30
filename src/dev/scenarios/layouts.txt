@@ -1,0 +1,4 @@
+# How dungeons are laid out.
+check layouts owo_wolf_den 10
+check layouts uwu_wolf_den 6
+check layouts tot_wolf_den 6

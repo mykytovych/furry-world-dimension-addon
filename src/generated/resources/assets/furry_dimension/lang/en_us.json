@@ -123,5 +123,9 @@
   "biome.furry_dimension.owo_hills": "OwO Hills",
   "biome.furry_dimension.uwu_terraces": "UwU Terraces",
   "biome.furry_dimension.tot_lowlands": "ToT Lowlands",
-  "dimension.furry_dimension.furry_dimension": "Furry Dimension"
+  "dimension.furry_dimension.furry_dimension": "Furry Dimension",
+  "entity.furry_dimension.barbarian_chieftain": "Barbarian Chieftain",
+  "item.furry_dimension.barbarian_chieftain_spawn_egg": "Barbarian Chieftain Spawn Egg",
+  "item.furry_dimension.chieftain_horn": "Chieftain's Horn",
+  "item.furry_dimension.chieftain_horn.description": "Barbarian wolves lose heart when they hear it"
 }

@@ -1,0 +1,34 @@
+# The den of the barbarian wolves.
+/gamemode spectator
+/time set 5000
+/execute in furry_dimension:furry_dimension run tp @s 0 200 0
+wait 5
+check structure owo_wolf_den 6
+/tp @s ~14 ~4 ~-14 45 30
+wait 10
+chunks
+shot tower
+/tp @s ~-14 ~-10 ~14
+check mobs 90
+check inside throne 12 6 6 0 15
+wait 20
+chunks
+shot throne
+check inside hub 8 5 2 0 20
+wait 10
+chunks
+shot hub
+/kill @e[type=furry_world:wolf]
+check inside throne 12 3 12 0 5
+/gamemode survival
+/effect give @s minecraft:night_vision 60
+/effect give @s minecraft:resistance 60 2
+wait 30
+shot fight_1
+wait 60
+shot fight_2
+check boss
+/damage @e[type=furry_dimension:barbarian_chieftain,limit=1] 50 minecraft:generic
+wait 30
+check mobs 40
+check boss

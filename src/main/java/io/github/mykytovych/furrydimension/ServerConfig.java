@@ -32,11 +32,63 @@ public final class ServerConfig {
 
     static {
         BUILDER.pop();
+        BUILDER.comment("Dungeons. Changes of the distances only affect newly generated chunks.").push("dungeons");
+    }
+
+    public static final Spread WOLF_DENS = new Spread("wolf_dens", "Dens of barbarian wolves.", 18, 7);
+    public static final Spread TEMPLES_OF_TEARS = new Spread("temples_of_tears", "Flooded temples in the ToT biome.", 14, 5);
+    public static final Spread CAPTURED_SETTLEMENTS = new Spread("captured_settlements", "Settlements that barbarian wolves have taken.", 30, 10);
+
+    static {
+        BUILDER.pop();
+        BUILDER.comment("The chieftain of the barbarians and his horn. Changes of his strength apply when he is loaded again.").push("chieftain");
+    }
+
+    public static final ModConfigSpec.IntValue CHIEFTAIN_HEALTH = BUILDER
+            .comment("His health. A player has 20.")
+            .defineInRange("health", 120, 1, 1024);
+
+    public static final ModConfigSpec.IntValue CHIEFTAIN_DAMAGE = BUILDER
+            .comment("The damage of his club on normal difficulty.")
+            .defineInRange("damage", 8, 0, 100);
+
+    public static final ModConfigSpec.IntValue CHIEFTAIN_PACK_SIZE = BUILDER
+            .comment("How many wolves come when he howls. He does it twice in a fight.")
+            .defineInRange("pack_size", 2, 0, 16);
+
+    public static final ModConfigSpec.IntValue HORN_RADIUS = BUILDER
+            .comment("How far away, in blocks, wolves are afraid of the horn.")
+            .defineInRange("horn_radius", 24, 1, 64);
+
+    public static final ModConfigSpec.IntValue HORN_DURATION = BUILDER
+            .comment("How many seconds wolves stay slow and weak.")
+            .defineInRange("horn_duration", 15, 1, 600);
+
+    public static final ModConfigSpec.IntValue HORN_COOLDOWN = BUILDER
+            .comment("How many seconds a player has to wait before blowing the horn again.")
+            .defineInRange("horn_cooldown", 60, 0, 3600);
+
+    static {
+        BUILDER.pop();
     }
 
     static final ModConfigSpec SPEC = BUILDER.build();
 
     private ServerConfig() {
+    }
+
+    /** How far apart structures of one kind are. */
+    public static final class Spread {
+        public final ModConfigSpec.IntValue spacing;
+        public final ModConfigSpec.IntValue separation;
+
+        private Spread(String name, String comment, int average, int smallest) {
+            BUILDER.comment(comment).push(name);
+            spacing = BUILDER.comment("Average distance between them, in chunks. Many places are too steep or wet, so they are rarer than this.").worldRestart().defineInRange("spacing", average, 4, 4096);
+            separation = BUILDER.comment("Smallest distance between them, in chunks. It has to be lower than spacing.").worldRestart()
+                    .defineInRange("separation", smallest, 0, 4095);
+            BUILDER.pop();
+        }
     }
 
     /** How often an ore appears and where. */

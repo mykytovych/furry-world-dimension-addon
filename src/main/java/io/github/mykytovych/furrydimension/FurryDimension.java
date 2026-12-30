@@ -3,6 +3,7 @@ package io.github.mykytovych.furrydimension;
 import com.mojang.logging.LogUtils;
 import io.github.mykytovych.furrydimension.registry.ModBlocks;
 import io.github.mykytovych.furrydimension.registry.ModCreativeTabs;
+import io.github.mykytovych.furrydimension.registry.ModEntities;
 import io.github.mykytovych.furrydimension.registry.ModItems;
 import io.github.mykytovych.furrydimension.registry.ModLootModifiers;
 import io.github.mykytovych.furrydimension.registry.ModPoiTypes;
@@ -21,11 +22,13 @@ public final class FurryDimension {
 
     public FurryDimension(IEventBus modEventBus, ModContainer modContainer) {
         ModBlocks.BLOCKS.register(modEventBus);
+        ModEntities.ENTITY_TYPES.register(modEventBus);
         ModItems.ITEMS.register(modEventBus);
         ModCreativeTabs.TABS.register(modEventBus);
         ModPoiTypes.TYPES.register(modEventBus);
         ModLootModifiers.TYPES.register(modEventBus);
         ModWorldgen.register(modEventBus);
+        modEventBus.addListener(ModEntities::createAttributes);
         modEventBus.addListener(ModBlocks::addSignsToBlockEntities);
         modEventBus.addListener(ModBlocks::setUpBlocks);
 

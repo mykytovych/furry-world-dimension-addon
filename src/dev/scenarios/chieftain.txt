@@ -1,0 +1,13 @@
+# How dens are laid out, and the chieftain from up close.
+check layouts owo_wolf_den 12
+/gamemode spectator
+/time set 6000
+/tp @s 0 100 0 0 0
+wait 20
+/fill -8 99 -8 8 99 12 minecraft:smooth_stone
+/summon furry_dimension:barbarian_chieftain -1.2 100 5 {NoAI:1b,Rotation:[180f,0f]}
+/summon furry_dimension:barbarian_chieftain 1.6 100 5 {NoAI:1b,Rotation:[25f,0f]}
+/summon furry_world:wolf 3.6 100 5 {NoAI:1b,Rotation:[180f,0f]}
+/tp @s 0.8 100.6 0 0 2
+wait 20
+shot chieftain

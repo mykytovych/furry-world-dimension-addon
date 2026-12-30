@@ -1,6 +1,7 @@
 package io.github.mykytovych.furrydimension.registry;
 
 import io.github.mykytovych.furrydimension.FurryDimension;
+import io.github.mykytovych.furrydimension.item.ChieftainHornItem;
 import io.github.mykytovych.furrydimension.world.BiomeKind;
 import java.util.EnumMap;
 import java.util.Map;
@@ -8,8 +9,10 @@ import net.minecraft.core.Direction;
 import net.minecraft.world.item.BoatItem;
 import net.minecraft.world.item.HangingSignItem;
 import net.minecraft.world.item.Item;
+import net.minecraft.world.item.Rarity;
 import net.minecraft.world.item.SignItem;
 import net.minecraft.world.item.StandingAndWallBlockItem;
+import net.neoforged.neoforge.common.DeferredSpawnEggItem;
 import net.neoforged.neoforge.registries.DeferredItem;
 import net.neoforged.neoforge.registries.DeferredRegister;
 
@@ -33,6 +36,11 @@ public final class ModItems {
             CHEST_BOATS.put(kind, ITEMS.registerItem(name + "_chest_boat", properties -> new BoatItem(true, BoatTypes.of(kind), properties.stacksTo(1))));
         }
     }
+
+    public static final DeferredItem<ChieftainHornItem> CHIEFTAIN_HORN = ITEMS.registerItem("chieftain_horn",
+            properties -> new ChieftainHornItem(properties.stacksTo(1).rarity(Rarity.RARE)));
+    public static final DeferredItem<DeferredSpawnEggItem> CHIEFTAIN_SPAWN_EGG = ITEMS.registerItem("barbarian_chieftain_spawn_egg",
+            properties -> new DeferredSpawnEggItem(ModEntities.BARBARIAN_CHIEFTAIN, 0x2B2A33, 0xC0392B, properties));
 
     private ModItems() {
     }

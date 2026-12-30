@@ -1,6 +1,7 @@
 package io.github.mykytovych.furrydimension.dev;
 
 import io.github.mykytovych.furrydimension.FurryDimension;
+import io.github.mykytovych.furrydimension.entity.ChieftainEntity;
 import io.github.mykytovych.furrydimension.world.ModDimensions;
 import com.mojang.datafixers.util.Pair;
 import io.github.mykytovych.furryworld.world.ReputationEvents;
@@ -25,13 +26,18 @@ import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.Mob;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
+import net.minecraft.world.level.ChunkPos;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.LeavesBlock;
 import net.minecraft.world.level.block.LiquidBlock;
+import net.minecraft.world.level.block.Mirror;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.levelgen.Heightmap;
 import net.minecraft.world.level.levelgen.structure.Structure;
+import net.minecraft.world.level.levelgen.structure.PoolElementStructurePiece;
+import net.minecraft.world.level.levelgen.structure.StructurePiece;
 import net.minecraft.world.level.levelgen.structure.StructureStart;
+import net.minecraft.world.level.levelgen.structure.templatesystem.StructureTemplate;
 import net.minecraft.world.level.storage.loot.LootParams;
 import net.minecraft.world.level.storage.loot.parameters.LootContextParamSets;
 import net.minecraft.world.level.storage.loot.parameters.LootContextParams;
@@ -58,6 +64,12 @@ final class Checks {
             case "sleep" -> String.valueOf(player.startSleepInBed(player.blockPosition()));
             case "structure" -> goToStructure(player, words[1], Integer.parseInt(words[2]));
             case "settlement" -> checkSettlement(player);
+            case "mobs" -> countMobs(player, Integer.parseInt(words[1]));
+            case "inside" -> goInside(player, words);
+            case "boss" -> player.serverLevel().getEntitiesOfClass(ChieftainEntity.class, player.getBoundingBox().inflate(60)).stream()
+                    .map(boss -> "health " + boss.getHealth() + "/" + boss.getMaxHealth() + ", target " + boss.getTarget() + ", at " + boss.blockPosition())
+                    .toList().toString();
+            case "layouts" -> listLayouts(player.server.getLevel(ModDimensions.FURRY_DIMENSION), words[1], Integer.parseInt(words[2]));
             case "ores" -> countOres(player);
             case "surface" -> toSurface(player, Integer.parseInt(words[1]));
             case "wall_of_blocks" -> placeAllBlocks(player);
@@ -293,5 +305,63 @@ final class Checks {
         return "inhabited " + Settlements.isInhabited(level, stand) + ", residents " + Settlements.countResidents(level, stand) + ", beds "
                 + Settlements.getSize(level, stand).beds().size() + ", radius " + Settlements.getSize(level, stand).radius() + ", building blocks " + parts
                 + ", foreign " + vanilla + ", mobs " + residents + ", gifts " + gifts;
+    }
+
+    private static String countMobs(ServerPlayer player, int radius) {
+        Map<String, Integer> counts = new TreeMap<>();
+        player.serverLevel().getEntitiesOfClass(Mob.class, player.getBoundingBox().inflate(radius))
+                .forEach(mob -> counts.merge(BuiltInRegistries.ENTITY_TYPE.getKey(mob.getType()).getPath(), 1, Integer::sum));
+        return counts.toString();
+    }
+
+    /** Moves the player into a piece of the structure around him. The position is given in the coordinates of the structure file. */
+    private static String goInside(ServerPlayer player, String[] words) {
+        ServerLevel level = player.serverLevel();
+        List<String> names = new ArrayList<>();
+        for (int x = -2; x <= 2; x++) {
+            for (int z = -2; z <= 2; z++) {
+                for (StructureStart start : level.structureManager().startsForStructure(new ChunkPos(player.chunkPosition().x + x, player.chunkPosition().z + z),
+                        structure -> true)) {
+                    for (StructurePiece piece : start.getPieces()) {
+                        PoolElementStructurePiece poolPiece = (PoolElementStructurePiece) piece;
+                        String element = poolPiece.getElement().toString();
+                        names.add(element.replaceAll(".*/", "").replaceAll("[\\])].*", ""));
+                        if (element.contains("/" + words[1])) {
+                            BlockPos offset = new BlockPos(Integer.parseInt(words[2]), Integer.parseInt(words[3]), Integer.parseInt(words[4]));
+                            BlockPos pos = StructureTemplate.transform(offset, Mirror.NONE, poolPiece.getRotation(), BlockPos.ZERO).offset(poolPiece.getPosition());
+                            float turn = poolPiece.getRotation().ordinal() * 90.0F + Float.parseFloat(words[5]);
+                            player.teleportTo(level, pos.getX() + 0.5, pos.getY(), pos.getZ() + 0.5, turn, Float.parseFloat(words[6]));
+                            return words[1] + " at " + pos.toShortString();
+                        }
+                    }
+                }
+            }
+        }
+        throw new AssertionError("no " + words[1] + " among " + names);
+    }
+
+    /** Plans the structure in many chunks without building it and shows which pieces it gets. */
+    private static String listLayouts(ServerLevel level, String name, int amount) {
+        Structure structure = level.registryAccess().registryOrThrow(Registries.STRUCTURE).getOrThrow(ResourceKey.create(Registries.STRUCTURE, FurryDimension.id(name)));
+        StringBuilder result = new StringBuilder();
+        int tried = 0;
+        int found = 0;
+        for (int chunk = 0; found < amount && chunk < 3000; chunk++) {
+            tried++;
+            ChunkPos pos = new ChunkPos(chunk % 55 * 9 - 250, chunk / 55 * 9 - 250);
+            StructureStart start = structure.generate(level.registryAccess(), level.getChunkSource().getGenerator(),
+                    level.getChunkSource().getGenerator().getBiomeSource(), level.getChunkSource().randomState(), level.getStructureManager(), level.getSeed(),
+                    pos, 0, level, structure.biomes()::contains);
+            if (start.isValid()) {
+                found++;
+                Map<String, Integer> pieces = new TreeMap<>();
+                for (StructurePiece piece : start.getPieces()) {
+                    String element = ((PoolElementStructurePiece) piece).getElement().toString();
+                    pieces.merge(element.replaceAll(".*/", "").replaceAll("[\\])].*", ""), 1, Integer::sum);
+                }
+                result.append(System.lineSeparator()).append(pieces);
+            }
+        }
+        return found + " of " + tried + " places" + result;
     }
 }
