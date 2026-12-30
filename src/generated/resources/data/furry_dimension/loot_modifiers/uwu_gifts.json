@@ -9,25 +9,28 @@
     "minecraft:charcoal": "furry_dimension:fiery_marshmallow",
     "minecraft:raw_copper": "minecraft:raw_iron"
   },
-  "conditions": [
-    {
-      "condition": "minecraft:any_of",
-      "terms": [
-        {
-          "condition": "neoforge:loot_table_id",
-          "loot_table_id": "furry_world:gameplay/miner_gift"
-        },
-        {
-          "condition": "neoforge:loot_table_id",
-          "loot_table_id": "furry_world:gameplay/lumberjack_gift"
+  "condition": {
+    "type": "minecraft:all_of",
+    "terms": [
+      {
+        "type": "minecraft:any_of",
+        "terms": [
+          {
+            "type": "neoforge:loot_table_id",
+            "loot_table_id": "furry_world:gameplay/miner_gift"
+          },
+          {
+            "type": "neoforge:loot_table_id",
+            "loot_table_id": "furry_world:gameplay/lumberjack_gift"
+          }
+        ]
+      },
+      {
+        "type": "minecraft:location_check",
+        "predicate": {
+          "biomes": "furry_dimension:uwu_terraces"
         }
-      ]
-    },
-    {
-      "condition": "minecraft:location_check",
-      "predicate": {
-        "biomes": "furry_dimension:uwu_terraces"
       }
-    }
-  ]
+    ]
+  }
 }

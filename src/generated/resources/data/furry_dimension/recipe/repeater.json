@@ -6,15 +6,9 @@
     "III"
   ],
   "key": {
-    "#": {
-      "item": "minecraft:redstone_torch"
-    },
-    "X": {
-      "item": "minecraft:redstone"
-    },
-    "I": {
-      "tag": "furry_dimension:stones"
-    }
+    "#": "minecraft:redstone_torch",
+    "X": "minecraft:redstone",
+    "I": "#furry_dimension:stones"
   },
   "result": {
     "id": "minecraft:repeater",

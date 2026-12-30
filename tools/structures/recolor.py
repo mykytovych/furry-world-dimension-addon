@@ -1,13 +1,15 @@
 """Rebuilds the settlements of Furry World (MIT) from the blocks of the three biomes.
 
-Usage: python tools/structures/recolor.py <furry_world jar>
+Usage: python tools/structures/recolor.py
 """
 import copy
 import sys
-import zipfile
 from pathlib import Path
 
 from nbt import load, save, tag
+
+sys.path.append(str(Path(__file__).resolve().parents[1]))
+from core_jar import find_core_jar  # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[2]
 OUT = ROOT / 'src/main/resources/data/furry_dimension/structure/settlement'
@@ -92,7 +94,7 @@ def capture(root):
 
 
 def main():
-    jar = zipfile.ZipFile(sys.argv[1])
+    jar = find_core_jar()
     files = {name[len(SOURCE):-4]: load(jar.read(name)) for name in jar.namelist() if name.startswith(SOURCE) and name.endswith('.nbt')}
     for kind in KINDS:
         for name, root in files.items():

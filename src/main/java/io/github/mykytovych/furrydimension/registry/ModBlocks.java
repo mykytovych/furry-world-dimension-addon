@@ -13,17 +13,15 @@ import java.util.Map;
 import java.util.function.Function;
 import java.util.function.UnaryOperator;
 import net.minecraft.world.item.DoubleHighBlockItem;
+import net.minecraft.world.item.Item;
 import net.minecraft.world.level.block.Block;
-import net.minecraft.world.level.block.Blocks;
-import net.minecraft.world.level.block.FireBlock;
-import net.minecraft.world.level.block.FlowerPotBlock;
-import net.minecraft.world.level.block.SoundType;
-import net.minecraft.world.level.block.entity.BlockEntityType;
+import net.minecraft.world.level.block.entity.BlockEntityTypes;
+import net.minecraft.world.level.block.sounds.BlockSoundSets;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.block.state.properties.NoteBlockInstrument;
 import net.minecraft.world.level.material.MapColor;
 import net.minecraft.world.level.material.PushReaction;
-import net.neoforged.fml.event.lifecycle.FMLCommonSetupEvent;
+import net.minecraft.world.level.storage.loot.providers.number.ints.ContextIntProviders;
 import net.neoforged.neoforge.event.BlockEntityTypeAddBlocksEvent;
 import net.neoforged.neoforge.registries.DeferredBlock;
 import net.neoforged.neoforge.registries.DeferredRegister;
@@ -42,28 +40,29 @@ public final class ModBlocks {
     }
 
     public static final DeferredBlock<Block> FIERY_MARSHMALLOW_BLOCK = register("fiery_marshmallow_block", Block::new, properties -> properties
-            .mapColor(MapColor.COLOR_BROWN).instrument(NoteBlockInstrument.BASEDRUM).requiresCorrectToolForDrops().strength(5.0F, 6.0F));
+            .mapColor(MapColor.COLOR_BROWN).instrument(NoteBlockInstrument.BASEDRUM).requiresCorrectToolForDrops().strength(5.0F, 6.0F),
+            properties -> properties.cookingFuel(ContextIntProviders.COOKING_TIME_COAL_BLOCK));
 
     private static final UnaryOperator<BlockBehaviour.Properties> TORCH_PROPERTIES = properties -> properties
-            .noCollission().instabreak().lightLevel(state -> 14).sound(SoundType.WOOD).pushReaction(PushReaction.DESTROY);
+            .noCollision().instabreak().lightLevel(state -> 14).sound(BlockSoundSets.WOOD).pushReaction(PushReaction.POPPED);
     public static final DeferredBlock<MarshmallowTorchBlock> MARSHMALLOW_TORCH =
             registerWithoutItem("marshmallow_torch", MarshmallowTorchBlock::new, TORCH_PROPERTIES);
     public static final DeferredBlock<MarshmallowWallTorchBlock> MARSHMALLOW_WALL_TORCH = registerWithoutItem("marshmallow_wall_torch",
-            properties -> new MarshmallowWallTorchBlock(properties.lootFrom(MARSHMALLOW_TORCH)), TORCH_PROPERTIES);
+            properties -> new MarshmallowWallTorchBlock(wallVariant(properties, MARSHMALLOW_TORCH)), TORCH_PROPERTIES);
 
     /** The frame of the portals that the game builds itself. It drops nothing, or everybody could farm Owonite with portals. */
     public static final DeferredBlock<Block> DORMANT_OWONITE_BLOCK = register("dormant_owonite_block", Block::new, properties -> properties
-            .mapColor(MapColor.TERRACOTTA_PINK).requiresCorrectToolForDrops().strength(5.0F, 6.0F).sound(SoundType.METAL).noLootTable());
+            .mapColor(MapColor.TERRACOTTA_PINK).requiresCorrectToolForDrops().strength(5.0F, 6.0F).sound(BlockSoundSets.METAL).noLootTable());
     public static final DeferredBlock<FurryPortalBlock> FURRY_PORTAL = registerWithoutItem("furry_portal", FurryPortalBlock::new, properties -> properties
-            .noCollission().strength(-1.0F).sound(SoundType.GLASS).lightLevel(state -> 11).pushReaction(PushReaction.BLOCK).noLootTable());
+            .noCollision().strength(-1.0F).sound(BlockSoundSets.GLASS).lightLevel(state -> 11).pushReaction(PushReaction.IMMOVEABLE).noLootTable());
 
     // Parts of the temple of tears. Nobody gets the puzzle as a souvenir.
     public static final DeferredBlock<MoodStatueBlock> MOOD_STATUE = register("mood_statue", MoodStatueBlock::new, properties -> properties
-            .mapColor(MapColor.TERRACOTTA_CYAN).strength(-1.0F, 3600000.0F).noLootTable().noOcclusion().lightLevel(state -> 5).pushReaction(PushReaction.BLOCK));
+            .mapColor(MapColor.TERRACOTTA_CYAN).strength(-1.0F, 3600000.0F).noLootTable().noOcclusion().lightLevel(state -> 5).pushReaction(PushReaction.IMMOVEABLE));
     public static final DeferredBlock<MoodMuralBlock> MOOD_MURAL = register("mood_mural", MoodMuralBlock::new, properties -> properties
-            .mapColor(MapColor.TERRACOTTA_CYAN).strength(-1.0F, 3600000.0F).noLootTable().lightLevel(state -> 9).pushReaction(PushReaction.BLOCK));
+            .mapColor(MapColor.TERRACOTTA_CYAN).strength(-1.0F, 3600000.0F).noLootTable().lightLevel(state -> 9).pushReaction(PushReaction.IMMOVEABLE));
     public static final DeferredBlock<Block> TEAR_SEAL = register("tear_seal", Block::new, properties -> properties
-            .mapColor(MapColor.COLOR_CYAN).strength(-1.0F, 3600000.0F).noLootTable().sound(SoundType.GLASS).lightLevel(state -> 7).pushReaction(PushReaction.BLOCK));
+            .mapColor(MapColor.COLOR_CYAN).strength(-1.0F, 3600000.0F).noLootTable().sound(BlockSoundSets.GLASS).lightLevel(state -> 7).pushReaction(PushReaction.IMMOVEABLE));
     public static final DeferredBlock<Block> TEAR_TILES = register("tear_tiles", Block::new, properties -> properties
             .mapColor(MapColor.TERRACOTTA_CYAN).instrument(NoteBlockInstrument.BASEDRUM).requiresCorrectToolForDrops().strength(1.5F, 6.0F));
     public static final DeferredBlock<CrackedTearTileBlock> CRACKED_TEAR_TILES = register("cracked_tear_tiles", CrackedTearTileBlock::new,
@@ -75,46 +74,38 @@ public final class ModBlocks {
 
     static <B extends Block> DeferredBlock<B> register(String name, Function<BlockBehaviour.Properties, B> factory,
             UnaryOperator<BlockBehaviour.Properties> properties) {
+        return register(name, factory, properties, UnaryOperator.identity());
+    }
+
+    static <B extends Block> DeferredBlock<B> register(String name, Function<BlockBehaviour.Properties, B> factory,
+            UnaryOperator<BlockBehaviour.Properties> properties, UnaryOperator<Item.Properties> itemProperties) {
         DeferredBlock<B> block = registerWithoutItem(name, factory, properties);
-        ModItems.ITEMS.registerSimpleBlockItem(block);
+        ModItems.ITEMS.registerSimpleBlockItem(block, itemProperties);
         return block;
     }
 
     static <B extends Block> DeferredBlock<B> registerDoor(String name, Function<BlockBehaviour.Properties, B> factory,
-            UnaryOperator<BlockBehaviour.Properties> properties) {
+            UnaryOperator<BlockBehaviour.Properties> properties, UnaryOperator<Item.Properties> itemProperties) {
         DeferredBlock<B> block = registerWithoutItem(name, factory, properties);
-        ModItems.ITEMS.registerItem(name, itemProperties -> new DoubleHighBlockItem(block.get(), itemProperties));
+        ModItems.ITEMS.registerItem(name, item -> new DoubleHighBlockItem(block.get(), item), item -> itemProperties.apply(item.useBlockDescriptionPrefix()));
         return block;
+    }
+
+    /** A block on a wall drops the same as the standing one. */
+    static BlockBehaviour.Properties wallVariant(BlockBehaviour.Properties properties, DeferredBlock<?> standing) {
+        return properties.overrideLootTable(standing.get().getLootTable());
     }
 
     static <B extends Block> DeferredBlock<B> registerWithoutItem(String name, Function<BlockBehaviour.Properties, B> factory,
             UnaryOperator<BlockBehaviour.Properties> properties) {
-        return BLOCKS.registerBlock(name, blockProperties -> factory.apply(properties.apply(blockProperties)), BlockBehaviour.Properties.of());
+        return BLOCKS.registerBlock(name, factory, properties);
     }
 
     /** Without this the game would not keep the text of our signs. */
     public static void addSignsToBlockEntities(BlockEntityTypeAddBlocksEvent event) {
         for (WoodBlocks wood : WOODS.values()) {
-            event.modify(BlockEntityType.SIGN, wood.sign.get(), wood.wallSign.get());
-            event.modify(BlockEntityType.HANGING_SIGN, wood.hangingSign.get(), wood.wallHangingSign.get());
+            event.modify(BlockEntityTypes.SIGN, wood.sign.get(), wood.wallSign.get());
+            event.modify(BlockEntityTypes.HANGING_SIGN, wood.hangingSign.get(), wood.wallHangingSign.get());
         }
-    }
-
-    /** Lets players put saplings into flower pots and wood catch fire like in vanilla. */
-    public static void setUpBlocks(FMLCommonSetupEvent event) {
-        event.enqueueWork(() -> {
-            FireBlock fire = (FireBlock) Blocks.FIRE;
-            for (WoodBlocks wood : WOODS.values()) {
-                ((FlowerPotBlock) Blocks.FLOWER_POT).addPlant(wood.sapling.getId(), wood.pottedSapling);
-                for (DeferredBlock<?> trunk : new DeferredBlock<?>[] {wood.log, wood.wood, wood.strippedLog, wood.strippedWood}) {
-                    fire.setFlammable(trunk.get(), 5, 5);
-                }
-                for (DeferredBlock<?> boards : new DeferredBlock<?>[] {wood.planks, wood.stairs, wood.slab, wood.fence, wood.fenceGate}) {
-                    fire.setFlammable(boards.get(), 5, 20);
-                }
-                fire.setFlammable(wood.leaves.get(), 30, 60);
-            }
-            fire.setFlammable(FIERY_MARSHMALLOW_BLOCK.get(), 5, 5);
-        });
     }
 }

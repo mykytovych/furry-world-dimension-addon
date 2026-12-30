@@ -2,9 +2,7 @@
   "type": "minecraft:crafting_shapeless",
   "category": "misc",
   "ingredients": [
-    {
-      "item": "furry_dimension:fiery_marshmallow_block"
-    }
+    "furry_dimension:fiery_marshmallow_block"
   ],
   "result": {
     "id": "furry_dimension:fiery_marshmallow",

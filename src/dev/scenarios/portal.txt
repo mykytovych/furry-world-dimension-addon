@@ -24,7 +24,8 @@ chunks
 /summon minecraft:marker
 /tp @s ~ ~1 ~7 180 5
 shot portal_there
-# Back again.
+# Back again. Like with Nether portals, one has to stay outside for half a second first.
+wait 15
 /tp @s @e[type=minecraft:marker,limit=1]
 wait 5
 check where
@@ -38,3 +39,4 @@ wait 3
 /tp @s 1.5 101 0.5
 check expect block air
 shot portal_closed
+check advancements

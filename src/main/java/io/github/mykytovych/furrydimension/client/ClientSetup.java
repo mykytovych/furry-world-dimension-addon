@@ -3,29 +3,27 @@ package io.github.mykytovych.furrydimension.client;
 import io.github.mykytovych.furrydimension.FurryDimension;
 import io.github.mykytovych.furrydimension.registry.ModEntities;
 import io.github.mykytovych.furrydimension.world.BiomeKind;
-import net.minecraft.client.renderer.Sheets;
+import net.minecraft.client.model.geom.ModelLayers;
+import net.minecraft.client.renderer.entity.BoatRenderer;
 import net.neoforged.api.distmarker.Dist;
-import net.neoforged.bus.api.SubscribeEvent;
-import net.neoforged.fml.common.EventBusSubscriber;
-import net.neoforged.fml.event.lifecycle.FMLClientSetupEvent;
-import net.neoforged.neoforge.client.event.EntityRenderersEvent;
+import net.neoforged.bus.api.IEventBus;
+import net.neoforged.fml.common.Mod;
+import net.neoforged.neoforge.client.registries.DependentDeferredRegister;
 
-@EventBusSubscriber(modid = FurryDimension.MOD_ID, value = Dist.CLIENT)
-final class ClientSetup {
-    private ClientSetup() {
+@Mod(value = FurryDimension.MOD_ID, dist = Dist.CLIENT)
+public final class ClientSetup {
+    private static final DependentDeferredRegister.EntityRenderers RENDERERS = DependentDeferredRegister.createEntityRenderers(FurryDimension.MOD_ID);
+
+    static {
+        RENDERERS.registerRenderer(ModEntities.BARBARIAN_CHIEFTAIN, ChieftainRenderer::new);
+        for (BiomeKind kind : BiomeKind.values()) {
+            RENDERERS.registerRenderer(ModEntities.BOATS.get(kind), context -> new FurryBoatRenderer(context, ModelLayers.CHERRY_BOAT, "boat/", kind));
+            RENDERERS.registerRenderer(ModEntities.CHEST_BOATS.get(kind),
+                    context -> new FurryBoatRenderer(context, ModelLayers.CHERRY_CHEST_BOAT, "chest_boat/", kind));
+        }
     }
 
-    @SubscribeEvent
-    static void registerRenderers(EntityRenderersEvent.RegisterRenderers event) {
-        event.registerEntityRenderer(ModEntities.BARBARIAN_CHIEFTAIN.get(), ChieftainRenderer::new);
-    }
-
-    @SubscribeEvent
-    static void onSetup(FMLClientSetupEvent event) {
-        event.enqueueWork(() -> {
-            for (BiomeKind kind : BiomeKind.values()) {
-                Sheets.addWoodType(kind.woodType());
-            }
-        });
+    public ClientSetup(IEventBus modEventBus) {
+        RENDERERS.register(modEventBus);
     }
 }

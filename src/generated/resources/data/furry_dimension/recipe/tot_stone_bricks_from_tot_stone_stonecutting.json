@@ -1,8 +1,6 @@
 {
   "type": "minecraft:stonecutting",
-  "ingredient": {
-    "item": "furry_dimension:tot_stone"
-  },
+  "ingredient": "furry_dimension:tot_stone",
   "result": {
     "id": "furry_dimension:tot_stone_bricks",
     "count": 1

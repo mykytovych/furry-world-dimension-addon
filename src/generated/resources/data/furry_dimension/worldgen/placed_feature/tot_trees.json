@@ -40,8 +40,8 @@
       "predicate": {
         "type": "minecraft:would_survive",
         "state": {
-          "Name": "furry_dimension:tot_sapling",
-          "Properties": {
+          "id": "furry_dimension:tot_sapling",
+          "properties": {
             "stage": "0"
           }
         }

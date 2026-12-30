@@ -195,11 +195,13 @@ def wood_family(kind):
     name(f'block.{MOD}.{stripped_log}', f'Stripped {en} Log', f'Обтесана {en}-колода')
     name(f'block.{MOD}.{stripped_wood}', f'Stripped {en} Wood', f'Обтесана {en}-деревина')
     name(f'block.{MOD}.potted_{sapling}', f'Potted {en} Sapling', f'Саджанець {of} у горщику')
+    name(f'entity.{MOD}.{kind}_boat', f'{en} Boat', f'Човен з {of}')
+    name(f'entity.{MOD}.{kind}_chest_boat', f'{en} Boat with Chest', f'Човен зі скринею з {of}')
     name(f'item.{MOD}.{kind}_boat', f'{en} Boat', f'Човен з {of}')
     name(f'item.{MOD}.{kind}_chest_boat', f'{en} Boat with Chest', f'Човен зі скринею з {of}')
 
 
-CHAIN = 'minecraft:chain'
+CHAIN = 'minecraft:iron_chain'
 
 
 def shared_stone_recipes():

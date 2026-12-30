@@ -9,9 +9,8 @@ version="${mod_version}"
 displayName="${mod_name}"
 displayURL="https://github.com/mykytovych/furry-world-dimension-addon"
 authors="mykytovych"
-logoFile="furry_dimension_logo.png"
-logoBlur=false
-enumExtensions="META-INF/enumextensions.json"
+bannerFile="furry_dimension_logo.png"
+iconFile="furry_dimension_icon.png"
 description='''
 A dimension for Furry World with OwO, UwU and ToT biomes. Each has its own terrain, stone, trees, settlements and dungeons.
 '''

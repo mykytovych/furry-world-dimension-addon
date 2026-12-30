@@ -9,11 +9,9 @@
           "name": "furry_dimension:owo_stone_stairs"
         }
       ],
-      "conditions": [
-        {
-          "condition": "minecraft:survives_explosion"
-        }
-      ]
+      "condition": {
+        "type": "minecraft:survives_explosion"
+      }
     }
   ],
   "random_sequence": "furry_dimension:blocks/owo_stone_stairs"

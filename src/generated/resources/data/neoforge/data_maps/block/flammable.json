@@ -1,0 +1,128 @@
+{
+  "values": {
+    "furry_dimension:owo_log": {
+      "ignite_odds": 5,
+      "burn_odds": 5
+    },
+    "furry_dimension:stripped_owo_log": {
+      "ignite_odds": 5,
+      "burn_odds": 5
+    },
+    "furry_dimension:owo_planks": {
+      "ignite_odds": 5,
+      "burn_odds": 20
+    },
+    "furry_dimension:owo_stairs": {
+      "ignite_odds": 5,
+      "burn_odds": 20
+    },
+    "furry_dimension:owo_slab": {
+      "ignite_odds": 5,
+      "burn_odds": 20
+    },
+    "furry_dimension:owo_fence": {
+      "ignite_odds": 5,
+      "burn_odds": 20
+    },
+    "furry_dimension:owo_fence_gate": {
+      "ignite_odds": 5,
+      "burn_odds": 20
+    },
+    "furry_dimension:owo_leaves": {
+      "ignite_odds": 30,
+      "burn_odds": 60
+    },
+    "furry_dimension:owo_wood": {
+      "ignite_odds": 5,
+      "burn_odds": 5
+    },
+    "furry_dimension:stripped_owo_wood": {
+      "ignite_odds": 5,
+      "burn_odds": 5
+    },
+    "furry_dimension:uwu_log": {
+      "ignite_odds": 5,
+      "burn_odds": 5
+    },
+    "furry_dimension:stripped_uwu_log": {
+      "ignite_odds": 5,
+      "burn_odds": 5
+    },
+    "furry_dimension:uwu_planks": {
+      "ignite_odds": 5,
+      "burn_odds": 20
+    },
+    "furry_dimension:uwu_stairs": {
+      "ignite_odds": 5,
+      "burn_odds": 20
+    },
+    "furry_dimension:uwu_slab": {
+      "ignite_odds": 5,
+      "burn_odds": 20
+    },
+    "furry_dimension:uwu_fence": {
+      "ignite_odds": 5,
+      "burn_odds": 20
+    },
+    "furry_dimension:uwu_fence_gate": {
+      "ignite_odds": 5,
+      "burn_odds": 20
+    },
+    "furry_dimension:uwu_leaves": {
+      "ignite_odds": 30,
+      "burn_odds": 60
+    },
+    "furry_dimension:uwu_wood": {
+      "ignite_odds": 5,
+      "burn_odds": 5
+    },
+    "furry_dimension:stripped_uwu_wood": {
+      "ignite_odds": 5,
+      "burn_odds": 5
+    },
+    "furry_dimension:tot_log": {
+      "ignite_odds": 5,
+      "burn_odds": 5
+    },
+    "furry_dimension:stripped_tot_log": {
+      "ignite_odds": 5,
+      "burn_odds": 5
+    },
+    "furry_dimension:tot_planks": {
+      "ignite_odds": 5,
+      "burn_odds": 20
+    },
+    "furry_dimension:tot_stairs": {
+      "ignite_odds": 5,
+      "burn_odds": 20
+    },
+    "furry_dimension:tot_slab": {
+      "ignite_odds": 5,
+      "burn_odds": 20
+    },
+    "furry_dimension:tot_fence": {
+      "ignite_odds": 5,
+      "burn_odds": 20
+    },
+    "furry_dimension:tot_fence_gate": {
+      "ignite_odds": 5,
+      "burn_odds": 20
+    },
+    "furry_dimension:tot_leaves": {
+      "ignite_odds": 30,
+      "burn_odds": 60
+    },
+    "furry_dimension:tot_wood": {
+      "ignite_odds": 5,
+      "burn_odds": 5
+    },
+    "furry_dimension:stripped_tot_wood": {
+      "ignite_odds": 5,
+      "burn_odds": 5
+    },
+    "furry_dimension:fiery_marshmallow_block": {
+      "ignite_odds": 5,
+      "burn_odds": 5
+    }
+  }
+}

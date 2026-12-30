@@ -4,28 +4,28 @@ import io.github.mykytovych.furrydimension.ServerConfig;
 import io.github.mykytovych.furryworld.entity.WolfEntity;
 import io.github.mykytovych.furryworld.registry.ModEntities;
 import java.util.List;
-import javax.annotation.Nullable;
+import java.util.UUID;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.particles.ParticleTypes;
-import net.minecraft.nbt.CompoundTag;
-import net.minecraft.nbt.NbtUtils;
 import net.minecraft.network.chat.Component;
-import net.minecraft.resources.ResourceKey;
 import net.minecraft.server.level.ServerBossEvent;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.util.Mth;
 import net.minecraft.world.BossEvent;
+import net.minecraft.world.entity.EntitySpawnReason;
 import net.minecraft.world.entity.EntityType;
-import net.minecraft.world.entity.MobSpawnType;
 import net.minecraft.world.entity.ai.attributes.AttributeSupplier;
 import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.entity.ai.goal.MoveTowardsRestrictionGoal;
 import net.minecraft.world.entity.monster.Monster;
 import net.minecraft.world.level.Level;
-import net.minecraft.world.level.storage.loot.LootTable;
+import net.minecraft.world.level.storage.ValueInput;
+import net.minecraft.world.level.storage.ValueOutput;
+import net.minecraft.world.phys.Vec3;
+import org.jspecify.annotations.Nullable;
 
 /** The leader of the barbarians. He guards his den, runs into his enemies and calls the pack when he gets hurt. */
 public class ChieftainEntity extends WolfEntity {
@@ -40,7 +40,7 @@ public class ChieftainEntity extends WolfEntity {
     private static final int PACK_SPREAD = 5;
     private static final int PACK_ATTEMPTS = 20;
 
-    private final ServerBossEvent bossBar = new ServerBossEvent(getDisplayName(), BossEvent.BossBarColor.RED, BossEvent.BossBarOverlay.NOTCHED_6);
+    private final ServerBossEvent bossBar = new ServerBossEvent(UUID.randomUUID(), getDisplayName(), BossEvent.BossBarColor.RED, BossEvent.BossBarOverlay.NOTCHED_6);
     /** The place he guards. */
     @Nullable
     private BlockPos den;
@@ -82,13 +82,13 @@ public class ChieftainEntity extends WolfEntity {
             if (den == null) {
                 den = blockPosition();
             }
-            restrictTo(den, DEN_RADIUS);
+            setHomeTo(den, DEN_RADIUS);
         }
     }
 
     @Override
-    protected void customServerAiStep() {
-        super.customServerAiStep();
+    protected void customServerAiStep(ServerLevel level) {
+        super.customServerAiStep(level);
         bossBar.setProgress(getHealth() / getMaxHealth());
         if (tickCount % TICKS_PER_SECOND != 0) {
             return;
@@ -114,13 +114,13 @@ public class ChieftainEntity extends WolfEntity {
 
     private void callPack() {
         ServerLevel level = (ServerLevel) level();
-        playSound(SoundEvents.WOLF_HOWL, 3.0F, 0.6F);
+        playSound(SoundEvents.RAID_HORN.value(), 3.0F, 0.6F);
         level.sendParticles(ParticleTypes.ANGRY_VILLAGER, getX(), getEyeY() + 0.6, getZ(), 8, 0.6, 0.4, 0.6, 0.0);
         for (int i = 0; i < ServerConfig.CHIEFTAIN_PACK_SIZE.get(); i++) {
-            WolfEntity wolf = ModEntities.WOLF.get().create(level);
+            WolfEntity wolf = ModEntities.WOLF.get().create(level, EntitySpawnReason.REINFORCEMENT);
             BlockPos pos = findPlace(level, wolf);
-            wolf.moveTo(pos.getX() + 0.5, pos.getY(), pos.getZ() + 0.5, getRandom().nextFloat() * 360.0F, 0.0F);
-            wolf.finalizeSpawn(level, level.getCurrentDifficultyAt(pos), MobSpawnType.REINFORCEMENT, null);
+            wolf.snapTo(pos.getX() + 0.5, pos.getY(), pos.getZ() + 0.5, getRandom().nextFloat() * 360.0F, 0.0F);
+            wolf.finalizeSpawn(level, level.getCurrentDifficultyAt(pos), EntitySpawnReason.REINFORCEMENT, null);
             wolf.setTarget(getTarget());
             level.addFreshEntity(wolf);
             level.sendParticles(ParticleTypes.POOF, wolf.getX(), wolf.getY(0.5), wolf.getZ(), 12, 0.3, 0.5, 0.3, 0.02);
@@ -131,7 +131,7 @@ public class ChieftainEntity extends WolfEntity {
         for (int attempt = 0; attempt < PACK_ATTEMPTS; attempt++) {
             BlockPos pos = blockPosition().offset(Mth.nextInt(getRandom(), -PACK_SPREAD, PACK_SPREAD), 0, Mth.nextInt(getRandom(), -PACK_SPREAD, PACK_SPREAD));
             if (level.getBlockState(pos.below()).isFaceSturdy(level, pos.below(), Direction.UP)
-                    && level.noCollision(wolf, wolf.getBoundingBox().move(pos.getBottomCenter().subtract(wolf.position())))) {
+                    && level.noCollision(wolf, wolf.getBoundingBox().move(Vec3.atBottomCenterOf(pos).subtract(wolf.position())))) {
                 return pos;
             }
         }
@@ -162,24 +162,17 @@ public class ChieftainEntity extends WolfEntity {
     }
 
     @Override
-    protected ResourceKey<LootTable> getDefaultLootTable() {
-        return getType().getDefaultLootTable();
+    protected void addAdditionalSaveData(ValueOutput output) {
+        super.addAdditionalSaveData(output);
+        output.putInt(HOWLS_KEY, howls);
+        output.storeNullable(DEN_KEY, BlockPos.CODEC, den);
     }
 
     @Override
-    public void addAdditionalSaveData(CompoundTag tag) {
-        super.addAdditionalSaveData(tag);
-        tag.putInt(HOWLS_KEY, howls);
-        if (den != null) {
-            tag.put(DEN_KEY, NbtUtils.writeBlockPos(den));
-        }
-    }
-
-    @Override
-    public void readAdditionalSaveData(CompoundTag tag) {
-        super.readAdditionalSaveData(tag);
-        howls = tag.getInt(HOWLS_KEY);
-        den = NbtUtils.readBlockPos(tag, DEN_KEY).orElse(null);
+    protected void readAdditionalSaveData(ValueInput input) {
+        super.readAdditionalSaveData(input);
+        howls = input.getIntOr(HOWLS_KEY, 0);
+        den = input.read(DEN_KEY, BlockPos.CODEC).orElse(null);
         bossBar.setName(getDisplayName());
     }
 

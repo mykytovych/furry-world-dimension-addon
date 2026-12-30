@@ -2,19 +2,17 @@ package io.github.mykytovych.furrydimension.worldgen;
 
 import com.mojang.serialization.MapCodec;
 import io.github.mykytovych.furrydimension.ServerConfig;
-import io.github.mykytovych.furrydimension.registry.ModWorldgen;
 import java.util.Locale;
-import java.util.stream.IntStream;
-import java.util.stream.Stream;
+import java.util.function.Consumer;
 import net.minecraft.core.BlockPos;
+import net.minecraft.util.InclusiveRange;
 import net.minecraft.util.RandomSource;
 import net.minecraft.util.StringRepresentable;
 import net.minecraft.world.level.levelgen.placement.PlacementContext;
 import net.minecraft.world.level.levelgen.placement.PlacementModifier;
-import net.minecraft.world.level.levelgen.placement.PlacementModifierType;
 
 /** Picks vein positions in a chunk using the count and heights from the config, like Furry World does for its own ores. */
-public final class ConfiguredOrePlacement extends PlacementModifier {
+public final class ConfiguredOrePlacement implements PlacementModifier {
     public static final MapCodec<ConfiguredOrePlacement> CODEC =
             StringRepresentable.fromEnum(Ore::values).fieldOf("ore").xmap(ConfiguredOrePlacement::new, placement -> placement.ore);
 
@@ -25,22 +23,30 @@ public final class ConfiguredOrePlacement extends PlacementModifier {
     }
 
     @Override
-    public Stream<BlockPos> getPositions(PlacementContext context, RandomSource random, BlockPos pos) {
+    public void modify(PlacementContext context, RandomSource random, BlockPos pos, Consumer<BlockPos> output) {
         int first = ore.config.minY.get();
         int second = ore.config.maxY.get();
         int minY = Math.min(first, second);
         int range = Math.max(first, second) - minY;
         int half = range / 2;
-        return IntStream.range(0, ore.config.veinsPerChunk.get()).mapToObj(i -> new BlockPos(
-                pos.getX() + random.nextInt(16),
-                // The sum of two rolls makes the middle of the range the most common height.
-                minY + random.nextInt(half + 1) + random.nextInt(range - half + 1),
-                pos.getZ() + random.nextInt(16)));
+        for (int i = 0; i < ore.config.veinsPerChunk.get(); i++) {
+            output.accept(new BlockPos(
+                    pos.getX() + random.nextInt(16),
+                    // The sum of two rolls makes the middle of the range the most common height.
+                    minY + random.nextInt(half + 1) + random.nextInt(range - half + 1),
+                    pos.getZ() + random.nextInt(16)));
+        }
+    }
+
+    /** The veins of a chunk may start anywhere in it. */
+    @Override
+    public InclusiveRange<Integer> modifyXzDomain(InclusiveRange<Integer> inputDomain) {
+        return new InclusiveRange<>(inputDomain.minInclusive(), inputDomain.maxInclusive() + 15);
     }
 
     @Override
-    public PlacementModifierType<?> type() {
-        return ModWorldgen.CONFIGURED_ORE.get();
+    public MapCodec<ConfiguredOrePlacement> codec() {
+        return CODEC;
     }
 
     private enum Ore implements StringRepresentable {

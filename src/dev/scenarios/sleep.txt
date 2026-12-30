@@ -6,8 +6,8 @@ wait 20
 /tp @s 0 200 0
 /setblock 0 200 1 minecraft:pink_bed[part=foot,facing=south]
 /setblock 0 200 2 minecraft:pink_bed[part=head,facing=south]
-/gamerule doDaylightCycle true
-/gamerule doWeatherCycle true
+/gamerule advance_time true
+/gamerule advance_weather true
 /weather rain
 /time set 14000
 wait 60

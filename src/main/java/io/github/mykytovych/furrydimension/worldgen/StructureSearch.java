@@ -13,7 +13,7 @@ final class StructureSearch {
     static boolean isNearStructure(WorldGenLevel level, BlockPos center, int reach) {
         for (int x = SectionPos.blockToSectionCoord(center.getX() - reach); x <= SectionPos.blockToSectionCoord(center.getX() + reach); x++) {
             for (int z = SectionPos.blockToSectionCoord(center.getZ() - reach); z <= SectionPos.blockToSectionCoord(center.getZ() + reach); z++) {
-                if (level.getChunk(x, z).hasAnyStructureReferences()) {
+                if (!level.getChunk(x, z).getAllReferences().isEmpty()) {
                     return true;
                 }
             }

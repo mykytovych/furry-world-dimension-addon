@@ -12,9 +12,9 @@ import net.minecraft.client.gui.screens.TitleScreen;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.server.permissions.PermissionSet;
 import net.minecraft.world.Difficulty;
 import net.minecraft.world.level.ChunkPos;
-import net.minecraft.world.level.GameRules;
 import net.minecraft.world.level.GameType;
 import net.minecraft.world.level.LevelSettings;
 import net.minecraft.world.level.WorldDataConfiguration;
@@ -40,6 +40,7 @@ final class ScenarioPlayer {
 
     private final Deque<String> steps = new ArrayDeque<>();
     private boolean started;
+    private int titleWait;
     private int delay = 40;
     private int chunkWait;
     private final long deadline = System.currentTimeMillis() + Long.getLong("furry_dimension.scenario.seconds", 150L) * 1000L;
@@ -51,6 +52,9 @@ final class ScenarioPlayer {
                     steps.add(line.strip());
                 }
             }
+            steps.addFirst("/gamerule advance_weather false");
+            steps.addFirst("/gamerule advance_time false");
+            steps.addFirst("/gamerule spawn_mobs false");
         } catch (IOException e) {
             throw new IllegalStateException(e);
         }
@@ -60,12 +64,15 @@ final class ScenarioPlayer {
     void onTick(ClientTickEvent.Post event) {
         Minecraft minecraft = Minecraft.getInstance();
         if (System.currentTimeMillis() > deadline) {
-            LOGGER.error("SCENARIO ran out of time at '{}' on {}", steps.peek(), minecraft.screen);
+            LOGGER.error("SCENARIO ran out of time at '{}' on {}", steps.peek(), minecraft.gui.screen());
             minecraft.stop();
             return;
         }
         if (!started) {
-            if (minecraft.screen instanceof TitleScreen) {
+            if (++titleWait % 200 == 0) {
+                LOGGER.info("SCENARIO waits on {}", minecraft.gui.screen());
+            }
+            if (minecraft.gui.screen() instanceof TitleScreen) {
                 started = true;
                 createWorld(minecraft);
             }
@@ -75,8 +82,8 @@ final class ScenarioPlayer {
         if (minecraft.player == null || server == null || --delay > 0) {
             return;
         }
-        if (minecraft.screen != null) {
-            minecraft.setScreen(null);
+        if (minecraft.gui.screen() != null) {
+            minecraft.gui.setScreen(null);
         }
         if (steps.isEmpty()) {
             LOGGER.info("SCENARIO finished");
@@ -115,7 +122,7 @@ final class ScenarioPlayer {
                 }
                 chunkWait = 0;
             }
-            case "shot" -> Screenshot.grab(minecraft.gameDirectory, words[1] + ".png", minecraft.getMainRenderTarget(),
+            case "shot" -> Screenshot.grab(minecraft.gameDirectory, words[1] + ".png", minecraft.gameRenderer.mainRenderTarget(), 1,
                     message -> LOGGER.info("SCENARIO {}", message.getString()));
             case "check" -> server.executeBlocking(() -> {
                 try {
@@ -126,7 +133,7 @@ final class ScenarioPlayer {
             });
             default -> server.executeBlocking(() -> {
                 String command = step.startsWith("/") ? step.substring(1) : step;
-                server.getCommands().performPrefixedCommand(player(minecraft, server).createCommandSourceStack().withPermission(4), command);
+                server.getCommands().performPrefixedCommand(player(minecraft, server).createCommandSourceStack().withPermission(PermissionSet.ALL_PERMISSIONS), command);
             });
         }
         steps.poll();
@@ -137,7 +144,7 @@ final class ScenarioPlayer {
         ChunkPos center = minecraft.player.chunkPosition();
         for (int x = -distance; x <= distance; x++) {
             for (int z = -distance; z <= distance; z++) {
-                if (x * x + z * z < distance * distance && !minecraft.level.getChunkSource().hasChunk(center.x + x, center.z + z)) {
+                if (x * x + z * z < distance * distance && !minecraft.level.getChunkSource().hasChunk(center.x() + x, center.z() + z)) {
                     return false;
                 }
             }
@@ -151,17 +158,14 @@ final class ScenarioPlayer {
 
     private static void createWorld(Minecraft minecraft) {
         minecraft.options.pauseOnLostFocus = false;
-        minecraft.options.hideGui = true;
+        minecraft.gui.hud.toggle();
         minecraft.options.renderDistance().set(10);
         minecraft.options.framerateLimit().set(60);
-        GameRules rules = new GameRules();
-        rules.getRule(GameRules.RULE_DOMOBSPAWNING).set(false, null);
-        rules.getRule(GameRules.RULE_DAYLIGHT).set(false, null);
-        rules.getRule(GameRules.RULE_WEATHER_CYCLE).set(false, null);
-        LevelSettings settings = new LevelSettings("scenario", GameType.CREATIVE, false, Difficulty.NORMAL, true, rules, WorldDataConfiguration.DEFAULT);
+        LevelSettings settings = new LevelSettings("scenario", GameType.CREATIVE, new LevelSettings.DifficultySettings(Difficulty.NORMAL, false, false), true,
+                WorldDataConfiguration.DEFAULT);
         String folder = "scenario_" + System.currentTimeMillis();
         minecraft.createWorldOpenFlows().createFreshLevel(folder, settings, new WorldOptions(20261230L, true, false),
-                registries -> registries.registryOrThrow(Registries.WORLD_PRESET).getHolderOrThrow(WorldPresets.FLAT).value().createWorldDimensions(),
-                minecraft.screen);
+                registries -> registries.lookupOrThrow(Registries.WORLD_PRESET).getOrThrow(WorldPresets.FLAT).value().createWorldDimensions(),
+                minecraft.gui.screen());
     }
 }

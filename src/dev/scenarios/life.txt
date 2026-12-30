@@ -26,7 +26,7 @@ check mobs 80
 wait 30
 check settlement
 /time set 18000
-/gamerule doMobSpawning true
+/gamerule spawn_mobs true
 check goto owo 2
 /gamemode creative
 wait 300

@@ -1,6 +1,5 @@
 package io.github.mykytovych.furrydimension.block;
 
-import com.mojang.serialization.MapCodec;
 import io.github.mykytovych.furrydimension.registry.ModBlocks;
 import io.github.mykytovych.furrydimension.registry.ModTriggers;
 import io.github.mykytovych.furrydimension.world.BiomeKind;
@@ -33,7 +32,6 @@ import net.minecraft.world.phys.shapes.VoxelShape;
  * and when all of them are content, the seals around them melt away.
  */
 public class MoodStatueBlock extends HorizontalDirectionalBlock {
-    public static final MapCodec<MoodStatueBlock> CODEC = simpleCodec(MoodStatueBlock::new);
     public static final EnumProperty<BiomeKind> MOOD = EnumProperty.create("mood", BiomeKind.class);
     /** The face the statue wants to have. */
     public static final EnumProperty<BiomeKind> WISH = EnumProperty.create("wish", BiomeKind.class);
@@ -45,11 +43,6 @@ public class MoodStatueBlock extends HorizontalDirectionalBlock {
     public MoodStatueBlock(BlockBehaviour.Properties properties) {
         super(properties);
         registerDefaultState(stateDefinition.any().setValue(FACING, Direction.NORTH).setValue(MOOD, BiomeKind.OWO).setValue(WISH, BiomeKind.OWO));
-    }
-
-    @Override
-    protected MapCodec<MoodStatueBlock> codec() {
-        return CODEC;
     }
 
     @Override
@@ -78,7 +71,7 @@ public class MoodStatueBlock extends HorizontalDirectionalBlock {
                 ModTriggers.OPEN_TEMPLE.get().trigger(serverPlayer);
             }
         }
-        return InteractionResult.sidedSuccess(level.isClientSide());
+        return InteractionResult.SUCCESS;
     }
 
     /** Removes the seals of the room if all statues are content. Returns whether there were any. */

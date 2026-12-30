@@ -7,9 +7,7 @@
     "###"
   ],
   "key": {
-    "#": {
-      "item": "furry_dimension:uwu_stone_bricks"
-    }
+    "#": "furry_dimension:uwu_stone_bricks"
   },
   "result": {
     "id": "furry_dimension:uwu_stone_brick_stairs",

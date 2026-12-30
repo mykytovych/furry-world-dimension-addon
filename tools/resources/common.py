@@ -3,6 +3,8 @@ import json
 import shutil
 from pathlib import Path
 
+from format_26 import convert
+
 ROOT = Path(__file__).resolve().parents[2]
 OUT = ROOT / 'src/generated/resources'
 MOD = 'furry_dimension'
@@ -63,14 +65,15 @@ def flush():
         write(f'data/{namespace}/tags/{registry}/{path}.json', {'values': values})
     for language, entries in lang.items():
         write(f'assets/{MOD}/lang/{language}.json', entries)
+    files = convert(written)
     for folder in ('assets', 'data'):
         for old in (OUT / folder).rglob('*.json'):
-            if old.relative_to(OUT).as_posix() not in written:
+            if old.relative_to(OUT).as_posix() not in files:
                 old.unlink()
-    for path, content in written.items():
+    for path, content in files.items():
         file = OUT / path
         file.parent.mkdir(parents=True, exist_ok=True)
         text = json.dumps(content, indent=2, ensure_ascii=False) + '\n'
         if not file.exists() or file.read_text(encoding='utf-8') != text:
             file.write_text(text, encoding='utf-8', newline='\n')
-    print(len(written), 'files')
+    print(len(files), 'files')

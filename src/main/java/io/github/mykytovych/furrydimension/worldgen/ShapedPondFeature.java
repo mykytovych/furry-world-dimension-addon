@@ -1,6 +1,7 @@
 package io.github.mykytovych.furrydimension.worldgen;
 
 import com.mojang.serialization.Codec;
+import com.mojang.serialization.MapCodec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
 import java.util.Locale;
 import net.minecraft.core.BlockPos;
@@ -11,29 +12,27 @@ import net.minecraft.world.level.WorldGenLevel;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.chunk.ChunkGenerator;
 import net.minecraft.world.level.levelgen.Heightmap;
 import net.minecraft.world.level.levelgen.feature.Feature;
-import net.minecraft.world.level.levelgen.feature.FeaturePlaceContext;
-import net.minecraft.world.level.levelgen.feature.configurations.FeatureConfiguration;
 
 /** A shallow pond that looks like a paw or a heart from above. */
-public class ShapedPondFeature extends Feature<ShapedPondFeature.Configuration> {
+public record ShapedPondFeature(Shape shape) implements Feature {
+    public static final MapCodec<ShapedPondFeature> CODEC = RecordCodecBuilder.mapCodec(
+            instance -> instance.group(Shape.CODEC.fieldOf("shape").forGetter(ShapedPondFeature::shape)).apply(instance, ShapedPondFeature::new));
     /** The shape together with its shore does not reach farther than this. */
     private static final int REACH = 11;
     private static final int MAX_SLOPE = 3;
     private static final int MAX_DEPTH = 3;
     private static final int CLEARANCE = 5;
 
-    public ShapedPondFeature() {
-        super(Configuration.CODEC);
+    @Override
+    public MapCodec<ShapedPondFeature> codec() {
+        return CODEC;
     }
 
     @Override
-    public boolean place(FeaturePlaceContext<Configuration> context) {
-        WorldGenLevel level = context.level();
-        RandomSource random = context.random();
-        BlockPos center = context.origin();
-        Shape shape = context.config().shape;
+    public boolean place(WorldGenLevel level, ChunkGenerator generator, RandomSource random, BlockPos center) {
         Direction top = Direction.Plane.HORIZONTAL.getRandomDirection(random);
         double scale = 0.85 + random.nextDouble() * 0.35;
 
@@ -151,10 +150,5 @@ public class ShapedPondFeature extends Feature<ShapedPondFeature.Configuration> 
         public String getSerializedName() {
             return name().toLowerCase(Locale.ROOT);
         }
-    }
-
-    public record Configuration(Shape shape) implements FeatureConfiguration {
-        private static final Codec<Configuration> CODEC = RecordCodecBuilder.create(instance -> instance.group(
-                Shape.CODEC.fieldOf("shape").forGetter(Configuration::shape)).apply(instance, Configuration::new));
     }
 }

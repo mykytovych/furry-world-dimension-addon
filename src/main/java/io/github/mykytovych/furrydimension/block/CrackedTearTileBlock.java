@@ -24,7 +24,7 @@ public class CrackedTearTileBlock extends Block {
     public void stepOn(Level level, BlockPos pos, BlockState state, Entity entity) {
         if (!level.isClientSide() && entity instanceof LivingEntity && !level.getBlockTicks().hasScheduledTick(pos, this)) {
             level.scheduleTick(pos, this, BREAK_DELAY);
-            level.playSound(null, pos, SoundEvents.DECORATED_POT_HIT, SoundSource.BLOCKS, 1.0F, 0.7F);
+            level.playSound(null, pos, SoundEvents.DECORATED_POT_INSERT_FAIL, SoundSource.BLOCKS, 1.0F, 0.7F);
         }
         super.stepOn(level, pos, state, entity);
     }

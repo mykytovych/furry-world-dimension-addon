@@ -1,8 +1,6 @@
 {
   "type": "minecraft:stonecutting",
-  "ingredient": {
-    "item": "furry_dimension:owo_cobblestone"
-  },
+  "ingredient": "furry_dimension:owo_cobblestone",
   "result": {
     "id": "furry_dimension:owo_cobblestone_stairs",
     "count": 1

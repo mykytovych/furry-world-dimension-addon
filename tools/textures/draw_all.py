@@ -1,14 +1,16 @@
 """Draws all textures of the mod and the logo.
 
-Usage: python tools/textures/draw_all.py <furry_world jar>
+Usage: python tools/textures/draw_all.py
 """
 import io
 import subprocess
 import sys
-import zipfile
 from pathlib import Path
 
 from PIL import Image
+
+sys.path.append(str(Path(__file__).resolve().parents[1]))
+from core_jar import find_core_jar  # noqa: E402
 
 FOLDER = Path(__file__).resolve().parent
 RESOURCES = FOLDER.parents[1] / 'src/main/resources'
@@ -40,12 +42,19 @@ def draw_logo(jar):
     logo.resize((logo.width * 4, logo.height * 4), Image.NEAREST).convert('RGB').save(RESOURCES / 'furry_dimension_logo.png')
 
 
+def draw_icon():
+    """A square picture for the list of mods."""
+    icon = Image.new('RGBA', (18, 18), '#ffb8dc')
+    icon.alpha_composite(Image.open(TEXTURES / 'item/marshmallow_torch.png').convert('RGBA'), (1, 1))
+    icon.resize((180, 180), Image.NEAREST).convert('RGB').save(RESOURCES / 'furry_dimension_icon.png')
+
+
 def main():
-    jar = sys.argv[1]
     for script, arguments in (('draw_marshmallow', [TEXTURES]), ('draw_blocks', [TEXTURES]), ('draw_portal', [TEXTURES]), ('draw_temple', [TEXTURES]),
-                              ('draw_chieftain', [jar, ASSETS])):
+                              ('draw_chieftain', [ASSETS])):
         subprocess.run([sys.executable, FOLDER / f'{script}.py', *map(str, arguments)], check=True)
-    draw_logo(zipfile.ZipFile(jar))
+    draw_logo(find_core_jar())
+    draw_icon()
 
 
 if __name__ == '__main__':

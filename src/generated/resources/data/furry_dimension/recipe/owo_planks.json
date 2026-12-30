@@ -2,9 +2,7 @@
   "type": "minecraft:crafting_shapeless",
   "category": "building",
   "ingredients": [
-    {
-      "tag": "furry_dimension:owo_logs"
-    }
+    "#furry_dimension:owo_logs"
   ],
   "result": {
     "id": "furry_dimension:owo_planks",

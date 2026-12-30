@@ -6,9 +6,7 @@
     "##"
   ],
   "key": {
-    "#": {
-      "item": "furry_dimension:owo_log"
-    }
+    "#": "furry_dimension:owo_log"
   },
   "result": {
     "id": "furry_dimension:owo_wood",

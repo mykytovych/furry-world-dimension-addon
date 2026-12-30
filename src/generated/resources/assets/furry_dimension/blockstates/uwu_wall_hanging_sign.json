@@ -1,7 +1,19 @@
 {
   "variants": {
-    "": {
-      "model": "furry_dimension:block/uwu_hanging_sign"
+    "facing=south": {
+      "model": "furry_dimension:block/uwu_wall_hanging_sign"
+    },
+    "facing=west": {
+      "model": "furry_dimension:block/uwu_wall_hanging_sign",
+      "y": 90
+    },
+    "facing=north": {
+      "model": "furry_dimension:block/uwu_wall_hanging_sign",
+      "y": 180
+    },
+    "facing=east": {
+      "model": "furry_dimension:block/uwu_wall_hanging_sign",
+      "y": 270
     }
   }
 }

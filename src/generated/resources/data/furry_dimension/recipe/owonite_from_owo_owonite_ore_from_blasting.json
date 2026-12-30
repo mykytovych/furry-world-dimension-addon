@@ -3,9 +3,7 @@
   "category": "misc",
   "cookingtime": 100,
   "experience": 1.0,
-  "ingredient": {
-    "item": "furry_dimension:owo_owonite_ore"
-  },
+  "ingredient": "furry_dimension:owo_owonite_ore",
   "result": {
     "id": "furry_world:owonite"
   },

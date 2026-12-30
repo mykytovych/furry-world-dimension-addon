@@ -7,15 +7,9 @@
     "S"
   ],
   "key": {
-    "X": {
-      "item": "furry_dimension:fiery_marshmallow"
-    },
-    "#": {
-      "item": "minecraft:stick"
-    },
-    "S": {
-      "tag": "minecraft:soul_fire_base_blocks"
-    }
+    "X": "furry_dimension:fiery_marshmallow",
+    "#": "minecraft:stick",
+    "S": "#minecraft:soul_fire_base_blocks"
   },
   "result": {
     "id": "minecraft:soul_torch",

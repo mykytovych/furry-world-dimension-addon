@@ -1,3 +1,6 @@
 {
-  "parent": "minecraft:item/template_spawn_egg"
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "furry_dimension:item/barbarian_chieftain_spawn_egg"
+  }
 }

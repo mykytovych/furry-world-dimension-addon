@@ -1,6 +1,5 @@
 package io.github.mykytovych.furrydimension.block;
 
-import com.mojang.serialization.MapCodec;
 import java.util.EnumMap;
 import java.util.Map;
 import net.minecraft.core.BlockPos;
@@ -18,7 +17,6 @@ import net.minecraft.world.phys.shapes.VoxelShape;
 
 /** The marshmallow torch on a wall. He looks away from it. */
 public class MarshmallowWallTorchBlock extends WallTorchBlock {
-    public static final MapCodec<WallTorchBlock> CODEC = simpleCodec(MarshmallowWallTorchBlock::new);
     /** How far from the middle of the block to the wall the flame is. */
     private static final double FLAME_OFFSET = 0.25;
     private static final Map<Direction, VoxelShape> SHAPES = new EnumMap<>(Map.of(
@@ -29,11 +27,6 @@ public class MarshmallowWallTorchBlock extends WallTorchBlock {
 
     public MarshmallowWallTorchBlock(BlockBehaviour.Properties properties) {
         super(ParticleTypes.FLAME, properties);
-    }
-
-    @Override
-    public MapCodec<WallTorchBlock> codec() {
-        return CODEC;
     }
 
     @Override

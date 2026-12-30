@@ -10,8 +10,8 @@ import net.minecraft.core.Direction;
 import net.minecraft.util.RandomSource;
 import net.minecraft.util.StringRepresentable;
 import net.minecraft.util.valueproviders.IntProvider;
-import net.minecraft.world.level.LevelSimulatedReader;
-import net.minecraft.world.level.levelgen.feature.configurations.TreeConfiguration;
+import net.minecraft.world.level.WorldGenLevel;
+import net.minecraft.world.level.levelgen.feature.TreeFeature;
 import net.minecraft.world.level.levelgen.feature.foliageplacers.FoliagePlacer;
 import net.minecraft.world.level.levelgen.feature.foliageplacers.FoliagePlacerType;
 
@@ -39,7 +39,7 @@ public class ShapedFoliagePlacer extends FoliagePlacer {
     }
 
     @Override
-    protected void createFoliage(LevelSimulatedReader level, FoliageSetter setter, RandomSource random, TreeConfiguration config, int maxFreeTreeHeight,
+    protected void createFoliage(WorldGenLevel level, FoliageSetter setter, RandomSource random, TreeFeature tree, int maxFreeTreeHeight,
             FoliageAttachment attachment, int foliageHeight, int foliageRadius, int offset) {
         // The attachment is the first free block above the trunk.
         BlockPos top = attachment.pos().below();
@@ -49,18 +49,18 @@ public class ShapedFoliagePlacer extends FoliagePlacer {
             for (int deep = -5; deep <= 5; deep++) {
                 for (int up = -8; up <= 5; up++) {
                     if (shape.contains(across, up, deep) && distanceToLog(across, up, deep) <= MAX_LOG_DISTANCE) {
-                        tryPlaceLeaf(level, setter, random, config, top.relative(side, across).relative(front, deep).above(up));
+                        tryPlaceLeaf(level, setter, random, tree, top.relative(side, across).relative(front, deep).above(up));
                     }
                 }
             }
         }
         if (shape == Shape.WEEPING) {
-            hangStrands(level, setter, random, config, top);
+            hangStrands(level, setter, random, tree, top);
         }
     }
 
     /** Strands of leaves hang from the edge of the dome like tears. */
-    private void hangStrands(LevelSimulatedReader level, FoliageSetter setter, RandomSource random, TreeConfiguration config, BlockPos top) {
+    private void hangStrands(WorldGenLevel level, FoliageSetter setter, RandomSource random, TreeFeature tree, BlockPos top) {
         for (int x = -4; x <= 4; x++) {
             for (int z = -4; z <= 4; z++) {
                 int distance = x * x + z * z;
@@ -72,7 +72,7 @@ public class ShapedFoliagePlacer extends FoliagePlacer {
                     if (!setter.isSet(top.offset(x, -down, z))) {
                         break;
                     }
-                    tryPlaceLeaf(level, setter, random, config, top.offset(x, -1 - down, z));
+                    tryPlaceLeaf(level, setter, random, tree, top.offset(x, -1 - down, z));
                 }
             }
         }
@@ -96,7 +96,7 @@ public class ShapedFoliagePlacer extends FoliagePlacer {
     }
 
     @Override
-    public int foliageHeight(RandomSource random, int treeHeight, TreeConfiguration config) {
+    public int foliageHeight(RandomSource random, int treeHeight, TreeFeature tree) {
         return height;
     }
 

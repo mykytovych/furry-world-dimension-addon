@@ -3,24 +3,20 @@
   "pools": [
     {
       "rolls": 1,
-      "conditions": [
-        {
-          "condition": "minecraft:survives_explosion"
-        }
-      ],
+      "condition": {
+        "type": "minecraft:survives_explosion"
+      },
       "entries": [
         {
           "type": "minecraft:item",
           "name": "furry_dimension:uwu_door",
-          "conditions": [
-            {
-              "condition": "minecraft:block_state_property",
-              "block": "furry_dimension:uwu_door",
-              "properties": {
-                "half": "lower"
-              }
+          "condition": {
+            "type": "minecraft:match_block",
+            "blocks": "furry_dimension:uwu_door",
+            "state": {
+              "half": "lower"
             }
-          ]
+          }
         }
       ]
     }

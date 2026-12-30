@@ -6,12 +6,8 @@
     "#"
   ],
   "key": {
-    "X": {
-      "item": "furry_dimension:fiery_marshmallow"
-    },
-    "#": {
-      "item": "minecraft:stick"
-    }
+    "X": "furry_dimension:fiery_marshmallow",
+    "#": "minecraft:stick"
   },
   "result": {
     "id": "furry_dimension:marshmallow_torch",

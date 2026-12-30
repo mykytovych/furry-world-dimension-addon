@@ -9,11 +9,9 @@
           "name": "furry_dimension:tot_trapdoor"
         }
       ],
-      "conditions": [
-        {
-          "condition": "minecraft:survives_explosion"
-        }
-      ]
+      "condition": {
+        "type": "minecraft:survives_explosion"
+      }
     }
   ],
   "random_sequence": "furry_dimension:blocks/tot_trapdoor"

@@ -73,8 +73,8 @@ class ChargeGoal extends Goal {
         sendDust(5);
         for (LivingEntity victim : chieftain.level().getEntitiesOfClass(LivingEntity.class, chieftain.getBoundingBox().inflate(0.5),
                 entity -> entity == target && entity.isAlive())) {
-            chieftain.doHurtTarget(victim);
-            victim.knockback(KNOCKBACK, -direction.x, -direction.z);
+            chieftain.doHurtTarget((ServerLevel) chieftain.level(), victim);
+            victim.knockback(KNOCKBACK, -direction.x, -direction.z, chieftain.damageSources().mobAttack(chieftain), 0.0F);
             ticks = GROWL_TICKS + RUN_TICKS;
         }
         if (chieftain.horizontalCollision) {

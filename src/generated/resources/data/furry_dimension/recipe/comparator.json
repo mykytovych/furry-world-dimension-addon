@@ -7,15 +7,9 @@
     "III"
   ],
   "key": {
-    "#": {
-      "item": "minecraft:redstone_torch"
-    },
-    "X": {
-      "item": "minecraft:quartz"
-    },
-    "I": {
-      "tag": "furry_dimension:stones"
-    }
+    "#": "minecraft:redstone_torch",
+    "X": "minecraft:quartz",
+    "I": "#furry_dimension:stones"
   },
   "result": {
     "id": "minecraft:comparator",

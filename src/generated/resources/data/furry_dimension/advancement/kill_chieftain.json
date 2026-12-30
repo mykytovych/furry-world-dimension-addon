@@ -15,15 +15,13 @@
     "killed": {
       "trigger": "minecraft:player_killed_entity",
       "conditions": {
-        "entity": [
-          {
-            "condition": "minecraft:entity_properties",
-            "entity": "this",
-            "predicate": {
-              "type": "furry_dimension:barbarian_chieftain"
-            }
+        "entity": {
+          "type": "minecraft:entity_properties",
+          "entity": "this",
+          "predicate": {
+            "minecraft:entity_type": "furry_dimension:barbarian_chieftain"
           }
-        ]
+        }
       }
     }
   },

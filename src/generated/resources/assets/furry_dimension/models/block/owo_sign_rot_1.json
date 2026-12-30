@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:block/template_sign_rot_1",
+  "textures": {
+    "all": "furry_dimension:block/owo_sign",
+    "particle": "furry_dimension:block/owo_planks"
+  }
+}

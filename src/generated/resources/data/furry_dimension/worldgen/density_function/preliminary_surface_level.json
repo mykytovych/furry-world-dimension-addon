@@ -1,0 +1,86 @@
+{
+  "type": "minecraft:find_top_surface",
+  "cell_height": 8,
+  "lower_bound": -64,
+  "density": {
+    "type": "minecraft:add",
+    "left": {
+      "type": "minecraft:add",
+      "left": 0.1171875,
+      "right": {
+        "type": "minecraft:mul",
+        "left": {
+          "type": "minecraft:gradient",
+          "axis": "y",
+          "from_coordinate": -64,
+          "from_value": 0.0,
+          "to_coordinate": -40,
+          "to_value": 1.0
+        },
+        "right": {
+          "type": "minecraft:add",
+          "left": -0.1171875,
+          "right": {
+            "type": "minecraft:add",
+            "left": -0.078125,
+            "right": {
+              "type": "minecraft:mul",
+              "left": {
+                "type": "minecraft:gradient",
+                "axis": "y",
+                "from_coordinate": 240,
+                "from_value": 1.0,
+                "to_coordinate": 256,
+                "to_value": 0.0
+              },
+              "right": {
+                "type": "minecraft:add",
+                "left": 0.078125,
+                "right": {
+                  "type": "minecraft:clamp",
+                  "min": -64.0,
+                  "max": 64.0,
+                  "input": {
+                    "type": "minecraft:add",
+                    "left": -0.703125,
+                    "right": {
+                      "type": "minecraft:mul",
+                      "left": 4.0,
+                      "right": {
+                        "type": "minecraft:quarter_negative",
+                        "input": {
+                          "type": "minecraft:mul",
+                          "left": "furry_dimension:depth",
+                          "right": 6.0
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "right": -0.390625
+  },
+  "upper_bound": {
+    "type": "minecraft:clamp",
+    "min": -40.0,
+    "max": 320.0,
+    "input": {
+      "type": "minecraft:add",
+      "right": 128.0,
+      "left": {
+        "type": "minecraft:mul",
+        "right": -128.0,
+        "left": {
+          "type": "minecraft:sub",
+          "left": 0.045572916666666664,
+          "right": "furry_dimension:offset"
+        }
+      }
+    }
+  }
+}

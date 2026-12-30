@@ -5,9 +5,7 @@
     "###"
   ],
   "key": {
-    "#": {
-      "item": "furry_dimension:owo_cobblestone"
-    }
+    "#": "furry_dimension:owo_cobblestone"
   },
   "result": {
     "id": "furry_dimension:owo_cobblestone_slab",

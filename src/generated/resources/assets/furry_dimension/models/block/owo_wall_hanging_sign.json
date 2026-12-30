@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:block/template_wall_hanging_sign",
+  "textures": {
+    "all": "furry_dimension:block/owo_hanging_sign",
+    "particle": "furry_dimension:block/stripped_owo_log"
+  }
+}

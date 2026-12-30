@@ -40,7 +40,7 @@ final class PortalLighting {
                 level.playSound(null, inside, SoundEvents.AMETHYST_BLOCK_RESONATE, SoundSource.BLOCKS, 1.0F, 1.2F);
                 serverLevel.sendParticles(ParticleTypes.HEART, inside.getX() + 0.5, inside.getY() + 0.5, inside.getZ() + 0.5, 12, 0.8, 0.8, 0.8, 0.0);
             }
-            event.setCancellationResult(InteractionResult.sidedSuccess(level.isClientSide()));
+            event.setCancellationResult(InteractionResult.SUCCESS);
             event.setCanceled(true);
         });
     }

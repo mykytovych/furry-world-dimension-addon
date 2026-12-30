@@ -7,9 +7,7 @@
     "###"
   ],
   "key": {
-    "#": {
-      "item": "furry_dimension:fiery_marshmallow"
-    }
+    "#": "furry_dimension:fiery_marshmallow"
   },
   "result": {
     "id": "furry_dimension:fiery_marshmallow_block",

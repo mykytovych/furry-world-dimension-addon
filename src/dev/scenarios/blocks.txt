@@ -21,8 +21,8 @@ shot blocks_2
 /fill 40 100 0 60 105 0 minecraft:smooth_stone
 /setblock 41 100 3 furry_dimension:marshmallow_torch[facing=south]
 /setblock 43 101 1 furry_dimension:marshmallow_wall_torch[facing=south]
-/setblock 45 100 3 furry_dimension:owo_sign[rotation=0]{front_text:{messages:['"OwO"','"sign"','""','""']}}
-/setblock 47 101 1 furry_dimension:uwu_wall_sign[facing=south]{front_text:{messages:['"UwU"','"sign"','""','""']}}
+/setblock 45 100 3 furry_dimension:owo_sign[rotation=0]{front_text:{messages:["OwO","sign","",""]}}
+/setblock 47 101 1 furry_dimension:uwu_wall_sign[facing=south]{front_text:{messages:["UwU","sign","",""]}}
 /setblock 49 102 1 furry_dimension:tot_wall_hanging_sign[facing=east]
 /setblock 51 100 2 furry_dimension:owo_door[half=lower,facing=south]
 /setblock 51 101 2 furry_dimension:owo_door[half=upper,facing=south]
@@ -30,9 +30,9 @@ shot blocks_2
 /setblock 52 101 2 furry_dimension:uwu_door[half=upper,facing=south]
 /setblock 53 100 2 furry_dimension:tot_door[half=lower,facing=south]
 /setblock 53 101 2 furry_dimension:tot_door[half=upper,facing=south]
-/summon minecraft:boat 43 100 6 {Type:"furry_dimension:owo"}
-/summon minecraft:chest_boat 47 100 6 {Type:"furry_dimension:uwu"}
-/summon minecraft:boat 51 100 6 {Type:"furry_dimension:tot"}
+/summon furry_dimension:owo_boat 43 100 6
+/summon furry_dimension:uwu_chest_boat 47 100 6
+/summon furry_dimension:tot_boat 51 100 6
 /tp @s 47 102 11 180 12
 wait 20
 chunks

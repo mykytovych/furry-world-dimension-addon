@@ -2,12 +2,8 @@
   "type": "minecraft:crafting_shapeless",
   "category": "misc",
   "ingredients": [
-    {
-      "item": "minecraft:chest"
-    },
-    {
-      "item": "furry_dimension:owo_boat"
-    }
+    "minecraft:chest",
+    "furry_dimension:owo_boat"
   ],
   "result": {
     "id": "furry_dimension:owo_chest_boat",

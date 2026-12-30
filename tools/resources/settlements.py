@@ -1,10 +1,11 @@
 """Settlements of the three biomes. The buildings come from tools/structures/recolor.py, the rules from Furry World."""
-import glob
-import os
-import zipfile
+import sys
 
 from blocks import *
 from worldgen import BIOMES
+
+sys.path.append(str(Path(__file__).resolve().parents[1]))
+from core_jar import find_core_jar  # noqa: E402
 
 ROOT_POOL = 'worldgen/template_pool/settlement/'
 MEDIUM_FORGE_SHARE = 0.5
@@ -12,9 +13,7 @@ MEDIUM_FORGE_SHARE = 0.5
 
 def core_pools():
     """All building lists of Furry World as path -> content."""
-    version = next(line.split('=')[1].strip() for line in (ROOT / 'gradle.properties').read_text().splitlines() if line.startswith('furry_world_version'))
-    pattern = f'~/.gradle/caches/modules-2/files-2.1/io.github.mykytovych.furryworld/furry_world/{version}/*/*.jar'
-    jar = zipfile.ZipFile(glob.glob(os.path.expanduser(pattern))[0])
+    jar = find_core_jar()
     start = f'data/{CORE}/{ROOT_POOL}'
     return {entry[len(start):-5]: json.loads(jar.read(entry)) for entry in jar.namelist() if entry.startswith(start) and entry.endswith('.json')}
 

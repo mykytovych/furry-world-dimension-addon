@@ -41,14 +41,14 @@ public final class Captives {
     }
 
     public static boolean isCaptive(Entity entity) {
-        return entity instanceof ResidentEntity<?> resident && resident.isNoAi() && resident.getPersistentData().getBoolean(CAPTIVE_KEY);
+        return entity instanceof ResidentEntity<?> resident && resident.isNoAi() && resident.getPersistentData().getBooleanOr(CAPTIVE_KEY, false);
     }
 
     @SubscribeEvent
     static void onTalk(PlayerInteractEvent.EntityInteract event) {
         if (event.getEntity() instanceof ServerPlayer player && isCaptive(event.getTarget())) {
             if (event.getHand() == InteractionHand.MAIN_HAND && !player.isSpectator()) {
-                player.displayClientMessage(untie(player, (ResidentEntity<?>) event.getTarget()), true);
+                player.sendOverlayMessage(untie(player, (ResidentEntity<?>) event.getTarget()));
             }
             event.setCancellationResult(InteractionResult.SUCCESS);
             event.setCanceled(true);
@@ -57,14 +57,14 @@ public final class Captives {
 
     /** Frees the resident if nobody can stop it, and returns what he says. */
     private static Component untie(ServerPlayer player, ResidentEntity<?> resident) {
-        ServerLevel level = player.serverLevel();
+        ServerLevel level = player.level();
         int wolves = level.getEntitiesOfClass(WolfEntity.class, resident.getBoundingBox().inflate(ServerConfig.CAPTIVE_GUARD_RADIUS.get()), WolfEntity::isAlive).size();
         if (wolves > 0) {
             return Component.translatable("message.furry_dimension.captive.guarded", wolves);
         }
         resident.setNoAi(false);
         resident.getPersistentData().remove(CAPTIVE_KEY);
-        level.playSound(null, resident.blockPosition(), SoundEvents.LEASH_KNOT_BREAK, SoundSource.NEUTRAL, 1.0F, 1.0F);
+        level.playSound(null, resident.blockPosition(), SoundEvents.LEAD_UNTIED, SoundSource.NEUTRAL, 1.0F, 1.0F);
         level.sendParticles(ParticleTypes.HEART, resident.getX(), resident.getY(1.1), resident.getZ(), 5, 0.4, 0.3, 0.4, 0.0);
         Settlements.findNearest(level, resident.blockPosition(), SETTLEMENT_RADIUS).ifPresent(stand -> {
             resident.settleAt(stand);
@@ -78,8 +78,8 @@ public final class Captives {
     @SubscribeEvent
     static void onUseStand(PlayerInteractEvent.RightClickBlock event) {
         if (event.getEntity() instanceof ServerPlayer player && event.getLevel().getBlockState(event.getPos()).is(ModBlocks.SETTLEMENT_STAND.get())
-                && !findCaptives(player.serverLevel(), event.getPos()).isEmpty()) {
-            player.displayClientMessage(Component.translatable("message.furry_dimension.captive.stand"), true);
+                && !findCaptives(player.level(), event.getPos()).isEmpty()) {
+            player.sendOverlayMessage(Component.translatable("message.furry_dimension.captive.stand"));
             event.setCancellationResult(InteractionResult.SUCCESS);
             event.setCanceled(true);
         }

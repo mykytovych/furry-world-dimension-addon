@@ -36,9 +36,9 @@ public final class StoneBlocks {
         stone = ModBlocks.register(name + "_stone", Block::new, stone(1.5F, 6.0F));
         registerStairsAndSlab(name + "_stone", stone, 1.5F);
         ModBlocks.register(name + "_stone_button", properties -> new ButtonBlock(BlockSetType.STONE, 20, properties),
-                properties -> properties.noCollission().strength(0.5F).pushReaction(PushReaction.DESTROY));
+                properties -> properties.noCollision().strength(0.5F).pushReaction(PushReaction.POPPED));
         ModBlocks.register(name + "_stone_pressure_plate", properties -> new PressurePlateBlock(BlockSetType.STONE, properties),
-                properties -> stone(0.5F, 0.5F).apply(properties).forceSolidOn().noCollission().pushReaction(PushReaction.DESTROY));
+                properties -> stone(0.5F, 0.5F).apply(properties).forceSolidOn().noCollision().pushReaction(PushReaction.POPPED));
 
         cobblestone = ModBlocks.register(name + "_cobblestone", Block::new, stone(2.0F, 6.0F));
         registerStairsAndSlab(name + "_cobblestone", cobblestone, 2.0F);

@@ -8,10 +8,10 @@ import java.util.function.BiConsumer;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.util.RandomSource;
-import net.minecraft.world.level.LevelSimulatedReader;
+import net.minecraft.world.level.WorldGenLevel;
 import net.minecraft.world.level.block.RotatedPillarBlock;
 import net.minecraft.world.level.block.state.BlockState;
-import net.minecraft.world.level.levelgen.feature.configurations.TreeConfiguration;
+import net.minecraft.world.level.levelgen.feature.TreeFeature;
 import net.minecraft.world.level.levelgen.feature.foliageplacers.FoliagePlacer;
 import net.minecraft.world.level.levelgen.feature.trunkplacers.StraightTrunkPlacer;
 import net.minecraft.world.level.levelgen.feature.trunkplacers.TrunkPlacerType;
@@ -32,13 +32,13 @@ public class CrossedTrunkPlacer extends StraightTrunkPlacer {
     }
 
     @Override
-    public List<FoliagePlacer.FoliageAttachment> placeTrunk(LevelSimulatedReader level, BiConsumer<BlockPos, BlockState> setter, RandomSource random,
-            int height, BlockPos pos, TreeConfiguration config) {
-        List<FoliagePlacer.FoliageAttachment> attachments = super.placeTrunk(level, setter, random, height, pos, config);
+    public List<FoliagePlacer.FoliageAttachment> placeTrunk(WorldGenLevel level, BiConsumer<BlockPos, BlockState> setter, RandomSource random,
+            int height, BlockPos pos, TreeFeature tree) {
+        List<FoliagePlacer.FoliageAttachment> attachments = super.placeTrunk(level, setter, random, height, pos, tree);
         BlockPos top = pos.above(height - 1);
         for (Direction direction : Direction.Plane.HORIZONTAL) {
             for (int reach = 1; reach <= BRANCH_LENGTH; reach++) {
-                placeLog(level, setter, random, top.relative(direction, reach), config,
+                placeLog(level, setter, random, top.relative(direction, reach), tree,
                         state -> state.trySetValue(RotatedPillarBlock.AXIS, direction.getAxis()));
             }
         }

@@ -6,12 +6,8 @@
     "/#/"
   ],
   "key": {
-    "#": {
-      "item": "furry_dimension:tot_planks"
-    },
-    "/": {
-      "item": "minecraft:stick"
-    }
+    "#": "furry_dimension:tot_planks",
+    "/": "minecraft:stick"
   },
   "result": {
     "id": "furry_dimension:tot_fence_gate",

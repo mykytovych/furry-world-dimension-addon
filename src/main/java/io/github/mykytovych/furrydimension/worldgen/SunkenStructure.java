@@ -14,6 +14,7 @@ import net.minecraft.world.level.levelgen.structure.pools.DimensionPadding;
 import net.minecraft.world.level.levelgen.structure.pools.JigsawPlacement;
 import net.minecraft.world.level.levelgen.structure.pools.StructureTemplatePool;
 import net.minecraft.world.level.levelgen.structure.pools.alias.PoolAliasLookup;
+import net.minecraft.world.level.levelgen.structure.structures.JigsawStructure;
 import net.minecraft.world.level.levelgen.structure.templatesystem.LiquidSettings;
 
 /** A dungeon built from jigsaw pieces whose entrance sticks out of dry and flat ground, while the rest lies below. */
@@ -49,7 +50,7 @@ public class SunkenStructure extends Structure {
             return Optional.empty();
         }
         return JigsawPlacement.addPieces(context, startPool, Optional.empty(), size, start.below(depth), false, Optional.of(Heightmap.Types.WORLD_SURFACE_WG),
-                MAX_DISTANCE_FROM_CENTER, PoolAliasLookup.EMPTY, DimensionPadding.ZERO, LiquidSettings.IGNORE_WATERLOGGING);
+                new JigsawStructure.MaxDistance(MAX_DISTANCE_FROM_CENTER), PoolAliasLookup.EMPTY, DimensionPadding.ZERO, LiquidSettings.IGNORE_WATERLOGGING);
     }
 
     private static boolean isGroundSuitable(GenerationContext context, BlockPos center) {
@@ -69,7 +70,7 @@ public class SunkenStructure extends Structure {
     }
 
     private static int getHeight(GenerationContext context, BlockPos pos, Heightmap.Types type) {
-        return context.chunkGenerator().getBaseHeight(pos.getX(), pos.getZ(), type, context.heightAccessor(), context.randomState());
+        return context.chunkGenerator().getFirstFreeHeight(pos.getX(), pos.getZ(), type, context.heightAccessor(), context.randomState());
     }
 
     @Override

@@ -5,9 +5,7 @@
     "##"
   ],
   "key": {
-    "#": {
-      "item": "furry_dimension:owo_planks"
-    }
+    "#": "furry_dimension:owo_planks"
   },
   "result": {
     "id": "furry_dimension:owo_pressure_plate",

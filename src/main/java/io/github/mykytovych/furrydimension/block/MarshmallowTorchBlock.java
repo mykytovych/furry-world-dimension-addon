@@ -1,6 +1,5 @@
 package io.github.mykytovych.furrydimension.block;
 
-import com.mojang.serialization.MapCodec;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.particles.ParticleTypes;
@@ -16,15 +15,14 @@ import net.minecraft.world.level.block.Rotation;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.StateDefinition;
-import net.minecraft.world.level.block.state.properties.DirectionProperty;
+import net.minecraft.world.level.block.state.properties.EnumProperty;
 import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.Shapes;
 import net.minecraft.world.phys.shapes.VoxelShape;
 
 /** A marshmallow on a stick that looks at the player who placed it. */
 public class MarshmallowTorchBlock extends BaseTorchBlock {
-    public static final MapCodec<MarshmallowTorchBlock> CODEC = simpleCodec(MarshmallowTorchBlock::new);
-    public static final DirectionProperty FACING = HorizontalDirectionalBlock.FACING;
+    public static final EnumProperty<Direction> FACING = HorizontalDirectionalBlock.FACING;
     private static final VoxelShape STICK = Block.box(7.0, 0.0, 7.0, 9.0, 5.0, 9.0);
     private static final VoxelShape FACING_NORTH = Shapes.or(STICK, Block.box(4.0, 5.0, 5.0, 12.0, 13.0, 11.0));
     private static final VoxelShape FACING_EAST = Shapes.or(STICK, Block.box(5.0, 5.0, 4.0, 11.0, 13.0, 12.0));
@@ -32,11 +30,6 @@ public class MarshmallowTorchBlock extends BaseTorchBlock {
     public MarshmallowTorchBlock(BlockBehaviour.Properties properties) {
         super(properties);
         registerDefaultState(stateDefinition.any().setValue(FACING, Direction.NORTH));
-    }
-
-    @Override
-    public MapCodec<? extends MarshmallowTorchBlock> codec() {
-        return CODEC;
     }
 
     @Override

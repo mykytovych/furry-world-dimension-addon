@@ -6,12 +6,8 @@
     "/#/"
   ],
   "key": {
-    "#": {
-      "item": "furry_dimension:uwu_planks"
-    },
-    "/": {
-      "item": "minecraft:stick"
-    }
+    "#": "furry_dimension:uwu_planks",
+    "/": "minecraft:stick"
   },
   "result": {
     "id": "furry_dimension:uwu_fence_gate",

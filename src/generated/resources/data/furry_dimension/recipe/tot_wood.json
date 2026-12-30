@@ -6,9 +6,7 @@
     "##"
   ],
   "key": {
-    "#": {
-      "item": "furry_dimension:tot_log"
-    }
+    "#": "furry_dimension:tot_log"
   },
   "result": {
     "id": "furry_dimension:tot_wood",

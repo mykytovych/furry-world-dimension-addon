@@ -2,9 +2,7 @@
   "type": "minecraft:crafting_shapeless",
   "category": "redstone",
   "ingredients": [
-    {
-      "item": "furry_dimension:tot_stone"
-    }
+    "furry_dimension:tot_stone"
   ],
   "result": {
     "id": "furry_dimension:tot_stone_button",

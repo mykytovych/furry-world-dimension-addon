@@ -33,7 +33,7 @@ final class PortalFinder {
         int radius = ServerConfig.PORTAL_SEARCH_RADIUS.get();
         PoiManager poiManager = level.getPoiManager();
         poiManager.ensureLoadedAndValid(level, center, radius);
-        return poiManager.getInSquare(type -> type.is(ModPoiTypes.FURRY_PORTAL.getKey()), center, radius, PoiManager.Occupancy.ANY)
+        return poiManager.getInSquare(type -> type.is(ModPoiTypes.FURRY_PORTAL.key()), center, radius, PoiManager.Occupancy.ANY)
                 .map(PoiRecord::getPos)
                 .filter(level.getWorldBorder()::isWithinBounds)
                 // The height matters less: portals are often built in basements and on towers.

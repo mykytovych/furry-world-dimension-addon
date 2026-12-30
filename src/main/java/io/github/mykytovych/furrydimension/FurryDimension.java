@@ -9,7 +9,7 @@ import io.github.mykytovych.furrydimension.registry.ModLootModifiers;
 import io.github.mykytovych.furrydimension.registry.ModPoiTypes;
 import io.github.mykytovych.furrydimension.registry.ModTriggers;
 import io.github.mykytovych.furrydimension.registry.ModWorldgen;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.fml.ModContainer;
 import net.neoforged.fml.common.Mod;
@@ -32,12 +32,11 @@ public final class FurryDimension {
         ModWorldgen.register(modEventBus);
         modEventBus.addListener(ModEntities::createAttributes);
         modEventBus.addListener(ModBlocks::addSignsToBlockEntities);
-        modEventBus.addListener(ModBlocks::setUpBlocks);
 
-        modContainer.registerConfig(ModConfig.Type.SERVER, ServerConfig.SPEC);
+        modContainer.registerConfig(ModConfig.Type.SYNCED, ServerConfig.SPEC);
     }
 
-    public static ResourceLocation id(String path) {
-        return ResourceLocation.fromNamespaceAndPath(MOD_ID, path);
+    public static Identifier id(String path) {
+        return Identifier.fromNamespaceAndPath(MOD_ID, path);
     }
 }

@@ -5,6 +5,8 @@ import com.mojang.serialization.MapCodec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
 import it.unimi.dsi.fastutil.objects.ObjectArrayList;
 import java.util.Map;
+import java.util.Optional;
+import net.minecraft.core.Holder;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
@@ -22,8 +24,8 @@ public class ReplaceItemsModifier extends LootModifier {
 
     private final Map<Item, Item> items;
 
-    public ReplaceItemsModifier(LootItemCondition[] conditions, Map<Item, Item> items) {
-        super(conditions);
+    public ReplaceItemsModifier(Optional<Holder<LootItemCondition>> condition, int priority, Map<Item, Item> items) {
+        super(condition, priority);
         this.items = items;
     }
 

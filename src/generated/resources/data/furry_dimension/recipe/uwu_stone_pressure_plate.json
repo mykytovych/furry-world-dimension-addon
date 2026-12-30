@@ -5,9 +5,7 @@
     "##"
   ],
   "key": {
-    "#": {
-      "item": "furry_dimension:uwu_stone"
-    }
+    "#": "furry_dimension:uwu_stone"
   },
   "result": {
     "id": "furry_dimension:uwu_stone_pressure_plate",

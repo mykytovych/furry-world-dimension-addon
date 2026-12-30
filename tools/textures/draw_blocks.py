@@ -389,43 +389,51 @@ def outline_rect(image, box, colors):
         image.putpixel((x1 - 1, y), low)
 
 
-def sign_entity(wood):
-    """The board is 24x12x2 and the stick 2x14x2, laid out like every box in the game."""
+def sign_block(wood):
+    """The board 24x12 with its edges on the left and the stick on the right, in pixels of half the usual size."""
     edge, low, mid, light, high = wood.planks
-    image = new(64, 32)
-    board = planks(wood, 52, 14)
-    image.paste(board, (0, 0))
-    for box in ((2, 0, 26, 2), (26, 0, 50, 2), (0, 2, 2, 14), (2, 2, 26, 14), (26, 2, 28, 14), (28, 2, 52, 14)):
+    image = new(32, 32)
+    image.paste(planks(wood, 26, 30), (0, 0))
+    for box in ((0, 0, 24, 2), (0, 2, 24, 14), (0, 16, 24, 28), (0, 28, 24, 30), (24, 2, 26, 14), (24, 16, 26, 28)):
         outline_rect(image, box, (light, edge))
-    for x in range(50, 52):
-        for y in range(2):
-            image.putpixel((x, y), CLEAR)
-            image.putpixel((x - 50, y), CLEAR)
-    stick = new(8, 16, wood.bark[2])
-    for y in range(16):
-        for x in range(8):
-            stick.putpixel((x, y), wood.bark[(x + y // 3) % 2 + 1])
-    image.paste(stick, (0, 14))
+    for y in range(32):
+        for x in range(28, 32):
+            image.putpixel((x, y), wood.bark[(x + y // 3) % 2 + 1])
     return image
 
 
-def hanging_sign_entity(wood):
-    """Board 14x10x2 at 0,12, the plank above it 16x2x4 at 0,0 and the chains around 0,6 and 14,6."""
+def hanging_sign_block(wood):
+    """The beam at the top left, the chains on the right and the board 14x10 below."""
     edge, low, mid, light, high = wood.planks
-    image = new(64, 32)
-    beam = new(40, 6)
-    for y in range(6):
-        for x in range(40):
-            beam.putpixel((x, y), wood.bark[1 + (x // 3 + y) % 3])
-    image.paste(beam, (0, 0))
+    image = new(32, 32)
+    for y in range(13):
+        for x in range(20):
+            image.putpixel((x, y), wood.bark[1 + (x // 3 + y) % 3])
     chain, dark = rgba('#5a5f73'), rgba('#353846')
-    for y in range(6, 12):
-        for x in range(0, 26):
-            if (x + (y // 2) % 2) % 3 != 1:
-                image.putpixel((x, y), chain if y % 2 else dark)
-    image.paste(planks(wood, 32, 12), (0, 12))
-    for box in ((2, 12, 16, 14), (16, 12, 30, 14), (0, 14, 2, 24), (2, 14, 16, 24), (16, 14, 18, 24), (18, 14, 32, 24)):
+    # Links seen from the side of a chain and from its edge.
+    for left, top, height in ((22, 7, 6), (28, 8, 5)):
+        for y in range(height):
+            for x in range(3):
+                if (x + y // 2) % 3 != 1:
+                    image.putpixel((left + x, top + y), chain if y % 2 else dark)
+    # The two chains of a sign that hangs on a narrow block meet at the top.
+    for y in range(6):
+        for x in (y, 11 - y):
+            image.putpixel((20 + x, y), chain if y % 2 else dark)
+    image.paste(planks(wood, 32, 14), (0, 14))
+    for box in ((2, 14, 16, 16), (0, 16, 2, 26), (2, 16, 16, 26), (16, 16, 18, 26), (18, 16, 32, 26), (2, 26, 16, 28)):
         outline_rect(image, box, (light, edge))
+    return image
+
+
+def sign_gui(wood):
+    """The background of the text editor: the board and the stick below it."""
+    image = new(24, 26)
+    for y in range(12, 26):
+        for x in range(11, 13):
+            image.putpixel((x, y), wood.bark[(x + y // 3) % 2 + 1])
+    image.paste(planks(wood, 24, 12), (0, 0))
+    outline_rect(image, (0, 0, 24, 12), (wood.planks[3], wood.planks[0]))
     return image
 
 
@@ -581,8 +589,9 @@ def main():
             f'item/{name}_hanging_sign': item(HANGING_SIGN_ITEM, wood),
             f'item/{name}_boat': item(BOAT_ITEM, wood),
             f'item/{name}_chest_boat': item(CHEST_BOAT_ITEM, wood),
-            f'entity/signs/{name}': sign_entity(wood),
-            f'entity/signs/hanging/{name}': hanging_sign_entity(wood),
+            f'block/{name}_sign': sign_block(wood),
+            f'block/{name}_hanging_sign': hanging_sign_block(wood),
+            f'gui/signs/{name}': sign_gui(wood),
             f'gui/hanging_signs/{name}': hanging_sign_gui(wood),
             f'entity/boat/{name}': boat_entity(wood, False),
             f'entity/chest_boat/{name}': boat_entity(wood, True),

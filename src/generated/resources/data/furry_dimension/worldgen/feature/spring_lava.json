@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:spring_feature",
+  "state": {
+    "id": "minecraft:lava",
+    "properties": {
+      "level": "8",
+      "source": "true"
+    }
+  },
+  "requires_block_below": true,
+  "rock_count": 4,
+  "hole_count": 1,
+  "valid_blocks": [
+    "furry_dimension:owo_stone",
+    "furry_dimension:uwu_stone",
+    "furry_dimension:tot_stone",
+    "minecraft:dirt"
+  ]
+}

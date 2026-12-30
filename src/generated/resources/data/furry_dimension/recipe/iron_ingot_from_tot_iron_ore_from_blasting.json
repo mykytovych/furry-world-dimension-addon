@@ -3,9 +3,7 @@
   "category": "misc",
   "cookingtime": 100,
   "experience": 0.7,
-  "ingredient": {
-    "item": "furry_dimension:tot_iron_ore"
-  },
+  "ingredient": "furry_dimension:tot_iron_ore",
   "result": {
     "id": "minecraft:iron_ingot"
   },

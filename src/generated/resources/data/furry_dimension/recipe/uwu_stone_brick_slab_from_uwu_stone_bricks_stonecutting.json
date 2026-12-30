@@ -1,8 +1,6 @@
 {
   "type": "minecraft:stonecutting",
-  "ingredient": {
-    "item": "furry_dimension:uwu_stone_bricks"
-  },
+  "ingredient": "furry_dimension:uwu_stone_bricks",
   "result": {
     "id": "furry_dimension:uwu_stone_brick_slab",
     "count": 2

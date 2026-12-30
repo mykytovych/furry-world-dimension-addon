@@ -1,18 +1,20 @@
 """Dresses the black wolf of Furry World (MIT) as the chieftain: a crown, a cape and a scar. Also draws the items of the dungeons.
 
-Usage: python draw_chieftain.py <furry_world jar> <assets folder of the mod>
+Usage: python draw_chieftain.py <assets folder of the mod>
 """
 import io
 import json
 import random
 import sys
-import zipfile
 from pathlib import Path
 
 from PIL import Image
 
 from draw_blocks import CLEAR, template
 from draw_marshmallow import rgba
+
+sys.path.append(str(Path(__file__).resolve().parents[1]))
+from core_jar import find_core_jar  # noqa: E402
 
 CROWN_UV, CROWN = (0, 64), (10, 4, 8)
 CAPE_UV, CAPE = (40, 64), (12, 14, 1)
@@ -51,6 +53,25 @@ TEAR_ITEM = """
 ..KlpllKllpmdK..
 ..KmllKlKlmmdK..
 ...KmmmmmmddK...
+....KKddddKK....
+......KKKK......
+"""
+
+EGG = """
+................
+.....g.gg.g.....
+.....gggggg.....
+.....GgGGgG.....
+....KbbbbbbK....
+...KblbbbbbdK...
+...KlbbrrbbdK...
+..KblbbrrbbddK..
+..KbbbbbbbbbdK..
+..KbrbbbbbrbdK..
+..KbrrbbbbrrdK..
+..KbbbbrbbbddK..
+...KbbbrrbddK...
+...KbbbbbdddK...
 ....KKddddKK....
 ......KKKK......
 """
@@ -115,10 +136,13 @@ def dress(geometry):
 
 
 def main():
-    jar, assets = zipfile.ZipFile(sys.argv[1]), Path(sys.argv[2])
+    jar, assets = find_core_jar(), Path(sys.argv[1])
     core = 'assets/furry_world/'
     base = Image.open(io.BytesIO(jar.read(core + 'textures/entity/wolf/black.png'))).convert('RGBA')
     images = {
+        'textures/item/barbarian_chieftain_spawn_egg': template(EGG, {
+            '.': CLEAR, 'K': rgba('#1b1a22'), 'b': rgba('#3a3945'), 'd': rgba('#2b2a33'), 'l': rgba('#565463'), 'r': rgba('#c0392b'), 'g': rgba('#ffd35c'),
+            'G': rgba('#d9921e')}),
         'textures/entity/barbarian_chieftain': draw_wolf(base),
         'textures/item/chieftain_horn': template(HORN, {
             '.': CLEAR, 'K': rgba('#33201a'), 'w': rgba('#d8c3a0'), 'W': rgba('#f3e6c8'), 'd': rgba('#a3835c'), 'g': rgba('#d9921e'), 'G': rgba('#ffd35c')}),
@@ -129,9 +153,9 @@ def main():
         file = assets / f'{path}.png'
         file.parent.mkdir(parents=True, exist_ok=True)
         image.save(file)
-    geometry = assets / 'geo/entity/barbarian_chieftain.geo.json'
+    geometry = assets / 'geckolib/models/entity/barbarian_chieftain.geo.json'
     geometry.parent.mkdir(parents=True, exist_ok=True)
-    text = json.dumps(dress(json.loads(jar.read(core + 'geo/entity/wolf.geo.json'))), indent=1)
+    text = json.dumps(dress(json.loads(jar.read(core + 'geckolib/models/entity/wolf.geo.json'))), indent=1)
     geometry.write_text(text + '\n', encoding='utf-8', newline='\n')
 
 

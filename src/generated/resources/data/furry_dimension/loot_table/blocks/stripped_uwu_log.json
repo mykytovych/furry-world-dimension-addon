@@ -9,11 +9,9 @@
           "name": "furry_dimension:stripped_uwu_log"
         }
       ],
-      "conditions": [
-        {
-          "condition": "minecraft:survives_explosion"
-        }
-      ]
+      "condition": {
+        "type": "minecraft:survives_explosion"
+      }
     }
   ],
   "random_sequence": "furry_dimension:blocks/stripped_uwu_log"

@@ -1,8 +1,6 @@
 {
   "type": "minecraft:stonecutting",
-  "ingredient": {
-    "item": "furry_dimension:tot_cobblestone"
-  },
+  "ingredient": "furry_dimension:tot_cobblestone",
   "result": {
     "id": "furry_dimension:tot_cobblestone_wall",
     "count": 1

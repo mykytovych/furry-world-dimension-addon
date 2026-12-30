@@ -1,0 +1,6 @@
+check translations
+check recipes
+/gamemode spectator
+/execute in furry_dimension:furry_dimension run tp @s 0 200 0
+wait 20
+check where

@@ -6,12 +6,8 @@
     "###"
   ],
   "key": {
-    "I": {
-      "item": "minecraft:iron_ingot"
-    },
-    "#": {
-      "tag": "furry_dimension:stones"
-    }
+    "I": "minecraft:iron_ingot",
+    "#": "#furry_dimension:stones"
   },
   "result": {
     "id": "minecraft:stonecutter",

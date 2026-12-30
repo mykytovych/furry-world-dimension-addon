@@ -7,12 +7,8 @@
     "###"
   ],
   "key": {
-    "#": {
-      "item": "furry_dimension:stripped_tot_log"
-    },
-    "X": {
-      "item": "minecraft:chain"
-    }
+    "#": "furry_dimension:stripped_tot_log",
+    "X": "minecraft:iron_chain"
   },
   "result": {
     "id": "furry_dimension:tot_hanging_sign",

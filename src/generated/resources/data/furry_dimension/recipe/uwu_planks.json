@@ -2,9 +2,7 @@
   "type": "minecraft:crafting_shapeless",
   "category": "building",
   "ingredients": [
-    {
-      "tag": "furry_dimension:uwu_logs"
-    }
+    "#furry_dimension:uwu_logs"
   ],
   "result": {
     "id": "furry_dimension:uwu_planks",

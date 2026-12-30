@@ -1,5 +1,6 @@
 package io.github.mykytovych.furrydimension.worldgen;
 
+import com.mojang.serialization.MapCodec;
 import io.github.mykytovych.furrydimension.registry.ModBlocks;
 import io.github.mykytovych.furrydimension.registry.StoneBlocks;
 import io.github.mykytovych.furrydimension.world.BiomeKind;
@@ -9,27 +10,25 @@ import net.minecraft.util.RandomSource;
 import net.minecraft.world.level.WorldGenLevel;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.chunk.ChunkGenerator;
 import net.minecraft.world.level.levelgen.Heightmap;
 import net.minecraft.world.level.levelgen.feature.Feature;
-import net.minecraft.world.level.levelgen.feature.FeaturePlaceContext;
-import net.minecraft.world.level.levelgen.feature.configurations.NoneFeatureConfiguration;
 import net.minecraft.world.level.material.Fluids;
 
 /** A tall rock in the shape of a tear, with springs that run down its sides. */
-public class WeepingRockFeature extends Feature<NoneFeatureConfiguration> {
+public record WeepingRockFeature() implements Feature {
+    public static final MapCodec<WeepingRockFeature> CODEC = MapCodec.unit(new WeepingRockFeature());
     private static final int REACH = 6;
     private static final int MAX_SLOPE = 5;
     private static final int FOUNDATION = 6;
 
-    public WeepingRockFeature() {
-        super(NoneFeatureConfiguration.CODEC);
+    @Override
+    public MapCodec<WeepingRockFeature> codec() {
+        return CODEC;
     }
 
     @Override
-    public boolean place(FeaturePlaceContext<NoneFeatureConfiguration> context) {
-        WorldGenLevel level = context.level();
-        RandomSource random = context.random();
-        BlockPos base = context.origin();
+    public boolean place(WorldGenLevel level, ChunkGenerator generator, RandomSource random, BlockPos base) {
         if (StructureSearch.isNearStructure(level, base, REACH) || !isLevel(level, base)) {
             return false;
         }
