@@ -1,0 +1,25 @@
+{
+  "structures": [
+    {
+      "structure": "furry_dimension:captured_owo_settlement",
+      "weight": 1
+    },
+    {
+      "structure": "furry_dimension:captured_uwu_settlement",
+      "weight": 1
+    },
+    {
+      "structure": "furry_dimension:captured_tot_settlement",
+      "weight": 1
+    }
+  ],
+  "placement": {
+    "type": "furry_dimension:configured_spread",
+    "dungeon": "captured_settlement",
+    "salt": 655017223,
+    "exclusion_zone": {
+      "other_set": "furry_dimension:settlements",
+      "chunk_count": 6
+    }
+  }
+}

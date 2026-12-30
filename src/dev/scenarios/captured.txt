@@ -1,0 +1,23 @@
+# A settlement that wolves have taken. Its residents are freed and settle down.
+check layouts captured_owo_settlement 4
+/gamemode spectator
+/time set 5000
+/execute in furry_dimension:furry_dimension run tp @s 0 200 0
+wait 5
+check structure captured_owo_settlement 24
+/tp @s ~22 ~ ~-22 45 38
+wait 10
+chunks
+shot captured
+/effect give @s minecraft:night_vision 200 0 true
+check inside prison 4 3 -3 0 10
+wait 10
+chunks
+shot prison
+wait 60
+check captives guarded
+/kill @e[type=furry_world:wolf]
+wait 30
+check captives free
+wait 260
+check settlement

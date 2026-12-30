@@ -134,5 +134,10 @@
   "block.furry_dimension.mood_mural": "Mood Mural",
   "block.furry_dimension.mood_statue": "Mood Statue",
   "item.furry_dimension.comforting_tear": "Comforting Tear",
-  "item.furry_dimension.comforting_tear.description": "Removes bad effects, heals and lets you breathe underwater"
+  "item.furry_dimension.comforting_tear.description": "Removes bad effects, heals and lets you breathe underwater",
+  "message.furry_dimension.captive.guarded": "Shh! They'll hear you. Wolves nearby: %s",
+  "message.furry_dimension.captive.freed.1": "My paws are free! I could hug you. So I will",
+  "message.furry_dimension.captive.freed.2": "They ate all our jam. All of it. But we're home again",
+  "message.furry_dimension.captive.freed.3": "I knew somebody would come. Well, I hoped. Loudly",
+  "message.furry_dimension.captive.stand": "The notes are torn off. The residents are locked up somewhere here"
 }

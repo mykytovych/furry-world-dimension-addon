@@ -1,0 +1,12 @@
+{
+  "type": "furry_world:settlement",
+  "biomes": "#furry_dimension:has_structure/captured_uwu_settlement",
+  "step": "surface_structures",
+  "spawn_overrides": {},
+  "terrain_adaptation": "beard_thin",
+  "start_pools": {
+    "small": "furry_dimension:captured_settlement/uwu/squares/small",
+    "medium": "furry_dimension:captured_settlement/uwu/squares/medium",
+    "large": "furry_dimension:captured_settlement/uwu/squares/medium"
+  }
+}

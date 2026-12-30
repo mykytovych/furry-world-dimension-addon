@@ -145,7 +145,78 @@ def temple():
         item('minecraft:heart_of_the_sea', 1), item('minecraft:emerald', 5, 2, 6)]))
 
 
+# Which plots of a captured settlement get what. The storage has become a prison.
+CAPTURED_PLOTS = {
+    'plots/home': [('cottage', 3), ('gable_house', 3), ('tall_house', 2), ('burrow', 2), ('hut', 1)],
+    'plots/small_home': [('hut', 2), ('cottage', 1), ('burrow', 1)],
+    'plots/storage': [('prison', 1)],
+    'plots/guard': [('watchtower', 1)],
+    'plots/work': [('smithy', 1), ('bakery', 1)],
+    'plots/workshop': [('smithy', 1), ('bakery', 1)],
+    'plots/forge': [('gable_house', 1), ('cottage', 1)],
+    'plots/leisure': [('garden', 1), ('pumpkin_patch', 1)],
+    'plots/garden': [('garden', 1), ('pumpkin_patch', 1)],
+    'plots/pen': [('pig_pen', 1), ('sheep_pen', 1)],
+    'plots/small_pen': [('pig_pen', 1)],
+    'plots/cattle_pen': [('sheep_pen', 1)],
+    'squares/small': [('square_small', 1)],
+    'squares/medium': [('square_medium', 1)],
+    'streets/small/guard': [('street_short_guard', 1)],
+    'streets/small/pens': [('street_short_pen', 1)],
+    'streets/small/storage': [('street_short_storage', 1)],
+    'streets/medium/guard': [('street_short_guard', 1), ('street_long_guard', 1)],
+    'streets/medium/pens': [('street_short_pen', 1), ('street_long_pens', 1)],
+    'streets/medium/storage': [('street_short_storage', 1), ('street_long_storage', 1)],
+    'streets/medium/homes': [('street_short_homes', 1), ('street_long_homes', 1)],
+}
+
+
+def ruins(kind):
+    """What wolves do to houses in a few weeks."""
+    def rule(block, chance, output='minecraft:air'):
+        return {'input_predicate': {'predicate_type': 'minecraft:random_block_match', 'block': rl(block), 'probability': chance},
+                'location_predicate': {'predicate_type': 'minecraft:always_true'}, 'output_state': {'Name': output}}
+
+    data(f'worldgen/processor_list/{kind}_ruins', {'processors': [{'processor_type': 'minecraft:rule', 'rules': [
+        rule(f'{kind}_stone_brick_stairs', 0.13), rule(f'{kind}_stone_brick_slab', 0.15), rule(f'{kind}_planks', 0.05), rule('minecraft:glass_pane', 0.7),
+        rule('marshmallow_torch', 0.5), rule('minecraft:lantern', 0.5), rule(f'{kind}_fence', 0.12), rule('minecraft:barrel', 0.4),
+        rule(f'{kind}_cobblestone', 0.03), rule('minecraft:bookshelf', 0.5), rule('minecraft:dirt_path', 0.25, 'minecraft:coarse_dirt'),
+        rule('minecraft:hay_block', 0.4), rule('minecraft:air', 0.003, 'minecraft:cobweb')]}]})
+
+
+def captured_settlement():
+    for kind in KINDS:
+        ruins(kind)
+        base = f'captured_settlement/{kind}'
+        for path, entries in CAPTURED_PLOTS.items():
+            street = path.startswith('streets')
+            data(f'worldgen/template_pool/{base}/{path}', {'fallback': 'minecraft:empty', 'elements': [
+                {'weight': weight, 'element': {
+                    'element_type': f'{CORE}:settlement', 'location': rl(f'{base}/{building}'), 'projection': 'terrain_matching' if street else 'rigid',
+                    'processors': rl(f'{kind}_settlement_street') if street else 'minecraft:empty' if building == 'prison' else rl(f'{kind}_ruins')}}
+                for building, weight in entries]})
+        tag('worldgen/biome', f'has_structure/captured_{kind}_settlement', BIOMES[kind])
+        data(f'worldgen/structure/captured_{kind}_settlement', {
+            'type': f'{CORE}:settlement', 'biomes': '#' + rl(f'has_structure/captured_{kind}_settlement'), 'step': 'surface_structures', 'spawn_overrides': {},
+            'terrain_adaptation': 'beard_thin',
+            'start_pools': {size: rl(f'{base}/squares/{square}') for size, square in (('small', 'small'), ('medium', 'medium'), ('large', 'medium'))}})
+    names = [f'captured_{kind}_settlement' for kind in KINDS]
+    structure_set('captured_settlements', 'captured_settlement', 655017223, names, 'settlements')
+    tag('worldgen/structure', 'captured_settlements', *names)
+    chest('captured_settlement', (rolls(4, 6), [
+        item('minecraft:bread', 8, 1, 4), item('minecraft:iron_ingot', 8, 1, 4), item('minecraft:arrow', 8, 4, 12), item('fiery_marshmallow', 8, 2, 8),
+        item(f'{CORE}:owonite', 5, 1, 3), item(f'{CORE}:totonite', 3, 1, 2), item('minecraft:emerald', 4, 1, 3), item('minecraft:gold_ingot', 4, 1, 3),
+        item('minecraft:shield', 2), item('minecraft:golden_carrot', 3, 1, 3)]), (1, [item(f'{CORE}:stolen_sack', 1, 1, 2)]))
+    key = f'message.{MOD}.captive'
+    name(f'{key}.guarded', "Shh! They'll hear you. Wolves nearby: %s", 'Тсс! Почують. Вовків поруч: %s')
+    name(f'{key}.freed.1', 'My paws are free! I could hug you. So I will', 'Лапи вільні! Так би й обійняв. От зараз і обійму')
+    name(f'{key}.freed.2', "They ate all our jam. All of it. But we're home again", 'Вони зʼїли все наше варення. Геть усе. Зате ми знову вдома')
+    name(f'{key}.freed.3', 'I knew somebody would come. Well, I hoped. Loudly', 'Я знав, що хтось прийде. Ну, сподівався. Дуже голосно')
+    name(f'{key}.stand', 'The notes are torn off. The residents are locked up somewhere here', 'Записки зірвано. Жителів тримають десь тут під замком')
+
+
 def generate():
     wolf_den()
     temple_blocks()
     temple()
+    captured_settlement()

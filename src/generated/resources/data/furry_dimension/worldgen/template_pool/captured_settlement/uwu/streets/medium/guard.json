@@ -1,0 +1,23 @@
+{
+  "fallback": "minecraft:empty",
+  "elements": [
+    {
+      "weight": 1,
+      "element": {
+        "element_type": "furry_world:settlement",
+        "location": "furry_dimension:captured_settlement/uwu/street_short_guard",
+        "projection": "terrain_matching",
+        "processors": "furry_dimension:uwu_settlement_street"
+      }
+    },
+    {
+      "weight": 1,
+      "element": {
+        "element_type": "furry_world:settlement",
+        "location": "furry_dimension:captured_settlement/uwu/street_long_guard",
+        "projection": "terrain_matching",
+        "processors": "furry_dimension:uwu_settlement_street"
+      }
+    }
+  ]
+}

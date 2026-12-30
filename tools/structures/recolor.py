@@ -66,6 +66,31 @@ def recolor(root, kind, rename_pool):
     return root
 
 
+# Buildings of captured settlements. The others would only make the mod bigger.
+CAPTURED = ['square_small', 'square_medium', *[f'street_{size}_{role}' for size in ('short', 'long') for role in ('guard', 'homes', 'storage')],
+            'street_short_pen', 'street_long_pens', 'cottage', 'gable_house', 'hut', 'burrow', 'tall_house', 'smithy', 'bakery', 'watchtower', 'pig_pen',
+            'sheep_pen', 'garden', 'pumpkin_patch']
+
+
+def capture(root):
+    """Wolves live where residents and animals used to. The doors are gone, the rest of the damage is done by a processor."""
+    root = copy.deepcopy(root)
+    palette = root['palette'][1][1]
+    palette.append(tag({'Name': 'minecraft:air'})[1])
+    air = len(palette) - 1
+    for block in root['blocks'][1][1]:
+        if palette[block['state'][1]]['Name'][1].endswith(('_door', '_carpet', ':cake')):
+            block['state'] = tag(air)
+    wolves = []
+    for entity in root['entities'][1][1]:
+        if entity['nbt'][1]['id'][1].startswith('furry_world:'):
+            wolf = {key: entity['nbt'][1][key] for key in ('Pos', 'Rotation') if key in entity['nbt'][1]}
+            entity = {**entity, 'nbt': tag({**wolf, 'id': 'furry_world:wolf', 'PersistenceRequired': True})}
+            wolves.append(entity)
+    root['entities'] = (root['entities'][0], (10 if wolves else 0, wolves))
+    return root
+
+
 def main():
     jar = zipfile.ZipFile(sys.argv[1])
     files = {name[len(SOURCE):-4]: load(jar.read(name)) for name in jar.namelist() if name.startswith(SOURCE) and name.endswith('.nbt')}
@@ -76,7 +101,11 @@ def main():
                 if pool == 'furry_world:settlement/plots/forge' and not name.startswith('street_big'):
                     pool = 'furry_world:settlement/plots/forge_or_home'
                 return pool.replace('furry_world:settlement/', f'furry_dimension:settlement/{kind}/')
-            save(OUT / kind / f'{name}.nbt', recolor(root, kind, rename_pool))
+            result = recolor(root, kind, rename_pool)
+            save(OUT / kind / f'{name}.nbt', result)
+            if name in CAPTURED:
+                captured = recolor(root, kind, lambda pool: pool.replace('furry_world:settlement/', f'furry_dimension:captured_settlement/{kind}/'))
+                save(OUT.parent / 'captured_settlement' / kind / f'{name}.nbt', capture(captured))
     print(len(files), 'buildings in', len(KINDS), 'styles')
 
 

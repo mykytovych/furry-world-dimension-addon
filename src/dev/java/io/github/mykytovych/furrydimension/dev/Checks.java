@@ -4,6 +4,7 @@ import io.github.mykytovych.furrydimension.FurryDimension;
 import io.github.mykytovych.furrydimension.block.MoodStatueBlock;
 import io.github.mykytovych.furrydimension.entity.ChieftainEntity;
 import io.github.mykytovych.furrydimension.registry.ModBlocks;
+import io.github.mykytovych.furrydimension.world.Captives;
 import io.github.mykytovych.furrydimension.world.ModDimensions;
 import com.mojang.datafixers.util.Pair;
 import io.github.mykytovych.furryworld.world.ReputationEvents;
@@ -47,6 +48,8 @@ import net.minecraft.world.level.storage.loot.parameters.LootContextParams;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.Vec3;
+import net.neoforged.neoforge.common.NeoForge;
+import net.neoforged.neoforge.event.entity.player.PlayerInteractEvent;
 
 /** Checks that look at the running game. They throw an error when something is wrong. */
 final class Checks {
@@ -74,6 +77,7 @@ final class Checks {
                     .toList().toString();
             case "layouts" -> listLayouts(player.server.getLevel(ModDimensions.FURRY_DIMENSION), words[1], Integer.parseInt(words[2]));
             case "statues" -> solveStatues(player);
+            case "captives" -> talkToCaptives(player, words[1].equals("free"));
             case "ores" -> countOres(player);
             case "surface" -> toSurface(player, Integer.parseInt(words[1]));
             case "wall_of_blocks" -> placeAllBlocks(player);
@@ -399,5 +403,23 @@ final class Checks {
             throw new AssertionError(left + " seals are left");
         }
         return statues.size() + " statues, " + seals.size() + " seals, " + touches + " touches";
+    }
+
+    /** Clicks on all captives and on the stand. */
+    private static String talkToCaptives(ServerPlayer player, boolean expectFree) {
+        ServerLevel level = player.serverLevel();
+        GameType mode = player.gameMode.getGameModeForPlayer();
+        player.setGameMode(GameType.SURVIVAL);
+        BlockPos stand = Settlements.findNearest(level, player.blockPosition(), 64).orElseThrow(() -> new AssertionError("no stand"));
+        List<Mob> captives = level.getEntitiesOfClass(Mob.class, player.getBoundingBox().inflate(20), Captives::isCaptive);
+        boolean standClosed = NeoForge.EVENT_BUS.post(new PlayerInteractEvent.RightClickBlock(player, InteractionHand.MAIN_HAND, stand,
+                new BlockHitResult(Vec3.atCenterOf(stand), Direction.UP, stand, false))).isCanceled();
+        captives.forEach(captive -> player.interactOn(captive, InteractionHand.MAIN_HAND));
+        player.setGameMode(mode);
+        long left = captives.stream().filter(Captives::isCaptive).count();
+        if (captives.isEmpty() || !standClosed || (left == 0) != expectFree) {
+            throw new AssertionError("captives " + captives.size() + ", left " + left + ", stand closed " + standClosed);
+        }
+        return captives.size() + " captives, left " + left + ", reputation " + Settlements.getReputation(level, stand, player.getUUID());
     }
 }

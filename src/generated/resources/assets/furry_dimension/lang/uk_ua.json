@@ -134,5 +134,10 @@
   "block.furry_dimension.mood_mural": "Фреска настрою",
   "block.furry_dimension.mood_statue": "Статуя настрою",
   "item.furry_dimension.comforting_tear": "Сльоза полегшення",
-  "item.furry_dimension.comforting_tear.description": "Знімає погані ефекти, лікує й дає дихати під водою"
+  "item.furry_dimension.comforting_tear.description": "Знімає погані ефекти, лікує й дає дихати під водою",
+  "message.furry_dimension.captive.guarded": "Тсс! Почують. Вовків поруч: %s",
+  "message.furry_dimension.captive.freed.1": "Лапи вільні! Так би й обійняв. От зараз і обійму",
+  "message.furry_dimension.captive.freed.2": "Вони зʼїли все наше варення. Геть усе. Зате ми знову вдома",
+  "message.furry_dimension.captive.freed.3": "Я знав, що хтось прийде. Ну, сподівався. Дуже голосно",
+  "message.furry_dimension.captive.stand": "Записки зірвано. Жителів тримають десь тут під замком"
 }

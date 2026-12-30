@@ -87,6 +87,19 @@ public final class ServerConfig {
 
     static {
         BUILDER.pop();
+        BUILDER.comment("Residents that wolves keep in captured settlements.").push("captives");
+    }
+
+    public static final ModConfigSpec.IntValue CAPTIVE_GUARD_RADIUS = BUILDER
+            .comment("A captive cannot be freed while a wolf is closer than this many blocks.")
+            .defineInRange("guard_radius", 32, 0, 128);
+
+    public static final ModConfigSpec.IntValue CAPTIVE_REPUTATION = BUILDER
+            .comment("Reputation in his settlement for every freed captive.")
+            .defineInRange("reputation", 15, 0, 1000);
+
+    static {
+        BUILDER.pop();
     }
 
     static final ModConfigSpec SPEC = BUILDER.build();
