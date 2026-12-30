@@ -1,0 +1,50 @@
+# Which ores there are in every biome, what they drop and how they look. And the advancements screen.
+/gamemode spectator
+/time set 5000
+/execute in furry_dimension:furry_dimension run tp @s 0 200 0
+/advancement grant @s through furry_dimension:enter
+check ore_drops
+check goto owo 30
+wait 10
+chunks
+check ores
+check goto uwu 30
+wait 10
+chunks
+check ores
+check goto tot 30
+wait 10
+chunks
+check ores
+advancements
+shot advancements
+close
+/fill ~-6 ~10 ~-6 ~14 ~10 ~8 minecraft:smooth_quartz
+/setblock ~0 ~13 ~4 furry_dimension:owo_marshmallow_ore
+/setblock ~1 ~13 ~4 furry_dimension:owo_iron_ore
+/setblock ~2 ~13 ~4 furry_dimension:owo_redstone_ore
+/setblock ~3 ~13 ~4 furry_dimension:owo_lapis_ore
+/setblock ~4 ~13 ~4 furry_dimension:owo_emerald_ore
+/setblock ~5 ~13 ~4 furry_dimension:owo_owonite_ore
+/setblock ~6 ~13 ~4 furry_dimension:owo_uwunite_ore
+/setblock ~7 ~13 ~4 furry_dimension:owo_totonite_ore
+/setblock ~0 ~12 ~4 furry_dimension:uwu_marshmallow_ore
+/setblock ~1 ~12 ~4 furry_dimension:uwu_iron_ore
+/setblock ~2 ~12 ~4 furry_dimension:uwu_redstone_ore
+/setblock ~3 ~12 ~4 furry_dimension:uwu_lapis_ore
+/setblock ~4 ~12 ~4 furry_dimension:uwu_emerald_ore
+/setblock ~5 ~12 ~4 furry_dimension:uwu_owonite_ore
+/setblock ~6 ~12 ~4 furry_dimension:uwu_uwunite_ore
+/setblock ~7 ~12 ~4 furry_dimension:uwu_totonite_ore
+/setblock ~0 ~11 ~4 furry_dimension:tot_marshmallow_ore
+/setblock ~1 ~11 ~4 furry_dimension:tot_iron_ore
+/setblock ~2 ~11 ~4 furry_dimension:tot_redstone_ore
+/setblock ~3 ~11 ~4 furry_dimension:tot_lapis_ore
+/setblock ~4 ~11 ~4 furry_dimension:tot_emerald_ore
+/setblock ~5 ~11 ~4 furry_dimension:tot_owonite_ore
+/setblock ~6 ~11 ~4 furry_dimension:tot_uwunite_ore
+/setblock ~7 ~11 ~4 furry_dimension:tot_totonite_ore
+/tp @s ~4 ~10.6 ~-1 0 0
+wait 20
+chunks
+shot ores
