@@ -1,0 +1,14 @@
+# Advancements for finding places.
+/gamemode spectator
+/execute in furry_dimension:furry_dimension run tp @s 0 200 0
+wait 5
+check structure owo_settlement 3
+wait 5
+check inside square_ 5 2 5 0 0
+wait 45
+check advancements
+check structure owo_wolf_den 3
+wait 5
+check inside hub 8 3 5 0 0
+wait 45
+check advancements

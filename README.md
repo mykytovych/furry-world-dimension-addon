@@ -16,10 +16,10 @@ The mod is in beta: balance may still change between versions, so back up worlds
 
 ## Installation
 
-This page is about the version for Minecraft 1.21.1.
+This page is about the version for Minecraft 26.4.1. There is also a version for [Minecraft 1.21.1](https://github.com/mykytovych/furry-world-dimension-addon/tree/mc-1.21.1).
 
-1. Install [NeoForge](https://neoforged.net/) for Minecraft 1.21.1.
-2. Download [Furry World](https://github.com/mykytovych/furry-world/releases) 0.1.2 or newer and [GeckoLib](https://modrinth.com/mod/geckolib) for NeoForge 1.21.1. The addon does not start without them.
+1. Install [NeoForge](https://neoforged.net/) for Minecraft 26.4.1.
+2. Download [Furry World](https://github.com/mykytovych/furry-world/releases) 0.1.2 or newer and [GeckoLib](https://modrinth.com/mod/geckolib) for NeoForge 26.4.1. The addon does not start without them.
 3. Put all three files into the `mods` folder. In multiplayer the server and every player need them.
 
 ## How to get there
@@ -50,7 +50,7 @@ The mod has its own tab with 11 advancements.
 
 ## Settings
 
-Everything is in `config/furry_dimension-server.toml`: how often ores appear and where, how long the portal takes and how far it looks for an existing one, how far apart dungeons are, how strong the chieftain is and how big his pack, what his horn and the Comforting Tear do, and how much reputation a freed captive brings. Ore and dungeon distance changes only affect newly generated chunks.
+Everything is in `config/furry_dimension-synced.toml`: how often ores appear and where, how long the portal takes and how far it looks for an existing one, how far apart dungeons are, how strong the chieftain is and how big his pack, what his horn and the Comforting Tear do, and how much reputation a freed captive brings. Ore and dungeon distance changes only affect newly generated chunks.
 
 Settlements use the settings of Furry World. Only the chance of a forge in medium settlements is fixed here: about one in two has it.
 
@@ -58,14 +58,14 @@ Settlements use the settings of Furry World. Only the chance of a forge in mediu
 
 ## Requirements
 
-- Minecraft 1.21.1
-- NeoForge 21.1.268 or newer
+- Minecraft 26.4.1
+- NeoForge 26.4.1.7-beta or newer
 - Furry World 0.1.2 or newer
-- GeckoLib 4.9.6 or newer for NeoForge 1.21.1
+- GeckoLib 5.6 or newer for NeoForge 26.4.1
 
 ## Building
 
-You need Java 21.
+You need Java 25.
 
 ```
 ./gradlew build
@@ -89,6 +89,8 @@ python tools/resources/generate.py
 python tools/structures/check_paths.py
 python tools/structures/check_references.py
 ```
+
+The scripts describe files in the format of Minecraft 1.21.1, and `tools/resources/format_26.py` turns them into the format of 26.4.1. This way the scripts are the same for both versions.
 
 ### Automatic checks
 

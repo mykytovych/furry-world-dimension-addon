@@ -33,6 +33,7 @@ import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.attribute.EnvironmentAttributes;
+import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.Mob;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
@@ -100,6 +101,11 @@ final class Checks {
             case "translations" -> checkTranslations();
             case "boss_pose" -> poseChieftain(player);
             case "speed" -> measureGeneration(player.level().getServer(), words[1]);
+            case "block" -> expectBlock(player, new BlockPos(Integer.parseInt(words[1]), Integer.parseInt(words[2]), Integer.parseInt(words[3])), words[4]);
+            case "item" -> useInAir(player, words[1]);
+            case "below" -> expectBelow(player, Integer.parseInt(words[1]));
+            case "effects" -> player.level().getEntitiesOfClass(LivingEntity.class, player.getBoundingBox().inflate(16)).stream()
+                    .map(entity -> entity.getType().getDescriptionId() + " " + entity.getActiveEffects()).toList().toString();
             case "ores" -> countOres(player);
             case "surface" -> toSurface(player, Integer.parseInt(words[1]));
             case "wall_of_blocks" -> placeAllBlocks(player);
@@ -612,5 +618,26 @@ final class Checks {
         BlockState bed = player.level().getBlockState(player.blockPosition());
         return String.valueOf(player.startSleepInBed((AbstractBedBlock) bed.getBlock(), bed,
                 player.level().environmentAttributes().getValue(EnvironmentAttributes.BED_RULE, player.blockPosition()), player.blockPosition()));
+    }
+
+    private static String expectBlock(ServerPlayer player, BlockPos pos, String name) {
+        String found = BuiltInRegistries.BLOCK.getKey(player.level().getBlockState(pos).getBlock()).getPath();
+        if (!found.equals(name)) {
+            throw new AssertionError("there is " + found + " instead of " + name);
+        }
+        return "ok";
+    }
+
+    private static String expectBelow(ServerPlayer player, int height) {
+        if (player.getY() >= height) {
+            throw new AssertionError("the player is still at " + player.getY());
+        }
+        return "ok";
+    }
+
+    private static String useInAir(ServerPlayer player, String item) {
+        ItemStack stack = new ItemStack(BuiltInRegistries.ITEM.getValue(Identifier.parse(item)));
+        player.setItemInHand(InteractionHand.MAIN_HAND, stack);
+        return String.valueOf(player.gameMode.useItem(player, player.level(), stack, InteractionHand.MAIN_HAND));
     }
 }

@@ -114,7 +114,8 @@ public final class ServerConfig {
 
         private Spread(String name, String comment, int average, int smallest) {
             BUILDER.comment(comment).push(name);
-            spacing = BUILDER.comment("Average distance between them, in chunks. Many places are too steep or wet, so they are rarer than this.").worldRestart().defineInRange("spacing", average, 4, 4096);
+            spacing = BUILDER.comment("Average distance between them, in chunks. Many places are too steep or wet, so they are rarer than this.")
+                    .worldRestart().defineInRange("spacing", average, 4, 4096);
             separation = BUILDER.comment("Smallest distance between them, in chunks. It has to be lower than spacing.").worldRestart()
                     .defineInRange("separation", smallest, 0, 4095);
             BUILDER.pop();

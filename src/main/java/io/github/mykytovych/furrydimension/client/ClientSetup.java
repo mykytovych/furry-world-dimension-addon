@@ -4,7 +4,6 @@ import io.github.mykytovych.furrydimension.FurryDimension;
 import io.github.mykytovych.furrydimension.registry.ModEntities;
 import io.github.mykytovych.furrydimension.world.BiomeKind;
 import net.minecraft.client.model.geom.ModelLayers;
-import net.minecraft.client.renderer.entity.BoatRenderer;
 import net.neoforged.api.distmarker.Dist;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.fml.common.Mod;
