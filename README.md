@@ -16,11 +16,11 @@ The mod is in beta: balance may still change between versions, so back up worlds
 
 ## Installation
 
-This page is about the version for Minecraft 26.4.1. There is also a version for [Minecraft 1.21.1](https://github.com/mykytovych/furry-world-dimension-addon/tree/mc-1.21.1).
+This page is about the version for Minecraft 26.4.1. There is also a version for [Minecraft 1.21.1](https://github.com/mykytovych/furry-world-dimension-addon/tree/mc-1.21.1). Download both from [Releases](https://github.com/mykytovych/furry-world-dimension-addon/releases).
 
 1. Install [NeoForge](https://neoforged.net/) for Minecraft 26.4.1.
 2. Download [Furry World](https://github.com/mykytovych/furry-world/releases) 0.1.2 or newer and [GeckoLib](https://modrinth.com/mod/geckolib) for NeoForge 26.4.1. The addon does not start without them.
-3. Put all three files into the `mods` folder. In multiplayer the server and every player need them.
+3. Put all three files, `furry_dimension-26.4.1-<version>.jar`, Furry World and GeckoLib, into the `mods` folder. In multiplayer the server and every player need them.
 
 ## How to get there
 
@@ -98,7 +98,7 @@ The scripts describe files in the format of Minecraft 1.21.1, and `tools/resourc
 
 ## Use of generative AI
 
-This mod was created using generative AI. It helped to make the code, models, textures, buildings and texts. The idea, the design decisions and the playtesting are human.
+This mod was created using generative AI. It helped to make the code, models, textures, buildings and texts. The idea and the final decisions are human.
 
 ## License
 

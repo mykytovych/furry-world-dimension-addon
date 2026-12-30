@@ -2,7 +2,7 @@
 
 This is the changelog for Minecraft 26.4.1. The version for Minecraft 1.21.1 has [its own](https://github.com/mykytovych/furry-world-dimension-addon/blob/mc-1.21.1/CHANGELOG.md).
 
-## Unreleased
+## 0.1.0 - 2026-12-30
 
 The first version. It needs Furry World 0.1.2 or newer.
 
