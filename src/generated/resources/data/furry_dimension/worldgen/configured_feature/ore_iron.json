@@ -1,0 +1,36 @@
+{
+  "type": "minecraft:ore",
+  "config": {
+    "size": 8,
+    "discard_chance_on_air_exposure": 0.0,
+    "targets": [
+      {
+        "target": {
+          "predicate_type": "minecraft:block_match",
+          "block": "furry_dimension:owo_stone"
+        },
+        "state": {
+          "Name": "furry_dimension:owo_iron_ore"
+        }
+      },
+      {
+        "target": {
+          "predicate_type": "minecraft:block_match",
+          "block": "furry_dimension:uwu_stone"
+        },
+        "state": {
+          "Name": "furry_dimension:uwu_iron_ore"
+        }
+      },
+      {
+        "target": {
+          "predicate_type": "minecraft:block_match",
+          "block": "furry_dimension:tot_stone"
+        },
+        "state": {
+          "Name": "furry_dimension:tot_iron_ore"
+        }
+      }
+    ]
+  }
+}

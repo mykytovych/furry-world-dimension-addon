@@ -117,5 +117,9 @@
   "block.furry_dimension.stripped_tot_wood": "Обтесана ToT-деревина",
   "block.furry_dimension.potted_tot_sapling": "Саджанець ToT-дерева у горщику",
   "item.furry_dimension.tot_boat": "Човен з ToT-дерева",
-  "item.furry_dimension.tot_chest_boat": "Човен зі скринею з ToT-дерева"
+  "item.furry_dimension.tot_chest_boat": "Човен зі скринею з ToT-дерева",
+  "biome.furry_dimension.owo_hills": "OwO-пагорби",
+  "biome.furry_dimension.uwu_terraces": "UwU-тераси",
+  "biome.furry_dimension.tot_lowlands": "ToT-низини",
+  "dimension.furry_dimension.furry_dimension": "Вимір фурі"
 }

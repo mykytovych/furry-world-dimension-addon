@@ -1,0 +1,43 @@
+# Trees, ponds, rocks and ores from up close.
+/gamemode spectator
+/time set 5000
+check goto owo 30
+wait 10
+chunks
+check ores
+/fill ~-14 ~-31 ~-14 ~14 ~-31 ~14 minecraft:grass_block
+/fill ~-14 ~-30 ~-14 ~14 ~-20 ~14 minecraft:air
+/place feature furry_dimension:paw_pond ~ ~-30 ~
+/tp @s ~ ~-5 ~ 0 90
+wait 10
+chunks
+shot paw
+check goto uwu 30
+wait 10
+chunks
+check ores
+/fill ~-14 ~-31 ~-14 ~14 ~-31 ~14 minecraft:grass_block
+/fill ~-14 ~-30 ~-14 ~14 ~-20 ~14 minecraft:air
+/place feature furry_dimension:heart_pond ~ ~-30 ~
+/tp @s ~ ~-5 ~ 0 90
+wait 10
+chunks
+shot heart
+/place feature furry_dimension:uwu_tree ~ ~-25 ~12
+check surface 3
+/tp @s ~ ~2 ~-6 0 0
+wait 10
+chunks
+shot uwu_ground
+check goto tot 30
+wait 10
+chunks
+check ores
+/fill ~-10 ~-31 ~-10 ~10 ~-31 ~10 minecraft:grass_block
+/fill ~-10 ~-30 ~-10 ~10 ~-10 ~10 minecraft:air
+/place feature furry_dimension:weeping_rock ~ ~-30 ~
+/place feature furry_dimension:tot_tree ~8 ~-30 ~-3
+/tp @s ~4 ~-22 ~-18 10 15
+wait 80
+chunks
+shot rock

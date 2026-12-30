@@ -13,6 +13,7 @@ import net.minecraft.core.registries.Registries;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.Difficulty;
+import net.minecraft.world.level.ChunkPos;
 import net.minecraft.world.level.GameRules;
 import net.minecraft.world.level.GameType;
 import net.minecraft.world.level.LevelSettings;
@@ -35,7 +36,7 @@ import org.slf4j.Logger;
  */
 final class ScenarioPlayer {
     private static final Logger LOGGER = LogUtils.getLogger();
-    private static final int MAX_CHUNK_WAIT = 600;
+    private static final int MAX_CHUNK_WAIT = 900;
 
     private final Deque<String> steps = new ArrayDeque<>();
     private boolean started;
@@ -79,10 +80,27 @@ final class ScenarioPlayer {
         }
         if (steps.isEmpty()) {
             LOGGER.info("SCENARIO finished");
+            delay = Integer.MAX_VALUE;
             minecraft.stop();
+            watchExit();
             return;
         }
         play(minecraft, server, steps.peek());
+    }
+
+    /** Closes the game by force and tells about it when it does not stop by itself. */
+    private static void watchExit() {
+        Thread watcher = new Thread(() -> {
+            try {
+                Thread.sleep(25_000L);
+            } catch (InterruptedException e) {
+                return;
+            }
+            LOGGER.error("SCENARIO the game hangs while closing");
+            Runtime.getRuntime().halt(0);
+        }, "scenario-exit");
+        watcher.setDaemon(true);
+        watcher.start();
     }
 
     private void play(Minecraft minecraft, MinecraftServer server, String step) {
@@ -91,7 +109,8 @@ final class ScenarioPlayer {
         switch (words[0]) {
             case "wait" -> delay = Integer.parseInt(words[1]);
             case "chunks" -> {
-                if (chunkWait++ < 20 || !minecraft.levelRenderer.hasRenderedAllSections() && chunkWait < MAX_CHUNK_WAIT) {
+                boolean loaded = isTerrainLoaded(minecraft);
+                if (chunkWait++ < 20 || !(loaded && minecraft.levelRenderer.hasRenderedAllSections()) && chunkWait < MAX_CHUNK_WAIT) {
                     return;
                 }
                 chunkWait = 0;
@@ -111,6 +130,19 @@ final class ScenarioPlayer {
             });
         }
         steps.poll();
+    }
+
+    private static boolean isTerrainLoaded(Minecraft minecraft) {
+        int distance = minecraft.options.getEffectiveRenderDistance() - 2;
+        ChunkPos center = minecraft.player.chunkPosition();
+        for (int x = -distance; x <= distance; x++) {
+            for (int z = -distance; z <= distance; z++) {
+                if (x * x + z * z < distance * distance && !minecraft.level.getChunkSource().hasChunk(center.x + x, center.z + z)) {
+                    return false;
+                }
+            }
+        }
+        return true;
     }
 
     private static ServerPlayer player(Minecraft minecraft, MinecraftServer server) {

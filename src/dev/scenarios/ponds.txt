@@ -1,0 +1,21 @@
+# Natural ponds from above.
+/gamemode spectator
+/time set 5000
+check goto owo 30
+wait 10
+chunks
+check pond
+wait 5
+chunks
+shot paw
+check goto uwu 30
+wait 10
+chunks
+check pond
+wait 5
+chunks
+shot heart
+check surface 3
+/tp @s ~ ~2 ~-14 0 5
+wait 5
+shot uwu_ground

@@ -1,0 +1,12 @@
+{
+  "feature": "furry_dimension:ore_iron",
+  "placement": [
+    {
+      "type": "furry_dimension:configured_ore",
+      "ore": "iron"
+    },
+    {
+      "type": "minecraft:biome"
+    }
+  ]
+}

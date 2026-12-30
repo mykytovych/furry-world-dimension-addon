@@ -4,6 +4,7 @@ Usage: python tools/resources/generate.py
 """
 import families
 import marshmallow
+import worldgen
 from common import *
 
 
@@ -25,6 +26,7 @@ def main():
     for kind in KINDS:
         families.stone_family(kind)
         families.wood_family(kind)
+    worldgen.generate()
     data_maps()
     flush()
 

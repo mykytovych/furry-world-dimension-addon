@@ -1,0 +1,57 @@
+{
+  "type": "furry_dimension:furry_dimension",
+  "generator": {
+    "type": "minecraft:noise",
+    "settings": "furry_dimension:furry_dimension",
+    "biome_source": {
+      "type": "minecraft:multi_noise",
+      "biomes": [
+        {
+          "biome": "furry_dimension:tot_lowlands",
+          "parameters": {
+            "temperature": [
+              -2.0,
+              -0.2
+            ],
+            "humidity": 0.0,
+            "continentalness": 0.0,
+            "erosion": 0.0,
+            "weirdness": 0.0,
+            "depth": 0.0,
+            "offset": 0.0
+          }
+        },
+        {
+          "biome": "furry_dimension:owo_hills",
+          "parameters": {
+            "temperature": [
+              -0.2,
+              0.2
+            ],
+            "humidity": 0.0,
+            "continentalness": 0.0,
+            "erosion": 0.0,
+            "weirdness": 0.0,
+            "depth": 0.0,
+            "offset": 0.0
+          }
+        },
+        {
+          "biome": "furry_dimension:uwu_terraces",
+          "parameters": {
+            "temperature": [
+              0.2,
+              2.0
+            ],
+            "humidity": 0.0,
+            "continentalness": 0.0,
+            "erosion": 0.0,
+            "weirdness": 0.0,
+            "depth": 0.0,
+            "offset": 0.0
+          }
+        }
+      ]
+    }
+  }
+}

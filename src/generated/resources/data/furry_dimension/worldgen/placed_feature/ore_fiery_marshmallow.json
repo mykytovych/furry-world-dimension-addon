@@ -1,0 +1,12 @@
+{
+  "feature": "furry_dimension:ore_fiery_marshmallow",
+  "placement": [
+    {
+      "type": "furry_dimension:configured_ore",
+      "ore": "marshmallow"
+    },
+    {
+      "type": "minecraft:biome"
+    }
+  ]
+}

@@ -1,0 +1,12 @@
+{
+  "feature": "furry_dimension:ore_uwunite",
+  "placement": [
+    {
+      "type": "furry_dimension:configured_ore",
+      "ore": "uwunite"
+    },
+    {
+      "type": "minecraft:biome"
+    }
+  ]
+}

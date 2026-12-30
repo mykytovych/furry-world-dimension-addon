@@ -1,0 +1,12 @@
+{
+  "feature": "furry_dimension:ore_totonite",
+  "placement": [
+    {
+      "type": "furry_dimension:configured_ore",
+      "ore": "totonite"
+    },
+    {
+      "type": "minecraft:biome"
+    }
+  ]
+}

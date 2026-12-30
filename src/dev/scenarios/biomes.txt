@@ -1,0 +1,21 @@
+# The three biomes from above and from the ground.
+/gamemode spectator
+/time set 5000
+/execute in furry_dimension:furry_dimension run tp @s 0 200 0
+wait 5
+check terrain
+check goto owo 45
+wait 10
+chunks
+check leaves
+shot owo
+check goto uwu 45
+wait 10
+chunks
+check leaves
+shot uwu
+check goto tot 45
+wait 10
+chunks
+check leaves
+shot tot
