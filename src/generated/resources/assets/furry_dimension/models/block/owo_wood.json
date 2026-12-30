@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:block/cube_column",
+  "textures": {
+    "side": "furry_dimension:block/owo_log",
+    "end": "furry_dimension:block/owo_log"
+  }
+}

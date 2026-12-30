@@ -1,0 +1,7 @@
+{
+  "parent": "furry_world:block/ore_overlay",
+  "textures": {
+    "base": "furry_dimension:block/tot_stone",
+    "overlay": "furry_dimension:block/fiery_marshmallow_ore_overlay"
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "variants": {
+    "axis=y": {
+      "model": "furry_dimension:block/stripped_owo_log"
+    },
+    "axis=z": {
+      "model": "furry_dimension:block/stripped_owo_log_horizontal",
+      "x": 90
+    },
+    "axis=x": {
+      "model": "furry_dimension:block/stripped_owo_log_horizontal",
+      "x": 90,
+      "y": 90
+    }
+  }
+}

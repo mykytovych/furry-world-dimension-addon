@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:block/cube_column",
+  "textures": {
+    "side": "furry_dimension:block/fiery_marshmallow_block_side",
+    "end": "furry_dimension:block/fiery_marshmallow_block_top"
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "building",
+  "ingredients": [
+    {
+      "tag": "furry_dimension:tot_logs"
+    }
+  ],
+  "result": {
+    "id": "furry_dimension:tot_planks",
+    "count": 4
+  },
+  "group": "planks"
+}

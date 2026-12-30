@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "furry_dimension:block/marshmallow_wall_torch",
+      "y": 270
+    },
+    "facing=east": {
+      "model": "furry_dimension:block/marshmallow_wall_torch"
+    },
+    "facing=south": {
+      "model": "furry_dimension:block/marshmallow_wall_torch",
+      "y": 90
+    },
+    "facing=west": {
+      "model": "furry_dimension:block/marshmallow_wall_torch",
+      "y": 180
+    }
+  }
+}

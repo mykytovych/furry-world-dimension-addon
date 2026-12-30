@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "redstone",
+  "pattern": [
+    "##",
+    "##",
+    "##"
+  ],
+  "key": {
+    "#": {
+      "item": "furry_dimension:tot_planks"
+    }
+  },
+  "result": {
+    "id": "furry_dimension:tot_door",
+    "count": 3
+  },
+  "group": "wooden_door"
+}

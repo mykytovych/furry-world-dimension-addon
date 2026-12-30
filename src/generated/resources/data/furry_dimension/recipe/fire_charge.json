@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "minecraft:gunpowder"
+    },
+    {
+      "item": "minecraft:blaze_powder"
+    },
+    {
+      "item": "furry_dimension:fiery_marshmallow"
+    }
+  ],
+  "result": {
+    "id": "minecraft:fire_charge",
+    "count": 3
+  }
+}

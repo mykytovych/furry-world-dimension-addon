@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/slab_top",
+  "textures": {
+    "bottom": "furry_dimension:block/tot_cobblestone",
+    "top": "furry_dimension:block/tot_cobblestone",
+    "side": "furry_dimension:block/tot_cobblestone"
+  }
+}

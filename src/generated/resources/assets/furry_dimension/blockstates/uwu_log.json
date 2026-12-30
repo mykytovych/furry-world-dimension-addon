@@ -1,0 +1,16 @@
+{
+  "variants": {
+    "axis=y": {
+      "model": "furry_dimension:block/uwu_log"
+    },
+    "axis=z": {
+      "model": "furry_dimension:block/uwu_log_horizontal",
+      "x": 90
+    },
+    "axis=x": {
+      "model": "furry_dimension:block/uwu_log_horizontal",
+      "x": 90,
+      "y": 90
+    }
+  }
+}

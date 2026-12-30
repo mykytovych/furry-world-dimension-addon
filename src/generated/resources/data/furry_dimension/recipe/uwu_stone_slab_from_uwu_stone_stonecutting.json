@@ -1,0 +1,10 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": {
+    "item": "furry_dimension:uwu_stone"
+  },
+  "result": {
+    "id": "furry_dimension:uwu_stone_slab",
+    "count": 2
+  }
+}

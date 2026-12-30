@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/slab_top",
+  "textures": {
+    "bottom": "furry_dimension:block/uwu_cobblestone",
+    "top": "furry_dimension:block/uwu_cobblestone",
+    "side": "furry_dimension:block/uwu_cobblestone"
+  }
+}

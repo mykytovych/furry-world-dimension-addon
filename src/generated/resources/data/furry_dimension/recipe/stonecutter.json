@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    " I ",
+    "###"
+  ],
+  "key": {
+    "I": {
+      "item": "minecraft:iron_ingot"
+    },
+    "#": {
+      "tag": "furry_dimension:stones"
+    }
+  },
+  "result": {
+    "id": "minecraft:stonecutter",
+    "count": 1
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "#  ",
+    "## ",
+    "###"
+  ],
+  "key": {
+    "#": {
+      "item": "furry_dimension:uwu_cobblestone"
+    }
+  },
+  "result": {
+    "id": "furry_dimension:uwu_cobblestone_stairs",
+    "count": 4
+  }
+}

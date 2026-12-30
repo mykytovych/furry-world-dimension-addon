@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "powered=false": {
+      "model": "furry_dimension:block/uwu_stone_pressure_plate"
+    },
+    "powered=true": {
+      "model": "furry_dimension:block/uwu_stone_pressure_plate_down"
+    }
+  }
+}

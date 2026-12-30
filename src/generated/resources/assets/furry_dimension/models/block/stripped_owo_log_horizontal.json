@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:block/cube_column_horizontal",
+  "textures": {
+    "side": "furry_dimension:block/stripped_owo_log",
+    "end": "furry_dimension:block/stripped_owo_log_top"
+  }
+}

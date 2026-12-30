@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "redstone",
+  "ingredients": [
+    {
+      "item": "furry_dimension:uwu_stone"
+    }
+  ],
+  "result": {
+    "id": "furry_dimension:uwu_stone_button",
+    "count": 1
+  }
+}

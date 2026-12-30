@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/stairs",
+  "textures": {
+    "bottom": "furry_dimension:block/tot_stone_bricks",
+    "top": "furry_dimension:block/tot_stone_bricks",
+    "side": "furry_dimension:block/tot_stone_bricks"
+  }
+}

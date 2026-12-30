@@ -1,0 +1,10 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": {
+    "item": "furry_dimension:owo_stone"
+  },
+  "result": {
+    "id": "furry_dimension:owo_stone_bricks",
+    "count": 1
+  }
+}

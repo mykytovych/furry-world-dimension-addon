@@ -9,6 +9,7 @@ version="${mod_version}"
 displayName="${mod_name}"
 displayURL="https://github.com/mykytovych/furry-world-dimension-addon"
 authors="mykytovych"
+enumExtensions="META-INF/enumextensions.json"
 description='''
 An addon for Furry World: a dimension of its own with OwO, UwU and ToT biomes.
 '''

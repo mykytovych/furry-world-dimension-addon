@@ -1,0 +1,16 @@
+{
+  "variants": {
+    "axis=y": {
+      "model": "furry_dimension:block/stripped_uwu_wood"
+    },
+    "axis=z": {
+      "model": "furry_dimension:block/stripped_uwu_wood_horizontal",
+      "x": 90
+    },
+    "axis=x": {
+      "model": "furry_dimension:block/stripped_uwu_wood_horizontal",
+      "x": 90,
+      "y": 90
+    }
+  }
+}

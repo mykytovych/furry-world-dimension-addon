@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "###",
+    "###"
+  ],
+  "key": {
+    "#": {
+      "item": "furry_dimension:tot_cobblestone"
+    }
+  },
+  "result": {
+    "id": "furry_dimension:tot_cobblestone_wall",
+    "count": 6
+  }
+}

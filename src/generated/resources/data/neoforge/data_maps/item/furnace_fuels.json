@@ -1,0 +1,10 @@
+{
+  "values": {
+    "furry_dimension:fiery_marshmallow": {
+      "burn_time": 1600
+    },
+    "furry_dimension:fiery_marshmallow_block": {
+      "burn_time": 16000
+    }
+  }
+}

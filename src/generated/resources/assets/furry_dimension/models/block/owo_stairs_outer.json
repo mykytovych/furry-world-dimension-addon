@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/outer_stairs",
+  "textures": {
+    "bottom": "furry_dimension:block/owo_planks",
+    "top": "furry_dimension:block/owo_planks",
+    "side": "furry_dimension:block/owo_planks"
+  }
+}

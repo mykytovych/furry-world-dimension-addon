@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:block/wall_inventory",
+  "textures": {
+    "wall": "furry_dimension:block/tot_cobblestone"
+  }
+}

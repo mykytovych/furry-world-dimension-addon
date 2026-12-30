@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:blasting",
+  "category": "misc",
+  "cookingtime": 100,
+  "experience": 0.1,
+  "ingredient": {
+    "tag": "furry_dimension:marshmallow_ores"
+  },
+  "result": {
+    "id": "furry_dimension:fiery_marshmallow"
+  }
+}

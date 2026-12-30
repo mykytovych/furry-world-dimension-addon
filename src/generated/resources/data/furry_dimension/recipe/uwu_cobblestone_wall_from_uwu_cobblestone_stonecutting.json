@@ -1,0 +1,10 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": {
+    "item": "furry_dimension:uwu_cobblestone"
+  },
+  "result": {
+    "id": "furry_dimension:uwu_cobblestone_wall",
+    "count": 1
+  }
+}

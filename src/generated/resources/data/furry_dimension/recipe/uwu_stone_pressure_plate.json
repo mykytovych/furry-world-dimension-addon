@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "redstone",
+  "pattern": [
+    "##"
+  ],
+  "key": {
+    "#": {
+      "item": "furry_dimension:uwu_stone"
+    }
+  },
+  "result": {
+    "id": "furry_dimension:uwu_stone_pressure_plate",
+    "count": 1
+  }
+}

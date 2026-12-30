@@ -1,0 +1,13 @@
+{
+  "variants": {
+    "type=bottom": {
+      "model": "furry_dimension:block/owo_stone_slab"
+    },
+    "type=top": {
+      "model": "furry_dimension:block/owo_stone_slab_top"
+    },
+    "type=double": {
+      "model": "furry_dimension:block/owo_stone"
+    }
+  }
+}

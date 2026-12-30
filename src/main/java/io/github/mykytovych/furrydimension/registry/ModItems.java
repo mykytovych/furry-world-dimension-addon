@@ -1,0 +1,43 @@
+package io.github.mykytovych.furrydimension.registry;
+
+import io.github.mykytovych.furrydimension.FurryDimension;
+import io.github.mykytovych.furrydimension.world.BiomeKind;
+import java.util.EnumMap;
+import java.util.Map;
+import net.minecraft.core.Direction;
+import net.minecraft.world.item.BoatItem;
+import net.minecraft.world.item.HangingSignItem;
+import net.minecraft.world.item.Item;
+import net.minecraft.world.item.SignItem;
+import net.minecraft.world.item.StandingAndWallBlockItem;
+import net.neoforged.neoforge.registries.DeferredItem;
+import net.neoforged.neoforge.registries.DeferredRegister;
+
+public final class ModItems {
+    public static final DeferredRegister.Items ITEMS = DeferredRegister.createItems(FurryDimension.MOD_ID);
+
+    public static final DeferredItem<Item> FIERY_MARSHMALLOW = ITEMS.registerSimpleItem("fiery_marshmallow");
+    public static final DeferredItem<StandingAndWallBlockItem> MARSHMALLOW_TORCH = ITEMS.registerItem("marshmallow_torch",
+            properties -> new StandingAndWallBlockItem(ModBlocks.MARSHMALLOW_TORCH.get(), ModBlocks.MARSHMALLOW_WALL_TORCH.get(), properties, Direction.DOWN));
+
+    public static final Map<BiomeKind, DeferredItem<BoatItem>> BOATS = new EnumMap<>(BiomeKind.class);
+    public static final Map<BiomeKind, DeferredItem<BoatItem>> CHEST_BOATS = new EnumMap<>(BiomeKind.class);
+
+    static {
+        for (BiomeKind kind : BiomeKind.values()) {
+            String name = kind.getSerializedName();
+            ITEMS.registerItem(name + "_sign", properties -> new SignItem(properties.stacksTo(16), wood(kind).sign.get(), wood(kind).wallSign.get()));
+            ITEMS.registerItem(name + "_hanging_sign",
+                    properties -> new HangingSignItem(wood(kind).hangingSign.get(), wood(kind).wallHangingSign.get(), properties.stacksTo(16)));
+            BOATS.put(kind, ITEMS.registerItem(name + "_boat", properties -> new BoatItem(false, BoatTypes.of(kind), properties.stacksTo(1))));
+            CHEST_BOATS.put(kind, ITEMS.registerItem(name + "_chest_boat", properties -> new BoatItem(true, BoatTypes.of(kind), properties.stacksTo(1))));
+        }
+    }
+
+    private ModItems() {
+    }
+
+    private static WoodBlocks wood(BiomeKind kind) {
+        return ModBlocks.WOODS.get(kind);
+    }
+}

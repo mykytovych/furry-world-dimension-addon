@@ -1,0 +1,14 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "redstone",
+  "ingredients": [
+    {
+      "item": "furry_dimension:owo_planks"
+    }
+  ],
+  "result": {
+    "id": "furry_dimension:owo_button",
+    "count": 1
+  },
+  "group": "wooden_button"
+}

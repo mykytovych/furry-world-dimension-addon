@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "# #",
+    "###"
+  ],
+  "key": {
+    "#": {
+      "item": "furry_dimension:uwu_planks"
+    }
+  },
+  "result": {
+    "id": "furry_dimension:uwu_boat",
+    "count": 1
+  },
+  "group": "boat"
+}

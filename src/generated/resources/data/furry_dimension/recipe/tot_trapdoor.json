@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "redstone",
+  "pattern": [
+    "###",
+    "###"
+  ],
+  "key": {
+    "#": {
+      "item": "furry_dimension:tot_planks"
+    }
+  },
+  "result": {
+    "id": "furry_dimension:tot_trapdoor",
+    "count": 2
+  },
+  "group": "wooden_trapdoor"
+}
