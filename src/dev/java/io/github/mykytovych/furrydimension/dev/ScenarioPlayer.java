@@ -41,6 +41,8 @@ final class ScenarioPlayer {
     private final Deque<String> steps = new ArrayDeque<>();
     private boolean started;
     private int delay = 40;
+    /** The server may be slower than the client, so waiting is measured in its ticks. */
+    private int serverTick;
     private int chunkWait;
     private final long deadline = System.currentTimeMillis() + Long.getLong("furry_dimension.scenario.seconds", 150L) * 1000L;
 
@@ -72,7 +74,7 @@ final class ScenarioPlayer {
             return;
         }
         MinecraftServer server = minecraft.getSingleplayerServer();
-        if (minecraft.player == null || server == null || --delay > 0) {
+        if (minecraft.player == null || server == null || --delay > 0 || server.getTickCount() < serverTick) {
             return;
         }
         if (minecraft.screen != null) {
@@ -107,7 +109,7 @@ final class ScenarioPlayer {
         delay = 1;
         String[] words = step.split(" ", 2);
         switch (words[0]) {
-            case "wait" -> delay = Integer.parseInt(words[1]);
+            case "wait" -> serverTick = server.getTickCount() + Integer.parseInt(words[1]);
             case "chunks" -> {
                 boolean loaded = isTerrainLoaded(minecraft);
                 if (chunkWait++ < 20 || !(loaded && minecraft.levelRenderer.hasRenderedAllSections()) && chunkWait < MAX_CHUNK_WAIT) {

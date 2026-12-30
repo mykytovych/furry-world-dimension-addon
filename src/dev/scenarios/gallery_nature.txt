@@ -4,18 +4,18 @@
 /effect give @s minecraft:night_vision 600 0 true
 /execute in furry_dimension:furry_dimension run tp @s 0 200 0
 wait 5
-check goto owo 14
-/tp @s ~ ~ ~ 60 12
+check goto owo 32
+/tp @s ~ ~ ~ 60 24
 wait 10
 chunks
 shot owo
-check goto uwu 14
-/tp @s ~ ~ ~ 120 12
+check goto uwu 32
+/tp @s ~ ~ ~ 120 24
 wait 10
 chunks
 shot uwu
-check goto tot 14
-/tp @s ~ ~ ~ 200 12
+check goto tot 32
+/tp @s ~ ~ ~ 200 24
 wait 10
 chunks
 shot tot

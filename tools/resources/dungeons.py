@@ -54,7 +54,7 @@ def wolf_den():
         pool(f'{base}/chambers', *chambers)
         tag('worldgen/biome', f'has_structure/{kind}_wolf_den', BIOMES[kind])
         data(f'worldgen/structure/{kind}_wolf_den', {
-            'type': rl('sunken'), 'biomes': '#' + rl(f'has_structure/{kind}_wolf_den'), 'step': 'underground_structures', 'spawn_overrides': NO_SPAWNS,
+            'type': rl('sunken'), 'biomes': '#' + rl(f'has_structure/{kind}_wolf_den'), 'step': 'underground_decoration', 'spawn_overrides': NO_SPAWNS,
             'terrain_adaptation': 'none', 'start_pool': rl(f'{base}/entrance'), 'size': 7, 'depth': 21})
     structure_set('wolf_dens', 'wolf_den', 480219377, [f'{kind}_wolf_den' for kind in KINDS], 'settlements')
     tag('worldgen/structure', 'wolf_dens', *[f'{kind}_wolf_den' for kind in KINDS])
@@ -132,7 +132,7 @@ def temple():
     pool('temple_of_tears', *[(f'temple_of_tears/temple_{number}', 1) for number in range(TEMPLES)])
     tag('worldgen/biome', 'has_structure/temple_of_tears', BIOMES['tot'])
     data('worldgen/structure/temple_of_tears', {
-        'type': rl('sunken'), 'biomes': '#' + rl('has_structure/temple_of_tears'), 'step': 'underground_structures', 'spawn_overrides': NO_SPAWNS,
+        'type': rl('sunken'), 'biomes': '#' + rl('has_structure/temple_of_tears'), 'step': 'underground_decoration', 'spawn_overrides': NO_SPAWNS,
         'terrain_adaptation': 'none', 'start_pool': rl('temple_of_tears'), 'size': 1, 'depth': 24})
     structure_set('temples_of_tears', 'temple_of_tears', 319904415, ['temple_of_tears'], 'settlements')
     chest('temple_of_tears', (rolls(3, 5), [
