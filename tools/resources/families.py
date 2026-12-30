@@ -10,11 +10,18 @@ def ore(block, stone, overlay, drop, tool=None, functions=None):
     single_state(block)
     block_item(block)
     drop_with_silk(block, drop, functions or [
-        {'function': 'minecraft:apply_bonus', 'enchantment': 'minecraft:fortune', 'formula': 'minecraft:ore_drops'},
-        {'function': 'minecraft:explosion_decay'}])
+        FORTUNE, EXPLOSION])
     tag('block', 'minecraft:mineable/pickaxe', block)
     if tool:
         tag('block', f'minecraft:needs_{tool}_tool', block)
+
+
+def several(low, high):
+    return {'function': 'minecraft:set_count', 'count': {'type': 'minecraft:uniform', 'min': low, 'max': high}, 'add': False}
+
+
+FORTUNE = {'function': 'minecraft:apply_bonus', 'enchantment': 'minecraft:fortune', 'formula': 'minecraft:ore_drops'}
+EXPLOSION = {'function': 'minecraft:explosion_decay'}
 
 
 def stone_family(kind):
@@ -78,7 +85,7 @@ def stone_family(kind):
     # Ores.
     mineral = MINERALS[kind]
     marshmallow, iron, own = f'{kind}_marshmallow_ore', f'{kind}_iron_ore', f'{kind}_{mineral}_ore'
-    ore(marshmallow, stone, rl('block/fiery_marshmallow_ore_overlay'), 'fiery_marshmallow')
+    ore(marshmallow, stone, rl('block/fiery_marshmallow_ore_overlay'), 'fiery_marshmallow', functions=[several(2, 4), FORTUNE, EXPLOSION])
     ore(iron, stone, rl('block/iron_ore_overlay'), 'minecraft:raw_iron', 'stone')
     ore(own, stone, rl(f'block/{mineral}_ore_overlay', CORE), f'{CORE}:{mineral}', 'diamond' if mineral == 'uwunite' else 'iron')
     tag('block', 'minecraft:iron_ores', iron)
