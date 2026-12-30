@@ -1,7 +1,9 @@
 package io.github.mykytovych.furrydimension.dev;
 
 import io.github.mykytovych.furrydimension.FurryDimension;
+import io.github.mykytovych.furrydimension.block.MoodStatueBlock;
 import io.github.mykytovych.furrydimension.entity.ChieftainEntity;
+import io.github.mykytovych.furrydimension.registry.ModBlocks;
 import io.github.mykytovych.furrydimension.world.ModDimensions;
 import com.mojang.datafixers.util.Pair;
 import io.github.mykytovych.furryworld.world.ReputationEvents;
@@ -27,6 +29,7 @@ import net.minecraft.world.entity.Mob;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.level.ChunkPos;
+import net.minecraft.world.level.GameType;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.LeavesBlock;
 import net.minecraft.world.level.block.LiquidBlock;
@@ -70,6 +73,7 @@ final class Checks {
                     .map(boss -> "health " + boss.getHealth() + "/" + boss.getMaxHealth() + ", target " + boss.getTarget() + ", at " + boss.blockPosition())
                     .toList().toString();
             case "layouts" -> listLayouts(player.server.getLevel(ModDimensions.FURRY_DIMENSION), words[1], Integer.parseInt(words[2]));
+            case "statues" -> solveStatues(player);
             case "ores" -> countOres(player);
             case "surface" -> toSurface(player, Integer.parseInt(words[1]));
             case "wall_of_blocks" -> placeAllBlocks(player);
@@ -363,5 +367,37 @@ final class Checks {
             }
         }
         return found + " of " + tried + " places" + result;
+    }
+
+    /** Touches the statues until they are content. The seals have to stay until the last one is. */
+    private static String solveStatues(ServerPlayer player) {
+        ServerLevel level = player.serverLevel();
+        List<BlockPos> statues = new ArrayList<>();
+        List<BlockPos> seals = new ArrayList<>();
+        for (BlockPos pos : BlockPos.betweenClosed(player.blockPosition().offset(-20, -8, -20), player.blockPosition().offset(20, 8, 20))) {
+            if (level.getBlockState(pos).is(ModBlocks.MOOD_STATUE.get())) {
+                statues.add(pos.immutable());
+            } else if (level.getBlockState(pos).is(ModBlocks.TEAR_SEAL.get())) {
+                seals.add(pos.immutable());
+            }
+        }
+        GameType mode = player.gameMode.getGameModeForPlayer();
+        player.setGameMode(GameType.SURVIVAL);
+        int touches = 0;
+        for (BlockPos pos : statues) {
+            while (level.getBlockState(pos).getValue(MoodStatueBlock.MOOD) != level.getBlockState(pos).getValue(MoodStatueBlock.WISH)) {
+                if (!level.getBlockState(seals.getFirst()).is(ModBlocks.TEAR_SEAL.get())) {
+                    throw new AssertionError("the seal is gone too early");
+                }
+                level.getBlockState(pos).useWithoutItem(level, player, new BlockHitResult(Vec3.atCenterOf(pos), Direction.UP, pos, false));
+                touches++;
+            }
+        }
+        player.setGameMode(mode);
+        long left = seals.stream().filter(pos -> level.getBlockState(pos).is(ModBlocks.TEAR_SEAL.get())).count();
+        if (left > 0) {
+            throw new AssertionError(left + " seals are left");
+        }
+        return statues.size() + " statues, " + seals.size() + " seals, " + touches + " touches";
     }
 }

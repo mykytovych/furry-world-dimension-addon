@@ -1,8 +1,11 @@
 package io.github.mykytovych.furrydimension.registry;
 
 import io.github.mykytovych.furrydimension.FurryDimension;
+import io.github.mykytovych.furrydimension.block.CrackedTearTileBlock;
 import io.github.mykytovych.furrydimension.block.MarshmallowTorchBlock;
 import io.github.mykytovych.furrydimension.block.MarshmallowWallTorchBlock;
+import io.github.mykytovych.furrydimension.block.MoodMuralBlock;
+import io.github.mykytovych.furrydimension.block.MoodStatueBlock;
 import io.github.mykytovych.furrydimension.portal.FurryPortalBlock;
 import io.github.mykytovych.furrydimension.world.BiomeKind;
 import java.util.EnumMap;
@@ -53,6 +56,19 @@ public final class ModBlocks {
             .mapColor(MapColor.TERRACOTTA_PINK).requiresCorrectToolForDrops().strength(5.0F, 6.0F).sound(SoundType.METAL).noLootTable());
     public static final DeferredBlock<FurryPortalBlock> FURRY_PORTAL = registerWithoutItem("furry_portal", FurryPortalBlock::new, properties -> properties
             .noCollission().strength(-1.0F).sound(SoundType.GLASS).lightLevel(state -> 11).pushReaction(PushReaction.BLOCK).noLootTable());
+
+    // Parts of the temple of tears. Nobody gets the puzzle as a souvenir.
+    public static final DeferredBlock<MoodStatueBlock> MOOD_STATUE = register("mood_statue", MoodStatueBlock::new, properties -> properties
+            .mapColor(MapColor.TERRACOTTA_CYAN).strength(-1.0F, 3600000.0F).noLootTable().noOcclusion().lightLevel(state -> 5).pushReaction(PushReaction.BLOCK));
+    public static final DeferredBlock<MoodMuralBlock> MOOD_MURAL = register("mood_mural", MoodMuralBlock::new, properties -> properties
+            .mapColor(MapColor.TERRACOTTA_CYAN).strength(-1.0F, 3600000.0F).noLootTable().lightLevel(state -> 9).pushReaction(PushReaction.BLOCK));
+    public static final DeferredBlock<Block> TEAR_SEAL = register("tear_seal", Block::new, properties -> properties
+            .mapColor(MapColor.COLOR_CYAN).strength(-1.0F, 3600000.0F).noLootTable().sound(SoundType.GLASS).lightLevel(state -> 7).pushReaction(PushReaction.BLOCK));
+    public static final DeferredBlock<Block> TEAR_TILES = register("tear_tiles", Block::new, properties -> properties
+            .mapColor(MapColor.TERRACOTTA_CYAN).instrument(NoteBlockInstrument.BASEDRUM).requiresCorrectToolForDrops().strength(1.5F, 6.0F));
+    public static final DeferredBlock<CrackedTearTileBlock> CRACKED_TEAR_TILES = register("cracked_tear_tiles", CrackedTearTileBlock::new,
+            properties -> properties.mapColor(MapColor.TERRACOTTA_CYAN).instrument(NoteBlockInstrument.BASEDRUM).requiresCorrectToolForDrops()
+                    .strength(0.5F, 1.0F));
 
     private ModBlocks() {
     }

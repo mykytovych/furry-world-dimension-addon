@@ -85,5 +85,67 @@ def wolf_den():
     name(f'item.{MOD}.chieftain_horn.description', 'Barbarian wolves lose heart when they hear it', 'Почувши його, вовки-варвари занепадають духом')
 
 
+def temple_blocks():
+    cube('tear_tiles')
+    cube('cracked_tear_tiles')
+    cube('tear_seal', loot=False)
+    tag('block', 'minecraft:mineable/pickaxe', 'tear_tiles', 'cracked_tear_tiles')
+    stonecutting('tot_stone', 'tear_tiles')
+    shapeless('cracked_tear_tiles', ['tear_tiles', 'tear_tiles', 'tear_tiles', 'tear_tiles', 'minecraft:gunpowder'], 'cracked_tear_tiles', 4)
+    for mood in KINDS:
+        model(f'block/mood_mural_{mood}', 'block/cube_all', all=f'block/mood_mural_{mood}')
+        whole = lambda uv, texture='stone': {'uv': uv, 'texture': '#' + texture}
+
+        def box(start, end, front=None):
+            width, height, depth = (end[i] - start[i] for i in range(3))
+            faces = {side: whole([0, 0, width, height]) for side in ('north', 'south')}
+            faces.update({side: whole([0, 0, depth, height]) for side in ('east', 'west')})
+            faces.update({side: whole([0, 0, width, depth]) for side in ('up', 'down')})
+            if front:
+                faces['north'] = whole(front, 'face')
+            return {'from': start, 'to': end, 'faces': faces}
+
+        asset(f'models/block/mood_statue_{mood}', {
+            'parent': 'minecraft:block/block',
+            'textures': {'stone': rl('block/mood_statue'), 'face': rl(f'block/mood_statue_{mood}'), 'particle': rl('block/mood_statue')},
+            'elements': [box([2, 0, 2], [14, 3, 14]), box([4, 3, 5], [12, 7, 11]), box([3, 7, 3], [13, 15, 13], [0, 0, 10, 8]),
+                         box([3, 15, 6], [6, 18, 9]), box([10, 15, 6], [13, 18, 9])]})
+    variants('mood_mural', {f'mood={mood}': turned(f'mood_mural_{mood}') for mood in KINDS})
+    variants('mood_statue', {f'facing={facing},mood={mood}': turned(f'mood_statue_{mood}', 0, y) for facing, y in FACING_Y.items() for mood in KINDS})
+    block_item('mood_mural', 'mood_mural_tot')
+    block_item('mood_statue', 'mood_statue_tot')
+    flat_item('comforting_tear')
+    name(f'block.{MOD}.tear_tiles', 'Tear Tiles', 'Сльозяні плити')
+    name(f'block.{MOD}.cracked_tear_tiles', 'Cracked Tear Tiles', 'Тріснуті сльозяні плити')
+    name(f'block.{MOD}.tear_seal', 'Tear Seal', 'Сльозяна печать')
+    name(f'block.{MOD}.mood_mural', 'Mood Mural', 'Фреска настрою')
+    name(f'block.{MOD}.mood_statue', 'Mood Statue', 'Статуя настрою')
+    name(f'item.{MOD}.comforting_tear', 'Comforting Tear', 'Сльоза полегшення')
+    name(f'item.{MOD}.comforting_tear.description', 'Removes bad effects, heals and lets you breathe underwater',
+         'Знімає погані ефекти, лікує й дає дихати під водою')
+
+
+TEMPLES = 4
+
+
+def temple():
+    pool('temple_of_tears', *[(f'temple_of_tears/temple_{number}', 1) for number in range(TEMPLES)])
+    tag('worldgen/biome', 'has_structure/temple_of_tears', BIOMES['tot'])
+    data('worldgen/structure/temple_of_tears', {
+        'type': rl('sunken'), 'biomes': '#' + rl('has_structure/temple_of_tears'), 'step': 'underground_structures', 'spawn_overrides': NO_SPAWNS,
+        'terrain_adaptation': 'none', 'start_pool': rl('temple_of_tears'), 'size': 1, 'depth': 24})
+    structure_set('temples_of_tears', 'temple_of_tears', 319904415, ['temple_of_tears'], 'settlements')
+    chest('temple_of_tears', (rolls(3, 5), [
+        item(f'{CORE}:totonite', 10, 1, 4), item('minecraft:prismarine_shard', 6, 2, 6), item('minecraft:prismarine_crystals', 6, 2, 6),
+        item('minecraft:cooked_cod', 6, 1, 4), item('minecraft:gold_ingot', 5, 1, 4), item('minecraft:iron_ingot', 6, 1, 5), item('minecraft:nautilus_shell', 2),
+        item('fiery_marshmallow', 6, 2, 6), item('minecraft:experience_bottle', 4, 1, 4)]))
+    chest('temple_of_tears_treasure', (1, [item('comforting_tear', 1)]), (rolls(4, 6), [
+        item(f'{CORE}:totonite', 10, 3, 8), item('minecraft:diamond', 3, 1, 3), item('minecraft:book', 5, functions=[ENCHANT]),
+        item(f'{CORE}:totonite_pickaxe', 3, functions=[ENCHANT]), item('minecraft:trident', 1), item('minecraft:golden_apple', 3, 1, 2),
+        item('minecraft:heart_of_the_sea', 1), item('minecraft:emerald', 5, 2, 6)]))
+
+
 def generate():
     wolf_den()
+    temple_blocks()
+    temple()

@@ -1,0 +1,49 @@
+{
+  "variants": {
+    "facing=north,mood=owo": {
+      "model": "furry_dimension:block/mood_statue_owo"
+    },
+    "facing=north,mood=uwu": {
+      "model": "furry_dimension:block/mood_statue_uwu"
+    },
+    "facing=north,mood=tot": {
+      "model": "furry_dimension:block/mood_statue_tot"
+    },
+    "facing=east,mood=owo": {
+      "model": "furry_dimension:block/mood_statue_owo",
+      "y": 90
+    },
+    "facing=east,mood=uwu": {
+      "model": "furry_dimension:block/mood_statue_uwu",
+      "y": 90
+    },
+    "facing=east,mood=tot": {
+      "model": "furry_dimension:block/mood_statue_tot",
+      "y": 90
+    },
+    "facing=south,mood=owo": {
+      "model": "furry_dimension:block/mood_statue_owo",
+      "y": 180
+    },
+    "facing=south,mood=uwu": {
+      "model": "furry_dimension:block/mood_statue_uwu",
+      "y": 180
+    },
+    "facing=south,mood=tot": {
+      "model": "furry_dimension:block/mood_statue_tot",
+      "y": 180
+    },
+    "facing=west,mood=owo": {
+      "model": "furry_dimension:block/mood_statue_owo",
+      "y": 270
+    },
+    "facing=west,mood=uwu": {
+      "model": "furry_dimension:block/mood_statue_uwu",
+      "y": 270
+    },
+    "facing=west,mood=tot": {
+      "model": "furry_dimension:block/mood_statue_tot",
+      "y": 270
+    }
+  }
+}

@@ -70,6 +70,23 @@ public final class ServerConfig {
 
     static {
         BUILDER.pop();
+        BUILDER.comment("The Comforting Tear from the temples.").push("comforting_tear");
+    }
+
+    public static final ModConfigSpec.IntValue TEAR_HEALING = BUILDER
+            .comment("How many seconds of Regeneration II it gives.")
+            .defineInRange("healing", 6, 1, 600);
+
+    public static final ModConfigSpec.IntValue TEAR_BREATHING = BUILDER
+            .comment("How many seconds of Water Breathing it gives.")
+            .defineInRange("water_breathing", 60, 1, 3600);
+
+    public static final ModConfigSpec.IntValue TEAR_COOLDOWN = BUILDER
+            .comment("How many seconds a player has to wait before the next use.")
+            .defineInRange("cooldown", 90, 0, 3600);
+
+    static {
+        BUILDER.pop();
     }
 
     static final ModConfigSpec SPEC = BUILDER.build();

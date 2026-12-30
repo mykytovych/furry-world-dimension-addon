@@ -4,6 +4,7 @@ Usage: python tools/structures/build.py
 """
 from pathlib import Path
 
+import temple
 import wolf_den
 
 OUT = Path(__file__).resolve().parents[2] / 'src/main/resources/data/furry_dimension/structure'
@@ -12,6 +13,7 @@ OUT = Path(__file__).resolve().parents[2] / 'src/main/resources/data/furry_dimen
 def main():
     for kind in ('owo', 'uwu', 'tot'):
         wolf_den.build(kind, OUT)
+    temple.build(OUT)
 
 
 if __name__ == '__main__':

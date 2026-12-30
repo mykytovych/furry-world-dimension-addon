@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:block/cube_all",
+  "textures": {
+    "all": "furry_dimension:block/mood_mural_uwu"
+  }
+}

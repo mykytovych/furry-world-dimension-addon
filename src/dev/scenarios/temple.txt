@@ -1,0 +1,39 @@
+# The flooded temple of tears.
+check layouts temple_of_tears 5
+/gamemode spectator
+/time set 5000
+/execute in furry_dimension:furry_dimension run tp @s 0 200 0
+wait 5
+check structure temple_of_tears 6
+wait 10
+chunks
+check inside temple_ 12 31 -14 0 25
+wait 10
+chunks
+shot shrine
+/effect give @s minecraft:night_vision 200 0 true
+check inside temple_ 12 3 12 0 0
+wait 10
+chunks
+shot corridor
+check inside temple_ 12 13 24 0 15
+wait 10
+chunks
+shot hall
+check statues
+check inside temple_ 12 10 38 0 25
+wait 10
+chunks
+shot pit
+/gamemode survival
+/effect give @s minecraft:resistance 100 4 true
+check inside temple_ 10 9 42 0 0
+wait 25
+check inside temple_ 11 9 45 0 0
+wait 25
+check where
+check inside temple_ 12 13 57 0 15
+/gamemode spectator
+wait 10
+chunks
+shot treasury

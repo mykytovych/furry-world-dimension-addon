@@ -4,6 +4,7 @@ Usage: python tools/structures/check_paths.py
 """
 from collections import deque
 
+import temple
 import wolf_den
 
 PASSABLE = ('air', 'carpet', 'torch', 'banner', 'cobweb', 'water', 'ladder', 'jigsaw', 'pressure_plate', 'tripwire', 'bubble_column', 'tear_seal')
@@ -57,6 +58,21 @@ def check_den():
                 assert any(place in seen for place in near), f'{canvas.name}: {position} cannot be reached'
 
 
+def check_temple():
+    for number in range(len(temple.ANSWERS)):
+        canvas = temple.temple(number)
+        # The cracked floor does not hold anybody, so it has to be possible to get through without it.
+        for position, block in list(canvas.blocks.items()):
+            if block[0].endswith('cracked_tear_tiles'):
+                canvas.blocks[position] = ('minecraft:air', {}, None)
+        seen = reach(canvas, (12, temple.DEPTH + 1, 2))
+        for place, what in (((12, 9, 30), 'hall'), ((12, 9, 54), 'end of the pit'), ((12, 10, 63), 'treasure')):
+            assert place in seen, f'temple {number}: the {what} cannot be reached'
+        assert (12, temple.DEPTH + 1, 2) in reach(canvas, (12, 10, 63)), f'temple {number}: there is no way back'
+        assert (12, 9, 41) in reach(canvas, (12, 3, 48)), f'temple {number}: there is no way out of the pit'
+
+
 if __name__ == '__main__':
     check_den()
+    check_temple()
     print('all paths are open')

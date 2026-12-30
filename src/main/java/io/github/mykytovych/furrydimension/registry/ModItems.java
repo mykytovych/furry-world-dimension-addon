@@ -2,6 +2,7 @@ package io.github.mykytovych.furrydimension.registry;
 
 import io.github.mykytovych.furrydimension.FurryDimension;
 import io.github.mykytovych.furrydimension.item.ChieftainHornItem;
+import io.github.mykytovych.furrydimension.item.ComfortingTearItem;
 import io.github.mykytovych.furrydimension.world.BiomeKind;
 import java.util.EnumMap;
 import java.util.Map;
@@ -39,6 +40,8 @@ public final class ModItems {
 
     public static final DeferredItem<ChieftainHornItem> CHIEFTAIN_HORN = ITEMS.registerItem("chieftain_horn",
             properties -> new ChieftainHornItem(properties.stacksTo(1).rarity(Rarity.RARE)));
+    public static final DeferredItem<ComfortingTearItem> COMFORTING_TEAR = ITEMS.registerItem("comforting_tear",
+            properties -> new ComfortingTearItem(properties.stacksTo(1).rarity(Rarity.RARE)));
     public static final DeferredItem<DeferredSpawnEggItem> CHIEFTAIN_SPAWN_EGG = ITEMS.registerItem("barbarian_chieftain_spawn_egg",
             properties -> new DeferredSpawnEggItem(ModEntities.BARBARIAN_CHIEFTAIN, 0x2B2A33, 0xC0392B, properties));
 

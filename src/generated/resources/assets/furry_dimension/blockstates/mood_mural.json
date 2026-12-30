@@ -1,0 +1,13 @@
+{
+  "variants": {
+    "mood=owo": {
+      "model": "furry_dimension:block/mood_mural_owo"
+    },
+    "mood=uwu": {
+      "model": "furry_dimension:block/mood_mural_uwu"
+    },
+    "mood=tot": {
+      "model": "furry_dimension:block/mood_mural_tot"
+    }
+  }
+}

@@ -127,5 +127,12 @@
   "entity.furry_dimension.barbarian_chieftain": "Barbarian Chieftain",
   "item.furry_dimension.barbarian_chieftain_spawn_egg": "Barbarian Chieftain Spawn Egg",
   "item.furry_dimension.chieftain_horn": "Chieftain's Horn",
-  "item.furry_dimension.chieftain_horn.description": "Barbarian wolves lose heart when they hear it"
+  "item.furry_dimension.chieftain_horn.description": "Barbarian wolves lose heart when they hear it",
+  "block.furry_dimension.tear_tiles": "Tear Tiles",
+  "block.furry_dimension.cracked_tear_tiles": "Cracked Tear Tiles",
+  "block.furry_dimension.tear_seal": "Tear Seal",
+  "block.furry_dimension.mood_mural": "Mood Mural",
+  "block.furry_dimension.mood_statue": "Mood Statue",
+  "item.furry_dimension.comforting_tear": "Comforting Tear",
+  "item.furry_dimension.comforting_tear.description": "Removes bad effects, heals and lets you breathe underwater"
 }

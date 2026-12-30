@@ -1,0 +1,17 @@
+{
+  "structures": [
+    {
+      "structure": "furry_dimension:temple_of_tears",
+      "weight": 1
+    }
+  ],
+  "placement": {
+    "type": "furry_dimension:configured_spread",
+    "dungeon": "temple_of_tears",
+    "salt": 319904415,
+    "exclusion_zone": {
+      "other_set": "furry_dimension:settlements",
+      "chunk_count": 6
+    }
+  }
+}

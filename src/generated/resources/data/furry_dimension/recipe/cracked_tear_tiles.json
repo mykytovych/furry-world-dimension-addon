@@ -1,0 +1,25 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "building",
+  "ingredients": [
+    {
+      "item": "furry_dimension:tear_tiles"
+    },
+    {
+      "item": "furry_dimension:tear_tiles"
+    },
+    {
+      "item": "furry_dimension:tear_tiles"
+    },
+    {
+      "item": "furry_dimension:tear_tiles"
+    },
+    {
+      "item": "minecraft:gunpowder"
+    }
+  ],
+  "result": {
+    "id": "furry_dimension:cracked_tear_tiles",
+    "count": 4
+  }
+}
