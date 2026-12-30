@@ -79,11 +79,11 @@ The mod file appears in `build/libs`. To start a test client:
 
 ### Generated files
 
-Textures, models, recipes, worldgen files and buildings are made by scripts in `tools`. They need Python 3.12 or newer with Pillow. `<jar>` is the file of Furry World, which Gradle keeps in its cache.
+Textures, models, recipes, worldgen files and buildings are made by scripts in `tools`. They need Python 3.12 or newer with Pillow, and the file of Furry World, which `./gradlew build` downloads.
 
 ```
-python tools/textures/draw_all.py <jar>
-python tools/structures/recolor.py <jar>
+python tools/textures/draw_all.py
+python tools/structures/recolor.py
 python tools/structures/build.py
 python tools/resources/generate.py
 python tools/structures/check_paths.py

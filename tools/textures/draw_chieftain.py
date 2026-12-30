@@ -1,18 +1,20 @@
 """Dresses the black wolf of Furry World (MIT) as the chieftain: a crown, a cape and a scar. Also draws the items of the dungeons.
 
-Usage: python draw_chieftain.py <furry_world jar> <assets folder of the mod>
+Usage: python draw_chieftain.py <assets folder of the mod>
 """
 import io
 import json
 import random
 import sys
-import zipfile
 from pathlib import Path
 
 from PIL import Image
 
 from draw_blocks import CLEAR, template
 from draw_marshmallow import rgba
+
+sys.path.append(str(Path(__file__).resolve().parents[1]))
+from core_jar import find_core_jar  # noqa: E402
 
 CROWN_UV, CROWN = (0, 64), (10, 4, 8)
 CAPE_UV, CAPE = (40, 64), (12, 14, 1)
@@ -115,7 +117,7 @@ def dress(geometry):
 
 
 def main():
-    jar, assets = zipfile.ZipFile(sys.argv[1]), Path(sys.argv[2])
+    jar, assets = find_core_jar(), Path(sys.argv[1])
     core = 'assets/furry_world/'
     base = Image.open(io.BytesIO(jar.read(core + 'textures/entity/wolf/black.png'))).convert('RGBA')
     images = {
