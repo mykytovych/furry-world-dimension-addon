@@ -58,7 +58,8 @@ public final class Captives {
     /** Frees the resident if nobody can stop it, and returns what he says. */
     private static Component untie(ServerPlayer player, ResidentEntity<?> resident) {
         ServerLevel level = player.serverLevel();
-        int wolves = level.getEntitiesOfClass(WolfEntity.class, resident.getBoundingBox().inflate(ServerConfig.CAPTIVE_GUARD_RADIUS.get()), WolfEntity::isAlive).size();
+        AABB surroundings = resident.getBoundingBox().inflate(ServerConfig.CAPTIVE_GUARD_RADIUS.get());
+        int wolves = level.getEntitiesOfClass(WolfEntity.class, surroundings, WolfEntity::isAlive).size();
         if (wolves > 0) {
             return Component.translatable("message.furry_dimension.captive.guarded", wolves);
         }

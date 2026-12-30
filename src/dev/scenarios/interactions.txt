@@ -1,0 +1,52 @@
+# Tools, traps, items and advancements.
+/gamemode survival
+/tp @s 0 101 0
+/fill -8 99 -8 12 99 8 minecraft:stone
+/tp @s 0 100 0
+wait 10
+# Axes strip our logs.
+/setblock 2 100 0 furry_dimension:owo_log
+/setblock 2 100 2 furry_dimension:tot_wood
+check use minecraft:iron_axe 2 100 0
+check use minecraft:iron_axe 2 100 2
+check block 2 100 0 stripped_owo_log
+check block 2 100 2 stripped_tot_wood
+# Cracked tiles break, whole ones do not.
+/fill 6 99 -1 8 99 1 furry_dimension:cracked_tear_tiles
+/fill 6 96 -1 8 96 1 minecraft:stone
+/tp @s 7.5 100 0.5
+wait 25
+check below 99
+/fill 6 99 -1 8 99 1 furry_dimension:tear_tiles
+/tp @s 7.5 100 0.5
+wait 25
+check block 7 99 0 tear_tiles
+/tp @s 0 100 0
+# The tear takes the poison away, and the horn scares wolves but not their chieftain.
+/effect give @s minecraft:poison 60
+check item furry_dimension:comforting_tear
+/summon furry_world:wolf 4 100 5 {NoAI:1b}
+/summon furry_dimension:barbarian_chieftain -4 100 5 {NoAI:1b}
+wait 5
+check item furry_dimension:chieftain_horn
+check effects
+# Advancements.
+/give @s furry_dimension:fiery_marshmallow
+/give @s furry_dimension:marshmallow_torch
+/damage @e[type=furry_dimension:barbarian_chieftain,limit=1] 1000 minecraft:player_attack by @s
+/kill @e[type=furry_world:wolf]
+wait 10
+check mobs 10
+/fill 0 100 5 3 104 5 furry_world:owonite_block
+/fill 1 101 5 2 103 5 minecraft:air
+check use furry_world:uwunite 1 100 5
+/setblock -3 100 -3 furry_dimension:mood_statue[mood=owo,wish=uwu]
+/setblock -3 100 -5 furry_dimension:tear_seal
+check use minecraft:stick -3 100 -3
+check block -3 100 -5 air
+/summon furry_world:fox -5 100 0 {NoAI:1b,NeoForgeData:{"furry_dimension:captive":1b}}
+/setblock -7 100 3 furry_world:settlement_stand
+wait 5
+check captives free
+wait 5
+check advancements
