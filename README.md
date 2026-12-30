@@ -16,7 +16,7 @@ The mod is in beta: balance may still change between versions, so back up worlds
 
 ## Installation
 
-This page is about the version for Minecraft 1.21.1.
+This page is about the version for Minecraft 1.21.1. There is also a version for [Minecraft 26.4.1](https://github.com/mykytovych/furry-world-dimension-addon/tree/mc-26.4.1).
 
 1. Install [NeoForge](https://neoforged.net/) for Minecraft 1.21.1.
 2. Download [Furry World](https://github.com/mykytovych/furry-world/releases) 0.1.2 or newer and [GeckoLib](https://modrinth.com/mod/geckolib) for NeoForge 1.21.1. The addon does not start without them.
