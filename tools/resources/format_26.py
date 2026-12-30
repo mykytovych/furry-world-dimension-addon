@@ -115,6 +115,10 @@ def advancement(content):
                 conditions[key] = all_of(conditions[key])
         criteria[name] = {'trigger': criterion['trigger'], **({'conditions': conditions} if conditions else {})}
     content['criteria'] = criteria
+    if 'background' in content.get('display', {}):
+        # The game adds the folder and the extension itself now.
+        background = content['display']['background'].replace('textures/', '').removesuffix('.png')
+        content['display'] = {**content['display'], 'background': background}
     return content
 
 

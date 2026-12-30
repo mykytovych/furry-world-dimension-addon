@@ -10,7 +10,7 @@
       "translate": "advancements.furry_dimension.root.description"
     },
     "frame": "task",
-    "background": "furry_dimension:textures/block/owo_planks.png",
+    "background": "furry_dimension:block/owo_planks",
     "show_toast": false,
     "announce_to_chat": false
   },
