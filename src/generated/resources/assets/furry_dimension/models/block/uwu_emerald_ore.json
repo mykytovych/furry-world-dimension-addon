@@ -1,0 +1,7 @@
+{
+  "parent": "furry_world:block/ore_overlay",
+  "textures": {
+    "base": "furry_dimension:block/uwu_stone",
+    "overlay": "furry_dimension:block/emerald_ore_overlay"
+  }
+}

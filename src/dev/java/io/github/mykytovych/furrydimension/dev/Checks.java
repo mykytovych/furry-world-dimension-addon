@@ -12,6 +12,7 @@ import io.github.mykytovych.furrydimension.world.ModDimensions;
 import io.github.mykytovych.furryworld.world.ReputationEvents;
 import io.github.mykytovych.furryworld.world.Settlements;
 import java.util.ArrayList;
+import java.util.IntSummaryStatistics;
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
@@ -106,6 +107,7 @@ final class Checks {
             case "below" -> expectBelow(player, Integer.parseInt(words[1]));
             case "effects" -> player.level().getEntitiesOfClass(LivingEntity.class, player.getBoundingBox().inflate(16)).stream()
                     .map(entity -> entity.getType().getDescriptionId() + " " + entity.getActiveEffects()).toList().toString();
+            case "ore_drops" -> countOreDrops(player);
             case "ores" -> countOres(player);
             case "surface" -> toSurface(player, Integer.parseInt(words[1]));
             case "wall_of_blocks" -> placeAllBlocks(player);
@@ -132,6 +134,27 @@ final class Checks {
     }
 
     /** Every block that can be mined has to drop something. */
+    /** What ores drop without Fortune: the least, the average and the most out of many tries. */
+    private static String countOreDrops(ServerPlayer player) {
+        StringBuilder result = new StringBuilder();
+        for (Block block : ourBlocks()) {
+            String name = BuiltInRegistries.BLOCK.getKey(block).getPath();
+            if (!name.endsWith("_ore")) {
+                continue;
+            }
+            IntSummaryStatistics counts = new IntSummaryStatistics();
+            String item = "";
+            for (int i = 0; i < 500; i++) {
+                List<ItemStack> drops = Block.getDrops(block.defaultBlockState(), player.level(), player.blockPosition(), null, player,
+                        new ItemStack(Items.NETHERITE_PICKAXE));
+                counts.accept(drops.stream().mapToInt(ItemStack::getCount).sum());
+                item = drops.isEmpty() ? "nothing" : BuiltInRegistries.ITEM.getKey(drops.getFirst().getItem()).getPath();
+            }
+            result.append(String.format("%s: %d-%d %s (%.1f), ", name, counts.getMin(), counts.getMax(), item, counts.getAverage()));
+        }
+        return result.toString();
+    }
+
     private static String checkLoot(ServerPlayer player) {
         List<String> empty = new ArrayList<>();
         ItemStack tool = new ItemStack(Items.NETHERITE_PICKAXE);
@@ -511,10 +534,11 @@ final class Checks {
                 count++;
             }
             String name = kind.getSerializedName();
-            String mineral = ModBlocks.STONES.get(kind).mineralOre.getId().getPath().split("_")[1];
             for (String[] smelt : new String[][] {{name + "_cobblestone", name + "_stone"}, {name + "_stone", "minecraft:smooth_stone"},
                     {name + "_iron_ore", "minecraft:iron_ingot"}, {name + "_marshmallow_ore", "fiery_marshmallow"}, {name + "_log", "minecraft:charcoal"},
-                    {name + "_" + mineral + "_ore", "furry_world:" + mineral}}) {
+                    {name + "_owonite_ore", "furry_world:owonite"}, {name + "_uwunite_ore", "furry_world:uwunite"},
+                    {name + "_totonite_ore", "furry_world:totonite"}, {name + "_redstone_ore", "minecraft:redstone"},
+                    {name + "_lapis_ore", "minecraft:lapis_lazuli"}, {name + "_emerald_ore", "minecraft:emerald"}}) {
                 SingleRecipeInput input = new SingleRecipeInput(stack(smelt[0]));
                 ItemStack result = level.recipeAccess().getRecipeFor(RecipeType.SMELTING, input, level)
                         .map(recipe -> recipe.value().assemble(input)).orElse(ItemStack.EMPTY);

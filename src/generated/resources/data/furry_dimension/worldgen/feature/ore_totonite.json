@@ -6,6 +6,20 @@
     {
       "target": {
         "predicate_type": "minecraft:block_match",
+        "block": "furry_dimension:owo_stone"
+      },
+      "state": "furry_dimension:owo_totonite_ore"
+    },
+    {
+      "target": {
+        "predicate_type": "minecraft:block_match",
+        "block": "furry_dimension:uwu_stone"
+      },
+      "state": "furry_dimension:uwu_totonite_ore"
+    },
+    {
+      "target": {
+        "predicate_type": "minecraft:block_match",
         "block": "furry_dimension:tot_stone"
       },
       "state": "furry_dimension:tot_totonite_ore"

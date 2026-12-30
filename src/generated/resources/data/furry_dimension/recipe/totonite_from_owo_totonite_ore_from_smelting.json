@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:smelting",
+  "category": "misc",
+  "cookingtime": 200,
+  "experience": 1.0,
+  "ingredient": "furry_dimension:owo_totonite_ore",
+  "result": {
+    "id": "furry_world:totonite"
+  },
+  "group": "totonite"
+}

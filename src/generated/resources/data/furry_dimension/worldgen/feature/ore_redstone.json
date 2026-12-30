@@ -1,0 +1,28 @@
+{
+  "type": "minecraft:ore",
+  "size": 8,
+  "discard_chance_on_air_exposure": 0.0,
+  "targets": [
+    {
+      "target": {
+        "predicate_type": "minecraft:block_match",
+        "block": "furry_dimension:owo_stone"
+      },
+      "state": "furry_dimension:owo_redstone_ore"
+    },
+    {
+      "target": {
+        "predicate_type": "minecraft:block_match",
+        "block": "furry_dimension:uwu_stone"
+      },
+      "state": "furry_dimension:uwu_redstone_ore"
+    },
+    {
+      "target": {
+        "predicate_type": "minecraft:block_match",
+        "block": "furry_dimension:tot_stone"
+      },
+      "state": "furry_dimension:tot_redstone_ore"
+    }
+  ]
+}

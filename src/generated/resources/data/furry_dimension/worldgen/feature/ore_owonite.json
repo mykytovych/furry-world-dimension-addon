@@ -9,6 +9,20 @@
         "block": "furry_dimension:owo_stone"
       },
       "state": "furry_dimension:owo_owonite_ore"
+    },
+    {
+      "target": {
+        "predicate_type": "minecraft:block_match",
+        "block": "furry_dimension:uwu_stone"
+      },
+      "state": "furry_dimension:uwu_owonite_ore"
+    },
+    {
+      "target": {
+        "predicate_type": "minecraft:block_match",
+        "block": "furry_dimension:tot_stone"
+      },
+      "state": "furry_dimension:tot_owonite_ore"
     }
   ]
 }

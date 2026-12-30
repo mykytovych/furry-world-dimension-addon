@@ -1,0 +1,12 @@
+{
+  "feature": "furry_dimension:ore_emerald",
+  "placement": [
+    {
+      "type": "furry_dimension:configured_ore",
+      "ore": "emerald"
+    },
+    {
+      "type": "minecraft:biome"
+    }
+  ]
+}

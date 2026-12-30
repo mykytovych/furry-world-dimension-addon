@@ -13,9 +13,12 @@ public final class ServerConfig {
 
     public static final Ore MARSHMALLOW_ORE = new Ore("marshmallow", "Fiery marshmallow, the local coal.", 22, 0, 140);
     public static final Ore IRON_ORE = new Ore("iron", "Iron.", 12, -48, 90);
-    public static final Ore OWONITE_ORE = new Ore("owonite", "Owonite in OwO stone.", 12, -64, 70);
-    public static final Ore UWUNITE_ORE = new Ore("uwunite", "UwUnite in UwU stone.", 5, -64, 40);
-    public static final Ore TOTONITE_ORE = new Ore("totonite", "ToTonite in ToT stone. Here it does not need any water nearby.", 12, -64, 62);
+    public static final Ore REDSTONE_ORE = new Ore("redstone", "Redstone.", 8, -64, 24);
+    public static final Ore LAPIS_ORE = new Ore("lapis", "Lapis lazuli.", 4, -64, 64);
+    public static final Ore EMERALD_ORE = new Ore("emerald", "Emeralds. Their veins are tiny.", 6, -32, 110);
+    public static final MineralOre OWONITE_ORE = new MineralOre("owonite", "Owonite. Its home is the OwO biome.", 12, 4, -64, 70);
+    public static final MineralOre UWUNITE_ORE = new MineralOre("uwunite", "UwUnite. Its home is the UwU biome.", 5, 2, -64, 40);
+    public static final MineralOre TOTONITE_ORE = new MineralOre("totonite", "ToTonite. Its home is the ToT biome. Here it does not need any water nearby.", 12, 4, -64, 62);
 
     static {
         BUILDER.pop();
@@ -123,7 +126,7 @@ public final class ServerConfig {
     }
 
     /** How often an ore appears and where. */
-    public static final class Ore {
+    public static class Ore {
         public final ModConfigSpec.IntValue veinsPerChunk;
         public final ModConfigSpec.IntValue minY;
         public final ModConfigSpec.IntValue maxY;
@@ -133,6 +136,19 @@ public final class ServerConfig {
             veinsPerChunk = BUILDER.comment("How many veins there are in a chunk. 0 turns the ore off.").defineInRange("veins_per_chunk", veins, 0, 128);
             minY = BUILDER.comment("The lowest place.").defineInRange("min_y", low, -64, 319);
             maxY = BUILDER.comment("The highest place.").defineInRange("max_y", high, -64, 319);
+            BUILDER.pop();
+        }
+    }
+
+    /** An ore that has a home biome and is rarer in the others. */
+    public static final class MineralOre extends Ore {
+        public final ModConfigSpec.IntValue veinsElsewhere;
+
+        private MineralOre(String name, String comment, int veins, int elsewhere, int low, int high) {
+            super(name, comment, veins, low, high);
+            BUILDER.push(name);
+            veinsElsewhere = BUILDER.comment("How many veins there are in a chunk of the other two biomes. 0 keeps the ore at home.")
+                    .defineInRange("veins_per_chunk_elsewhere", elsewhere, 0, 128);
             BUILDER.pop();
         }
     }

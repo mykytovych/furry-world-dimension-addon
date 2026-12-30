@@ -9,6 +9,7 @@ import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.ButtonBlock;
 import net.minecraft.world.level.block.DropExperienceBlock;
 import net.minecraft.world.level.block.PressurePlateBlock;
+import net.minecraft.world.level.block.RedStoneOreBlock;
 import net.minecraft.world.level.block.SlabBlock;
 import net.minecraft.world.level.block.StairBlock;
 import net.minecraft.world.level.block.WallBlock;
@@ -23,9 +24,6 @@ public final class StoneBlocks {
     public final DeferredBlock<Block> stone;
     public final DeferredBlock<Block> cobblestone;
     public final DeferredBlock<Block> bricks;
-    public final DeferredBlock<DropExperienceBlock> marshmallowOre;
-    public final DeferredBlock<DropExperienceBlock> ironOre;
-    public final DeferredBlock<DropExperienceBlock> mineralOre;
 
     private final BiomeKind kind;
 
@@ -48,13 +46,15 @@ public final class StoneBlocks {
         registerStairsAndSlab(name + "_stone_brick", bricks, 1.5F);
         ModBlocks.register(name + "_stone_brick_wall", WallBlock::new, properties -> stone(1.5F, 6.0F).apply(properties).forceSolidOn());
 
-        marshmallowOre = registerOre("marshmallow", UniformInt.of(0, 2));
-        ironOre = registerOre("iron", ConstantInt.of(0));
-        mineralOre = switch (kind) {
-            case OWO -> registerOre("owonite", UniformInt.of(2, 5));
-            case UWU -> registerOre("uwunite", UniformInt.of(3, 7));
-            case TOT -> registerOre("totonite", UniformInt.of(2, 5));
-        };
+        registerOre("marshmallow", UniformInt.of(0, 2));
+        registerOre("iron", ConstantInt.of(0));
+        ModBlocks.register(name + "_redstone_ore", properties -> new RedStoneOreBlock(UniformInt.of(1, 5), properties),
+                properties -> stone(3.0F, 3.0F).apply(properties).randomTicks().lightLevel(state -> state.getValue(RedStoneOreBlock.LIT) ? 9 : 0));
+        registerOre("lapis", UniformInt.of(2, 5));
+        registerOre("emerald", UniformInt.of(3, 7));
+        registerOre("owonite", UniformInt.of(2, 5));
+        registerOre("uwunite", UniformInt.of(3, 7));
+        registerOre("totonite", UniformInt.of(2, 5));
     }
 
     private void registerStairsAndSlab(String name, DeferredBlock<Block> full, float strength) {
@@ -62,8 +62,8 @@ public final class StoneBlocks {
         ModBlocks.register(name + "_slab", SlabBlock::new, stone(2.0F, 6.0F));
     }
 
-    private DeferredBlock<DropExperienceBlock> registerOre(String mineral, IntProvider experience) {
-        return ModBlocks.register(kind.getSerializedName() + "_" + mineral + "_ore", properties -> new DropExperienceBlock(experience, properties),
+    private void registerOre(String mineral, IntProvider experience) {
+        ModBlocks.register(kind.getSerializedName() + "_" + mineral + "_ore", properties -> new DropExperienceBlock(experience, properties),
                 stone(3.0F, 3.0F));
     }
 
