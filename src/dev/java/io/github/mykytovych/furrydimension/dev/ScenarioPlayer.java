@@ -1,6 +1,7 @@
 package io.github.mykytovych.furrydimension.dev;
 
 import com.mojang.logging.LogUtils;
+import io.github.mykytovych.furrydimension.FurryDimension;
 import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.Path;
@@ -9,6 +10,8 @@ import java.util.Deque;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.Screenshot;
 import net.minecraft.client.gui.screens.TitleScreen;
+import net.minecraft.client.gui.screens.advancements.AdvancementsScreen;
+import net.minecraft.client.multiplayer.ClientAdvancements;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerPlayer;
@@ -82,7 +85,7 @@ final class ScenarioPlayer {
         if (minecraft.player == null || server == null || --delay > 0) {
             return;
         }
-        if (minecraft.gui.screen() != null) {
+        if (minecraft.gui.screen() != null && !(minecraft.gui.screen() instanceof AdvancementsScreen)) {
             minecraft.gui.setScreen(null);
         }
         if (steps.isEmpty()) {
@@ -122,6 +125,14 @@ final class ScenarioPlayer {
                 }
                 chunkWait = 0;
             }
+            case "advancements" -> {
+                ClientAdvancements advancements = minecraft.player.connection.getAdvancements();
+                minecraft.gui.setScreen(new AdvancementsScreen(advancements));
+                // The screen opens the first tab by itself. It also pauses the server, so the client has to count the time.
+                advancements.setSelectedTab(advancements.get(FurryDimension.id("root")), true);
+                delay = 20;
+            }
+            case "close" -> minecraft.gui.setScreen(null);
             case "shot" -> Screenshot.grab(minecraft.gameDirectory, words[1] + ".png", minecraft.gameRenderer.mainRenderTarget(), 1,
                     message -> LOGGER.info("SCENARIO {}", message.getString()));
             case "check" -> server.executeBlocking(() -> {
