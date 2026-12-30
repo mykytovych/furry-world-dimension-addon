@@ -30,12 +30,13 @@ On the other side the game builds a frame of dormant Owonite. It drops nothing w
 
 ## What is in the mod
 
-- **OwO Hills**: round hills, trees with cat ears and ponds in the shape of a paw. The pink stone holds Owonite.
-- **UwU Terraces**: wide steps, heart-shaped trees and heart-shaped ponds. The peach stone holds UwUnite.
-- **ToT Lowlands**: lakes, weeping trees and rocks in the shape of a tear with springs that run down their sides. The turquoise stone holds ToTonite.
+- **OwO Hills**: round hills, trees with cat ears and ponds in the shape of a paw. The pink stone is rich in Owonite.
+- **UwU Terraces**: wide steps, heart-shaped trees and heart-shaped ponds. The peach stone is rich in UwUnite.
+- **ToT Lowlands**: lakes, weeping trees and rocks in the shape of a tear with springs that run down their sides. The turquoise stone is rich in ToTonite.
 - **Stone**: every biome has stone, cobblestone and bricks with stairs, slabs, walls, a button and a pressure plate. You can use them wherever vanilla recipes need stone or cobblestone.
 - **Wood**: every biome has a full set, from logs and planks to doors, trapdoors, signs, hanging signs, boats and saplings.
-- **Fiery marshmallow**: the local coal. It burns as long as coal, and works in campfires, fire charges and soul torches. Nine make a block. There is no ordinary coal in the dimension, but there is iron.
+- **Ores**: Owonite, UwUnite and ToTonite are in every biome, but about three times more common in their own. There are also iron, redstone, lapis lazuli and emeralds, all in local stone.
+- **Fiery marshmallow**: the local coal. An ore drops two to four. It burns as long as coal, and works in campfires, fire charges and soul torches. Nine make a block. There is no ordinary coal in the dimension.
 - **Marshmallow torch**: a marshmallow on a stick makes four. He is as bright as an ordinary torch and looks at the one who placed him, with his arms up.
 - **Settlements**: the same foxes, dogs, bears, moles and beavers live here, in houses of local blocks. Everything works like in Furry World: reputation, requests, gifts, cubs and raids. Beavers and moles share local wood, stone and marshmallows.
 - **Den of the barbarians**: a ruined tower leads down to halls full of wolves and things they have stolen. In the last hall the chieftain sits. He charges at his enemies after a growl and calls the pack twice in a fight. He drops his horn: wolves who hear it become slow and weak and glow for a while. In a full fursuit you can walk past all of them, if you do not hit anybody first.
