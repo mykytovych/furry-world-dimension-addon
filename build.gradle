@@ -46,22 +46,46 @@ sourceSets.main.resources {
     exclude '**/.cache/**'
 }
 
+// A helper mod for automatic checks. It plays scenarios from src/dev/scenarios and is not a part of the released file.
+sourceSets {
+    dev {
+        compileClasspath += main.output
+        runtimeClasspath += main.output
+    }
+}
+configurations {
+    devImplementation.extendsFrom implementation
+    devRuntimeOnly.extendsFrom runtimeOnly
+}
+
 neoForge {
     version = project.neo_version
+    addModdingDependenciesTo(sourceSets.dev)
 
     parchment {
         minecraftVersion = project.parchment_minecraft_version
         mappingsVersion = project.parchment_mappings_version
     }
 
+    mods {
+        "${mod_id}" {
+            sourceSet(sourceSets.main)
+        }
+        "${mod_id}_dev" {
+            sourceSet(sourceSets.dev)
+        }
+    }
+
     runs {
         client {
             client()
+            loadedMods = [mods."${mod_id}"]
         }
 
         server {
             server()
             programArgument '--nogui'
+            loadedMods = [mods."${mod_id}"]
         }
 
         data {
@@ -71,15 +95,19 @@ neoForge {
                     '--existing', file('src/main/resources/').absolutePath
         }
 
+        // ./gradlew runScenario -Pscenario=blocks
+        scenario {
+            client()
+            sourceSet = sourceSets.dev
+            gameDirectory = file('run/scenario')
+            programArguments.addAll '--width', '1280', '--height', '720'
+            systemProperty 'furry_dimension.scenario', file("src/dev/scenarios/${findProperty('scenario') ?: 'blocks'}.txt").absolutePath
+            loadedMods = [mods."${mod_id}", mods."${mod_id}_dev"]
+        }
+
         configureEach {
             systemProperty 'neoforge.enabledGameTestNamespaces', project.mod_id
             logLevel = org.slf4j.event.Level.INFO
-        }
-    }
-
-    mods {
-        "${mod_id}" {
-            sourceSet(sourceSets.main)
         }
     }
 }

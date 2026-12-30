@@ -1,0 +1,46 @@
+# Every block of the mod in front of the player.
+/gamemode spectator
+/time set 6000
+/tp @s 0 100 0 0 35
+wait 40
+/fill -20 99 -4 20 99 24 minecraft:smooth_stone
+/fill 36 99 -4 66 99 24 minecraft:smooth_stone
+/tp @s 0 100 0
+wait 5
+check wall_of_blocks
+check loot
+/tp @s 0 109 -3 0 50
+wait 20
+chunks
+shot blocks_1
+/tp @s 0 107 22 180 50
+wait 10
+chunks
+shot blocks_2
+# Signs, torches, boats and doors from up close.
+/fill 40 100 0 60 105 0 minecraft:smooth_stone
+/setblock 41 100 3 furry_dimension:marshmallow_torch[facing=south]
+/setblock 43 101 1 furry_dimension:marshmallow_wall_torch[facing=south]
+/setblock 45 100 3 furry_dimension:owo_sign[rotation=0]{front_text:{messages:['"OwO"','"sign"','""','""']}}
+/setblock 47 101 1 furry_dimension:uwu_wall_sign[facing=south]{front_text:{messages:['"UwU"','"sign"','""','""']}}
+/setblock 49 102 1 furry_dimension:tot_wall_hanging_sign[facing=east]
+/setblock 51 100 2 furry_dimension:owo_door[half=lower,facing=south]
+/setblock 51 101 2 furry_dimension:owo_door[half=upper,facing=south]
+/setblock 52 100 2 furry_dimension:uwu_door[half=lower,facing=south]
+/setblock 52 101 2 furry_dimension:uwu_door[half=upper,facing=south]
+/setblock 53 100 2 furry_dimension:tot_door[half=lower,facing=south]
+/setblock 53 101 2 furry_dimension:tot_door[half=upper,facing=south]
+/summon minecraft:boat 43 100 6 {Type:"furry_dimension:owo"}
+/summon minecraft:chest_boat 47 100 6 {Type:"furry_dimension:uwu"}
+/summon minecraft:boat 51 100 6 {Type:"furry_dimension:tot"}
+/tp @s 47 102 11 180 12
+wait 20
+chunks
+shot blocks_3
+/tp @s 42 100 6 180 5
+wait 10
+shot torch_day
+/time set 18000
+wait 10
+chunks
+shot torch_night

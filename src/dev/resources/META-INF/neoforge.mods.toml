@@ -1,0 +1,9 @@
+modLoader="javafml"
+loaderVersion="[1,)"
+license="MIT"
+
+[[mods]]
+modId="furry_dimension_dev"
+version="1"
+displayName="Furry Dimension Scenarios"
+description="Automatic checks for developers."
