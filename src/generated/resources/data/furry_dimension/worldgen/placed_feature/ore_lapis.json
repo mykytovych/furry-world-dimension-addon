@@ -1,0 +1,12 @@
+{
+  "feature": "furry_dimension:ore_lapis",
+  "placement": [
+    {
+      "type": "furry_dimension:configured_ore",
+      "ore": "lapis"
+    },
+    {
+      "type": "minecraft:biome"
+    }
+  ]
+}

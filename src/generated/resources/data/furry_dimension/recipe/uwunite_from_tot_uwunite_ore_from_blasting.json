@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:blasting",
+  "category": "misc",
+  "cookingtime": 100,
+  "experience": 1.0,
+  "ingredient": {
+    "item": "furry_dimension:tot_uwunite_ore"
+  },
+  "result": {
+    "id": "furry_world:uwunite"
+  },
+  "group": "uwunite"
+}

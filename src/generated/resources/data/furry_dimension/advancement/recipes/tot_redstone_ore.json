@@ -1,0 +1,21 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_ingredient": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "furry_dimension:tot_redstone_ore"
+          }
+        ]
+      }
+    }
+  },
+  "rewards": {
+    "recipes": [
+      "furry_dimension:redstone_from_tot_redstone_ore_from_smelting",
+      "furry_dimension:redstone_from_tot_redstone_ore_from_blasting"
+    ]
+  }
+}

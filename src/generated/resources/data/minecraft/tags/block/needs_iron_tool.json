@@ -1,6 +1,16 @@
 {
   "values": [
+    "furry_dimension:owo_redstone_ore",
+    "furry_dimension:owo_emerald_ore",
     "furry_dimension:owo_owonite_ore",
+    "furry_dimension:owo_totonite_ore",
+    "furry_dimension:uwu_redstone_ore",
+    "furry_dimension:uwu_emerald_ore",
+    "furry_dimension:uwu_owonite_ore",
+    "furry_dimension:uwu_totonite_ore",
+    "furry_dimension:tot_redstone_ore",
+    "furry_dimension:tot_emerald_ore",
+    "furry_dimension:tot_owonite_ore",
     "furry_dimension:tot_totonite_ore"
   ]
 }

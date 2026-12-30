@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:smelting",
+  "category": "misc",
+  "cookingtime": 200,
+  "experience": 1.0,
+  "ingredient": {
+    "item": "furry_dimension:tot_owonite_ore"
+  },
+  "result": {
+    "id": "furry_world:owonite"
+  },
+  "group": "owonite"
+}

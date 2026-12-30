@@ -21,7 +21,19 @@ def several(low, high):
 
 
 FORTUNE = {'function': 'minecraft:apply_bonus', 'enchantment': 'minecraft:fortune', 'formula': 'minecraft:ore_drops'}
+FORTUNE_ONE_MORE = {'function': 'minecraft:apply_bonus', 'enchantment': 'minecraft:fortune', 'formula': 'minecraft:uniform_bonus_count',
+                    'parameters': {'bonusMultiplier': 1}}
 EXPLOSION = {'function': 'minecraft:explosion_decay'}
+
+
+def vanilla_ore(kind, mineral, drop, tool, functions, experience, names):
+    """An ore of the Overworld in local stone."""
+    block = f'{kind}_{mineral}_ore'
+    ore(block, f'{kind}_stone', rl(f'block/{mineral}_ore_overlay'), drop, tool, [*functions, EXPLOSION])
+    both_tags(f'minecraft:{mineral}_ores', block)
+    both_tags(f'c:ores/{mineral}', block)
+    smelting(f'{drop.split(":")[1]}_from_{block}', block, drop, experience, blasting=True, group=drop.split(':')[1])
+    name(f'block.{MOD}.{block}', f'{EN[kind]} {names[0]} Ore', f'{names[1]} руда в {EN[kind]}-камені')
 
 
 def stone_family(kind):
@@ -83,22 +95,26 @@ def stone_family(kind):
     name(f'block.{MOD}.{kind}_stone_brick_wall', f'{en} Stone Brick Wall', f'Стіна з {en}-цегли')
 
     # Ores.
-    mineral = MINERALS[kind]
-    marshmallow, iron, own = f'{kind}_marshmallow_ore', f'{kind}_iron_ore', f'{kind}_{mineral}_ore'
+    marshmallow, iron = f'{kind}_marshmallow_ore', f'{kind}_iron_ore'
     ore(marshmallow, stone, rl('block/fiery_marshmallow_ore_overlay'), 'fiery_marshmallow', functions=[several(2, 4), FORTUNE, EXPLOSION])
     ore(iron, stone, rl('block/iron_ore_overlay'), 'minecraft:raw_iron', 'stone')
-    ore(own, stone, rl(f'block/{mineral}_ore_overlay', CORE), f'{CORE}:{mineral}', 'diamond' if mineral == 'uwunite' else 'iron')
+    vanilla_ore(kind, 'redstone', 'minecraft:redstone', 'iron', [several(4, 5), FORTUNE_ONE_MORE], 0.7, ('Redstone', 'Редстоунова'))
+    vanilla_ore(kind, 'lapis', 'minecraft:lapis_lazuli', 'stone', [several(4, 9), FORTUNE], 0.2, ('Lapis Lazuli', 'Лазуритова'))
+    vanilla_ore(kind, 'emerald', 'minecraft:emerald', 'iron', [FORTUNE], 1.0, ('Emerald', 'Смарагдова'))
+    for mineral, names in MINERAL_NAMES.items():
+        block = f'{kind}_{mineral}_ore'
+        ore(block, stone, rl(f'block/{mineral}_ore_overlay', CORE), f'{CORE}:{mineral}', 'diamond' if mineral == 'uwunite' else 'iron')
+        both_tags(f'c:ores/{mineral}', block)
+        smelting(f'{mineral}_from_{block}', block, f'{CORE}:{mineral}', 1.0, blasting=True, group=mineral)
+        name(f'block.{MOD}.{block}', f'{en} {names[0]} Ore', f'{names[1]} руда в {en}-камені')
     tag('block', 'minecraft:iron_ores', iron)
     tag('item', 'minecraft:iron_ores', iron)
     both_tags('marshmallow_ores', marshmallow)
     both_tags('c:ores/iron', iron)
-    both_tags(f'c:ores/{mineral}', own)
     both_tags('c:ores', '#marshmallow_ores')
-    smelting(f'{mineral}_from_{own}', own, f'{CORE}:{mineral}', 1.0, blasting=True, group=mineral)
     smelting(f'iron_ingot_from_{iron}', iron, 'minecraft:iron_ingot', 0.7, blasting=True, group='iron_ingot')
     name(f'block.{MOD}.{marshmallow}', f'{en} Marshmallow Ore', f'Маршмеллова руда в {en}-камені')
     name(f'block.{MOD}.{iron}', f'{en} Iron Ore', f'Залізна руда в {en}-камені')
-    name(f'block.{MOD}.{own}', f'{en} {MINERAL_NAMES[mineral][0]} Ore', f'{MINERAL_NAMES[mineral][1]} руда в {en}-камені')
 
 
 def wood_family(kind):

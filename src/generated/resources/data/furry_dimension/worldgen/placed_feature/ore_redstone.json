@@ -1,0 +1,12 @@
+{
+  "feature": "furry_dimension:ore_redstone",
+  "placement": [
+    {
+      "type": "furry_dimension:configured_ore",
+      "ore": "redstone"
+    },
+    {
+      "type": "minecraft:biome"
+    }
+  ]
+}

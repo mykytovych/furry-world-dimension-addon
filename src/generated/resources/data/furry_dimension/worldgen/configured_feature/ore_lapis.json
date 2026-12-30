@@ -1,0 +1,36 @@
+{
+  "type": "minecraft:ore",
+  "config": {
+    "size": 7,
+    "discard_chance_on_air_exposure": 0.0,
+    "targets": [
+      {
+        "target": {
+          "predicate_type": "minecraft:block_match",
+          "block": "furry_dimension:owo_stone"
+        },
+        "state": {
+          "Name": "furry_dimension:owo_lapis_ore"
+        }
+      },
+      {
+        "target": {
+          "predicate_type": "minecraft:block_match",
+          "block": "furry_dimension:uwu_stone"
+        },
+        "state": {
+          "Name": "furry_dimension:uwu_lapis_ore"
+        }
+      },
+      {
+        "target": {
+          "predicate_type": "minecraft:block_match",
+          "block": "furry_dimension:tot_stone"
+        },
+        "state": {
+          "Name": "furry_dimension:tot_lapis_ore"
+        }
+      }
+    ]
+  }
+}

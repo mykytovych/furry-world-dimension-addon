@@ -195,10 +195,12 @@ def tree(kind, trunk, foliage_height):
         'minimum_size': {'type': 'minecraft:two_layers_feature_size', 'limit': 2, 'lower_size': 0, 'upper_size': 3}}})
 
 
-def ore(path, size, kinds, block, ore_name=None):
+def ore(path, size, block):
     worldgen('configured_feature', path, {'type': 'minecraft:ore', 'config': {'size': size, 'discard_chance_on_air_exposure': 0.0, 'targets': [
-        {'target': {'predicate_type': 'minecraft:block_match', 'block': rl(f'{kind}_stone')}, 'state': state(f'{kind}_{block}_ore')} for kind in kinds]}})
-    placed(path, path, {'type': rl('configured_ore'), 'ore': ore_name or block}, IN_BIOME)
+        {'target': {'predicate_type': 'minecraft:block_match', 'block': rl(f'{kind}_stone')}, 'state': state(f'{kind}_{block}_ore')} for kind in KINDS]}})
+    placed(path, path, {'type': rl('configured_ore'), 'ore': block}, IN_BIOME)
+    if block in MINERALS.values():
+        placed(f'{path}_elsewhere', path, {'type': rl('configured_ore'), 'ore': f'{block}_elsewhere'}, IN_BIOME)
 
 
 def features():
@@ -225,11 +227,14 @@ def features():
     worldgen('configured_feature', 'weeping_rock', {'type': rl('weeping_rock'), 'config': {}})
     placed('weeping_rock', 'weeping_rock', rare(12), IN_SQUARE, on('OCEAN_FLOOR_WG'), IN_BIOME)
 
-    ore('ore_fiery_marshmallow', 14, KINDS, 'marshmallow')
-    ore('ore_iron', 8, KINDS, 'iron')
-    ore('ore_owonite', 8, ('owo',), 'owonite')
-    ore('ore_uwunite', 5, ('uwu',), 'uwunite')
-    ore('ore_totonite', 8, ('tot',), 'totonite')
+    ore('ore_fiery_marshmallow', 14, 'marshmallow')
+    ore('ore_iron', 8, 'iron')
+    ore('ore_redstone', 8, 'redstone')
+    ore('ore_lapis', 7, 'lapis')
+    ore('ore_emerald', 3, 'emerald')
+    ore('ore_owonite', 8, 'owonite')
+    ore('ore_uwunite', 5, 'uwunite')
+    ore('ore_totonite', 8, 'totonite')
 
     stones = [rl(f'{kind}_stone') for kind in KINDS]
     for fluid, amount, top in (('water', 20, 192), ('lava', 10, 0)):
@@ -272,7 +277,8 @@ def biome(kind, sky, fog, water, water_fog, grass, leaves, temperature, downfall
             'misc': []},
         'features': [
             [], [rl(pond) for pond in ponds], [], [], [], [],
-            [rl('ore_fiery_marshmallow'), rl('ore_iron'), rl(f'ore_{MINERALS[kind]}'), 'minecraft:disk_clay'], [],
+            [*[rl(f'ore_{common}') for common in ('fiery_marshmallow', 'iron', 'redstone', 'lapis', 'emerald')],
+             *[rl(f'ore_{mineral}' if home == kind else f'ore_{mineral}_elsewhere') for home, mineral in MINERALS.items()], 'minecraft:disk_clay'], [],
             [rl('spring_water'), rl('spring_lava')],
             ['minecraft:glow_lichen', rl(f'{kind}_trees'), *[rl(plant) for plant in plants]], ['minecraft:freeze_top_layer']]})
     tag('worldgen/biome', 'is_furry', BIOMES[kind])

@@ -1,0 +1,21 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_ingredient": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "furry_dimension:owo_lapis_ore"
+          }
+        ]
+      }
+    }
+  },
+  "rewards": {
+    "recipes": [
+      "furry_dimension:lapis_lazuli_from_owo_lapis_ore_from_smelting",
+      "furry_dimension:lapis_lazuli_from_owo_lapis_ore_from_blasting"
+    ]
+  }
+}

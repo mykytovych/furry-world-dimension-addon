@@ -134,7 +134,12 @@
     [
       "furry_dimension:ore_fiery_marshmallow",
       "furry_dimension:ore_iron",
+      "furry_dimension:ore_redstone",
+      "furry_dimension:ore_lapis",
+      "furry_dimension:ore_emerald",
+      "furry_dimension:ore_owonite_elsewhere",
       "furry_dimension:ore_uwunite",
+      "furry_dimension:ore_totonite_elsewhere",
       "minecraft:disk_clay"
     ],
     [],
