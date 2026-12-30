@@ -2,6 +2,19 @@
 
 This is the changelog for Minecraft 1.21.1. The version for Minecraft 26.4.1 has [its own](https://github.com/mykytovych/furry-world-dimension-addon/blob/mc-26.4.1/CHANGELOG.md).
 
+## Unreleased
+
+### Added
+
+- Redstone, lapis lazuli and emerald ores in the stone of every biome.
+- Owonite, UwUnite and ToTonite appear in all three biomes. In their own biome they are about three times more common.
+
+### Changed
+
+- An ore with fiery marshmallows drops two to four of them. Fortune gives even more.
+
+New ores appear only in newly generated chunks.
+
 ## 0.1.0 - 2026-12-30
 
 The first version. It needs Furry World 0.1.2 or newer.
