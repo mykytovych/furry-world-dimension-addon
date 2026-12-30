@@ -5,6 +5,7 @@ Usage: python tools/resources/generate.py
 import families
 import marshmallow
 import portal
+import settlements
 import worldgen
 from common import *
 
@@ -29,6 +30,7 @@ def main():
         families.wood_family(kind)
     portal.generate()
     worldgen.generate()
+    settlements.generate()
     data_maps()
     flush()
 

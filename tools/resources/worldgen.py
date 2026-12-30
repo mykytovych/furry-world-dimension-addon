@@ -284,7 +284,7 @@ def biomes():
     # Features have to come in the same order in all biomes.
     biome('owo', '#ffb8dc', '#ffdcee', '#ff3fbe', '#b01c80', '#ff96d2', '#f283bd', 0.6, 0.6, True, 'minecraft:cherry_leaves', 0.0015,
           ['paw_pond'], ['owo_flowers', 'owo_petals', 'minecraft:patch_grass_plain'], [('sheep', 12, 3, 4), ('pig', 10, 3, 4), ('rabbit', 6, 2, 4), ('cow', 8, 2, 4)])
-    biome('uwu', '#ffd2a8', '#ffe8d2', '#ff5240', '#b02c20', '#ffb184', '#fba474', 0.8, 0.3, False, 'minecraft:wax_on', 0.0006,
+    biome('uwu', '#ffd2a8', '#ffe8d2', '#ff5240', '#b02c20', '#ffc878', '#fba474', 0.8, 0.3, False, 'minecraft:wax_on', 0.0006,
           ['heart_pond'], ['uwu_flowers', 'minecraft:patch_grass_plain'], [('chicken', 12, 3, 4), ('cow', 10, 2, 4), ('goat', 6, 1, 3), ('sheep', 8, 2, 4)])
     biome('tot', '#8ccbe0', '#b4dde4', '#12c8f0', '#0a5f80', '#4fe0c6', '#38c2ae', 0.5, 0.9, True, 'minecraft:warped_spore', 0.006,
           ['weeping_rock'], ['tot_flowers', 'minecraft:patch_grass_plain', 'minecraft:patch_waterlily', 'minecraft:patch_sugar_cane_swamp', 'minecraft:seagrass_normal'],

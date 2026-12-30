@@ -2,18 +2,27 @@ package io.github.mykytovych.furrydimension.dev;
 
 import io.github.mykytovych.furrydimension.FurryDimension;
 import io.github.mykytovych.furrydimension.world.ModDimensions;
+import com.mojang.datafixers.util.Pair;
+import io.github.mykytovych.furryworld.world.ReputationEvents;
+import io.github.mykytovych.furryworld.world.Settlements;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
 import java.util.TreeMap;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
+import net.minecraft.core.Holder;
+import net.minecraft.core.HolderSet;
+import net.minecraft.core.SectionPos;
 import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.core.registries.Registries;
+import net.minecraft.resources.ResourceKey;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
+import net.minecraft.world.entity.Mob;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.level.block.Block;
@@ -21,6 +30,12 @@ import net.minecraft.world.level.block.LeavesBlock;
 import net.minecraft.world.level.block.LiquidBlock;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.levelgen.Heightmap;
+import net.minecraft.world.level.levelgen.structure.Structure;
+import net.minecraft.world.level.levelgen.structure.StructureStart;
+import net.minecraft.world.level.storage.loot.LootParams;
+import net.minecraft.world.level.storage.loot.parameters.LootContextParamSets;
+import net.minecraft.world.level.storage.loot.parameters.LootContextParams;
+import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.Vec3;
 
@@ -41,6 +56,8 @@ final class Checks {
                     + player.level().getDayTime() + ", in portal block " + player.level().getBlockState(player.blockPosition());
             case "expect" -> expect(player, words[1], words[2]);
             case "sleep" -> String.valueOf(player.startSleepInBed(player.blockPosition()));
+            case "structure" -> goToStructure(player, words[1], Integer.parseInt(words[2]));
+            case "settlement" -> checkSettlement(player);
             case "ores" -> countOres(player);
             case "surface" -> toSurface(player, Integer.parseInt(words[1]));
             case "wall_of_blocks" -> placeAllBlocks(player);
@@ -221,5 +238,60 @@ final class Checks {
             throw new AssertionError(what + " is " + found + " instead of " + value);
         }
         return "ok";
+    }
+
+    /** Teleports the player above the closest structure. */
+    private static String goToStructure(ServerPlayer player, String name, int above) {
+        ServerLevel level = player.server.getLevel(ModDimensions.FURRY_DIMENSION);
+        Holder<Structure> structure = level.registryAccess().registryOrThrow(Registries.STRUCTURE)
+                .getHolderOrThrow(ResourceKey.create(Registries.STRUCTURE, FurryDimension.id(name)));
+        long start = System.currentTimeMillis();
+        Pair<BlockPos, Holder<Structure>> found = level.getChunkSource().getGenerator()
+                .findNearestMapStructure(level, HolderSet.direct(structure), player.blockPosition(), 100, false);
+        if (found == null) {
+            throw new AssertionError("no " + name);
+        }
+        StructureStart planned = level.structureManager().getStartForStructure(SectionPos.of(found.getFirst()), structure.value(),
+                level.getChunk(found.getFirst().getX() >> 4, found.getFirst().getZ() >> 4));
+        BlockPos center = planned.getPieces().getFirst().getBoundingBox().getCenter();
+        level.getChunk(center);
+        BlockPos top = level.getHeightmapPos(Heightmap.Types.WORLD_SURFACE, center);
+        player.teleportTo(level, center.getX() + 0.5, top.getY() + above, center.getZ() + 0.5, 45.0F, 50.0F);
+        return name + " at " + center.toShortString() + ", pieces " + planned.getPieces().size() + ", " + (System.currentTimeMillis() - start) + " ms";
+    }
+
+    /** Whether Furry World takes the buildings under the player for a settlement of its own. */
+    private static String checkSettlement(ServerPlayer player) {
+        ServerLevel level = player.serverLevel();
+        BlockPos stand = Settlements.findNearest(level, player.blockPosition(), 64).orElseThrow(() -> new AssertionError("no stand"));
+        int parts = 0;
+        Map<String, Integer> vanilla = new TreeMap<>();
+        for (BlockPos pos : BlockPos.betweenClosed(stand.offset(-40, -3, -40), stand.offset(40, 16, 40))) {
+            BlockState state = level.getBlockState(pos);
+            if (!state.isAir() && ReputationEvents.isPartOfBuilding(level, pos, state)) {
+                parts++;
+                ResourceLocation id = BuiltInRegistries.BLOCK.getKey(state.getBlock());
+                if (id.getNamespace().equals("minecraft") && (id.getPath().contains("oak") || id.getPath().contains("spruce") || id.getPath().contains("stone")
+                        || id.getPath().contains("warped") || id.getPath().contains("birch") || id.getPath().contains("mangrove"))) {
+                    vanilla.merge(id.getPath(), 1, Integer::sum);
+                }
+            }
+        }
+        Map<String, Integer> gifts = new TreeMap<>();
+        for (String table : List.of("miner_gift", "lumberjack_gift")) {
+            for (int i = 0; i < 200; i++) {
+                level.getServer().reloadableRegistries()
+                        .getLootTable(ResourceKey.create(Registries.LOOT_TABLE, ResourceLocation.fromNamespaceAndPath("furry_world", "gameplay/" + table)))
+                        .getRandomItems(new LootParams.Builder(level).withParameter(LootContextParams.ORIGIN, Vec3.atCenterOf(stand))
+                                .withParameter(LootContextParams.THIS_ENTITY, player).create(LootContextParamSets.GIFT))
+                        .forEach(stack -> gifts.merge(BuiltInRegistries.ITEM.getKey(stack.getItem()).getPath(), 1, Integer::sum));
+            }
+        }
+        Map<String, Integer> residents = new TreeMap<>();
+        level.getEntitiesOfClass(Mob.class, new AABB(stand).inflate(64)).forEach(mob ->
+                residents.merge(BuiltInRegistries.ENTITY_TYPE.getKey(mob.getType()).getPath(), 1, Integer::sum));
+        return "inhabited " + Settlements.isInhabited(level, stand) + ", residents " + Settlements.countResidents(level, stand) + ", beds "
+                + Settlements.getSize(level, stand).beds().size() + ", radius " + Settlements.getSize(level, stand).radius() + ", building blocks " + parts
+                + ", foreign " + vanilla + ", mobs " + residents + ", gifts " + gifts;
     }
 }

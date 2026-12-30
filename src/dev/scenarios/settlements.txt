@@ -1,0 +1,26 @@
+# Settlements of all three biomes.
+/gamemode spectator
+/time set 5000
+/execute in furry_dimension:furry_dimension run tp @s 0 200 0
+wait 5
+check structure owo_settlement 28
+/tp @s ~26 ~ ~-26 45 35
+wait 10
+chunks
+wait 220
+check settlement
+shot owo
+check structure uwu_settlement 28
+/tp @s ~26 ~ ~-26 45 35
+wait 10
+chunks
+wait 220
+check settlement
+shot uwu
+check structure tot_settlement 28
+/tp @s ~26 ~ ~-26 45 35
+wait 10
+chunks
+wait 220
+check settlement
+shot tot

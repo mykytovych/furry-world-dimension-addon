@@ -1,0 +1,20 @@
+{
+  "structures": [
+    {
+      "structure": "furry_dimension:owo_settlement",
+      "weight": 1
+    },
+    {
+      "structure": "furry_dimension:uwu_settlement",
+      "weight": 1
+    },
+    {
+      "structure": "furry_dimension:tot_settlement",
+      "weight": 1
+    }
+  ],
+  "placement": {
+    "type": "furry_world:settlement",
+    "salt": 771202612
+  }
+}
